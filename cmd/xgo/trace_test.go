@@ -106,3 +106,9 @@ func TestAddBlankImport(t *testing.T) {
 		})
 	}
 }
+func TestModGoDirectiveDevelopment(t *testing.T) {
+	version := modGoDirective(&goinfo.GoVersion{Major: 1, Minor: 28, Development: true})
+	if version != "1.28" {
+		t.Fatalf("modGoDirective(development) = %q, want %q", version, "1.28")
+	}
+}
