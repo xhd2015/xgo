@@ -52,7 +52,7 @@ type FuncInfo struct {
 	// for all instances, it is the same
 	PC   uintptr     `json:"-"`
 	Func interface{} `json:"-"`
-	Var  interface{} `json:"-"` // var address
+	Var  interface{} `json:"-"` // var address, or *uint32 trap-on flag for guarded functions
 
 	RecvName string
 	ArgNames []string

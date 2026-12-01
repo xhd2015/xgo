@@ -15,6 +15,7 @@ func RegisterFuncTab(fset *token.FileSet, file *edit.File, pkgPath string, stdli
 	perFilePkgNames := compiler_extra.PkgNames{
 		REGISTER:     constants.Register(fileIndex),
 		TRAP_FUNC:    constants.Trap(fileIndex),
+		TRAP_ON:      constants.TrapOn(fileIndex),
 		TRAP_VAR:     constants.TrapVar(fileIndex),
 		TRAP_VAR_PTR: constants.TrapVarPtr(fileIndex),
 
@@ -84,7 +85,8 @@ func buildCompilerExtra(fset *token.FileSet, file *edit.File) *compiler_extra.Fi
 			HasGenericParams: astutil.IsGenericFunc(funcInfo.FuncDecl),
 			LineNum:          lineNum,
 
-			InfoVar: funcInfo.InfoVar,
+			InfoVar:   funcInfo.InfoVar,
+			TrapOnVar: funcInfo.TrapOnVar,
 
 			RecvPtr:      funcInfo.RecvPtr,
 			RecvGeneric:  funcInfo.RecvGeneric,
