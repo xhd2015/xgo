@@ -40,12 +40,21 @@ func (c *Scope) resolveInfo(expr ast.Expr) types.Info {
 	}
 	info, ok := c.Global.ExprInfo[expr]
 	if ok {
+		if _, inProgress := info.(types.InProgress); inProgress {
+			// Recursive lookup while this expression is being resolved.
+			// Only this rare path allocates a lazy closure; the common
+			// path stores a zero-size singleton marker and the final info.
+			return types.Lazy(func() types.Info {
+				resolved := c.Global.ExprInfo[expr]
+				if _, again := resolved.(types.InProgress); again {
+					return types.Unknown{}
+				}
+				return resolved
+			})
+		}
 		return info
 	}
-	lazy := types.Lazy(func() types.Info {
-		return info
-	})
-	c.setInfo(expr, lazy)
+	c.setInfo(expr, types.InProgress{})
 	info = c.doResolveInfo(expr)
 	c.setInfo(expr, info)
 	return info
@@ -97,8 +106,8 @@ func (c *Scope) doResolveInfo(expr ast.Expr) types.Info {
 	switch expr := expr.(type) {
 	case *ast.Ident:
 		name := expr.Name
-		def := c.GetDef(name)
-		if def != nil {
+		def, ok := c.GetDef(name)
+		if ok {
 			return c.resolveDef(def)
 		}
 		if !c.Has(expr.Name) {
@@ -487,7 +496,7 @@ func validateBasicName(name string) types.Type {
 
 func (c *Scope) setInfo(expr ast.Expr, info types.Info) {
 	if c.Global.ExprInfo == nil {
-		c.Global.ExprInfo = make(map[ast.Expr]types.Info, 1)
+		c.Global.ExprInfo = make(map[ast.Expr]types.Info, 1024)
 	}
 	c.Global.ExprInfo[expr] = info
 }
@@ -578,7 +587,7 @@ func getEmbedFieldName(typ ast.Expr) string {
 	return ident.Name
 }
 
-func (c *Scope) resolveDef(def *Define) types.Info {
+func (c *Scope) resolveDef(def Define) types.Info {
 	if def.Index == -1 {
 		// var := pkg.Name{}
 		scope := c

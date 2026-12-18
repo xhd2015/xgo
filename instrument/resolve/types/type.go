@@ -39,6 +39,11 @@ type Basic string
 type Unknown struct{}
 type Untyped struct{}
 
+// InProgress marks an expression whose resolution is currently running.
+// It is a distinct Info so a recursive lookup can tell "still resolving"
+// apart from a cached result; it is internal to the resolver.
+type InProgress struct{}
+
 type ImportPath string
 
 // package level variable
@@ -222,6 +227,11 @@ func (c GenericInstanceType) String() string {
 func (c Lazy) infoMark() {}
 func (c Lazy) String() string {
 	return "lazy"
+}
+
+func (c InProgress) infoMark() {}
+func (c InProgress) String() string {
+	return "in_progress"
 }
 
 func (c LazyType) infoMark() {}
