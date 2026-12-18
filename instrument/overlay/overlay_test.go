@@ -1,6 +1,7 @@
 package overlay
 
 import (
+	"bytes"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -28,8 +29,8 @@ func TestAbsFileKeyUnifiesSlashAndNative(t *testing.T) {
 		t.Fatal("Get(slash) miss after OverrideFile(slash)")
 	}
 	// Single map entry: both spellings share one identity.
-	if len(fs) != 1 {
-		t.Fatalf("overlay entries = %d, want 1 (unified key)", len(fs))
+	if fs.Len() != 1 {
+		t.Fatalf("overlay entries = %d, want 1 (unified key)", fs.Len())
 	}
 }
 
@@ -74,8 +75,8 @@ func TestOverrideContentReplacesFileRedirectForAllSpellings(t *testing.T) {
 			t.Fatalf("Get(%q) content = %q", key, got.Content)
 		}
 	}
-	if len(fs) != 1 {
-		t.Fatalf("overlay entries = %d, want 1 after content supersedes redirect", len(fs))
+	if fs.Len() != 1 {
+		t.Fatalf("overlay entries = %d, want 1 after content supersedes redirect", fs.Len())
 	}
 }
 
@@ -152,5 +153,73 @@ func TestAbsFileKeyUnifiesWindowsStyleSeparators(t *testing.T) {
 	got := fs.Get(AbsFile(file)) // native backslashes
 	if got == nil || got.Content != "instrumented" {
 		t.Fatalf("windows native Get after slash OverrideContent: got %#v", got)
+	}
+}
+
+func TestOverlayReadFileLimited(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	file := filepath.Join(dir, "subject.go")
+	want := []byte("package p\n")
+	if err := os.WriteFile(file, want, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	fs := MakeOverlay()
+	got, err := fs.ReadFileLimited(AbsFile(file), 1024)
+	if err != nil {
+		t.Fatalf("ReadFileLimited: %v", err)
+	}
+	if !bytes.Equal(got, want) {
+		t.Fatalf("content = %q, want %q", got, want)
+	}
+	if _, err := fs.ReadFileLimited(AbsFile(file), 3); err == nil || !strings.Contains(err.Error(), "file size") {
+		t.Fatalf("expected file size error, got %v", err)
+	}
+
+	fs.OverrideContent(AbsFile(file), "overridden")
+	got, err = fs.ReadFileLimited(AbsFile(file), 1024)
+	if err != nil || string(got) != "overridden" {
+		t.Fatalf("override read = %q, %v", got, err)
+	}
+	if _, err := fs.ReadFileLimited(AbsFile(file), 3); err == nil || !strings.Contains(err.Error(), "file size") {
+		t.Fatalf("expected overridden file size error, got %v", err)
+	}
+
+	target := filepath.Join(dir, "target.go")
+	if err := os.WriteFile(target, []byte("target"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	fs2 := MakeOverlay()
+	fs2.OverrideFile(AbsFile(file), AbsFile(target))
+	got, err = fs2.ReadFileLimited(AbsFile(file), 1024)
+	if err != nil || string(got) != "target" {
+		t.Fatalf("redirect read = %q, %v", got, err)
+	}
+	if _, err := fs2.ReadFileLimited(AbsFile(filepath.Join(dir, "missing.go")), 1024); !os.IsNotExist(err) {
+		t.Fatalf("expected not-exist error, got %v", err)
+	}
+}
+
+func TestOverlayCanonicalCacheSymlinkFile(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	realFile := filepath.Join(dir, "real.go")
+	if err := os.WriteFile(realFile, []byte("package p\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	linkFile := filepath.Join(dir, "link.go")
+	if err := os.Symlink(realFile, linkFile); err != nil {
+		t.Skipf("symlink: %v", err)
+	}
+	fs := MakeOverlay()
+	fs.OverrideContent(AbsFile(realFile), "instrumented")
+	got := fs.Get(AbsFile(linkFile))
+	if got == nil || got.Content != "instrumented" {
+		t.Fatalf("Get(link file) = %#v, want instrumented content", got)
+	}
+	if fs.Get(AbsFile(realFile)) != got {
+		t.Fatal("real and symlink spellings should share one entry")
 	}
 }

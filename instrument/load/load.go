@@ -2,7 +2,6 @@ package load
 
 import (
 	"bytes"
-	"fmt"
 	"go/ast"
 	"go/parser"
 	"go/token"
@@ -318,24 +317,21 @@ func ParsePackages(loadPkgs []*Package, opts LoadOptions) (numFiles int, numErrF
 }
 
 func readFile(overlayFS overlay.Overlay, absFilePath string, maxFileSize int64) ([]byte, error) {
-	if maxFileSize > 0 {
-		size, err := overlayFS.Size(overlay.AbsFile(absFilePath))
-		if err != nil {
-			return nil, err
-		}
-		if size > maxFileSize {
-			return nil, fmt.Errorf("file size %d large than %d", size, maxFileSize)
-		}
+	content, err := overlayFS.ReadFileLimited(overlay.AbsFile(absFilePath), maxFileSize)
+	if err != nil {
+		return nil, err
 	}
-	_, content, err := overlayFS.ReadBytes(overlay.AbsFile(absFilePath))
 	// Normalize CRLF to LF: git core.autocrlf on Windows injects \r
 	// into all files including raw string literals inside backticks.
 	// The Go scanner strips \r from BasicLit.Value but token.FileSet
 	// byte offsets include them, causing BasicLit.End() and thus
 	// GenDecl.End() to be short by the \r count. Normalizing before
 	// parsing eliminates this discrepancy entirely.
-	content = bytes.ReplaceAll(content, []byte("\r\n"), []byte("\n"))
-	return content, err
+	// Skip the copy on the common case (Unix files contain no \r).
+	if bytes.IndexByte(content, '\r') >= 0 {
+		content = bytes.ReplaceAll(content, []byte("\r\n"), []byte("\n"))
+	}
+	return content, nil
 }
 
 func parseFile(fset *token.FileSet, absFilePath string, content []byte) (*ast.File, error) {

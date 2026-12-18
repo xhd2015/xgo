@@ -837,7 +837,7 @@ xgo will try best to compile with newer xgo/runtime v%s, it's recommended to upg
 			execCmdEnv = append(execCmdEnv, exec_tool.XGO_COMPILER_SYNTAX_REWRITE_PACKAGES_SUM_FILE+"="+compilerExtraSumFile)
 		}
 
-		if len(overlayFS) > 0 {
+		if overlayFS.Len() > 0 {
 			generatedGoOverlay, err := overlayFS.MakeGoOverlay(filepath.Join(localXgoGenDir, "overlay"), overlay.Options{
 				NoLineDirective: noLineDirective,
 				PathMappings:    getPathMappings(instrumentGoroot, projectRoot),
