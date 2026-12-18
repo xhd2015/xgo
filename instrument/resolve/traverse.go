@@ -9,6 +9,7 @@ import (
 	"github.com/xhd2015/xgo/instrument/config"
 	"github.com/xhd2015/xgo/instrument/config/config_debug"
 	"github.com/xhd2015/xgo/instrument/edit"
+	"github.com/xhd2015/xgo/instrument/resolve/types"
 )
 
 func CollectDecls(pkg *edit.Package) {
@@ -130,12 +131,26 @@ func CollectDecls(pkg *edit.Package) {
 // Traverse applies variable rewriting, and find possible
 // functions `fn` such that `mock.Patch(fn)` is called.
 func Traverse(registry PackageRegistry, packages []*edit.Package, recorder *Recorder) error {
+	// Pre-size the expression info cache. From measurements on a real module
+	// there are roughly one cache entry per 24 source bytes; pre-sizing avoids
+	// repeatedly growing (and evacuating) a large map from a tiny initial cap.
+	var totalSourceBytes int
+	for _, pkg := range packages {
+		for _, file := range pkg.Files {
+			totalSourceBytes += len(file.File.Content)
+		}
+	}
+	exprInfoBudget := totalSourceBytes / 24
+	if exprInfoBudget < 1024 {
+		exprInfoBudget = 1024
+	}
 	// rewrite selectors
 	global := &GlobalScope{
 		Packages:      registry,
 		Recorder:      recorder,
 		detectVarTrap: true,
 		detectMock:    true,
+		ExprInfo:      make(map[ast.Expr]types.Info, exprInfoBudget),
 	}
 	for _, pkg := range packages {
 		for _, file := range pkg.Files {
@@ -149,8 +164,19 @@ func Traverse(registry PackageRegistry, packages []*edit.Package, recorder *Reco
 			traverseFuncDecls(global, pkg, file)
 		}
 	}
+	if config.EnabledLogDebug() {
+		config.LogDebug("resolve: ExprInfo entries=%d files=%d", len(global.ExprInfo), countFiles(packages))
+	}
 
 	return nil
+}
+
+func countFiles(packages []*edit.Package) int {
+	n := 0
+	for _, pkg := range packages {
+		n += len(pkg.Files)
+	}
+	return n
 }
 
 type packagesRegistry struct {
