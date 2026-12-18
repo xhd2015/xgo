@@ -8,6 +8,7 @@ package edit
 import (
 	"fmt"
 	"sort"
+	"strings"
 )
 
 // A Buffer is a queue of edits to apply to a given byte slice.
@@ -72,18 +73,10 @@ func (b *Buffer) Replace(start, end int, new string) {
 // Bytes returns a new byte slice containing the original data
 // with the queued edits applied.
 func (b *Buffer) Bytes() []byte {
-	// Sort edits by starting position and then by ending position.
-	// Breaking ties by ending position allows insertions at point x
-	// to be applied before a replacement of the text at [x, y).
-	sort.Stable(b.q)
-
-	var new []byte
+	size := b.prepare()
+	new := make([]byte, 0, size)
 	offset := 0
-	for i, e := range b.q {
-		if e.start < offset {
-			e0 := b.q[i-1]
-			panic(fmt.Sprintf("overlapping edits: [%d,%d)->%q, [%d,%d)->%q", e0.start, e0.end, e0.new, e.start, e.end, e.new))
-		}
+	for _, e := range b.q {
 		new = append(new, b.old[offset:e.start]...)
 		offset = e.end
 		new = append(new, e.new...)
@@ -95,7 +88,36 @@ func (b *Buffer) Bytes() []byte {
 // String returns a string containing the original data
 // with the queued edits applied.
 func (b *Buffer) String() string {
-	return string(b.Bytes())
+	size := b.prepare()
+	var sb strings.Builder
+	sb.Grow(size)
+	offset := 0
+	for _, e := range b.q {
+		sb.Write(b.old[offset:e.start])
+		offset = e.end
+		sb.WriteString(e.new)
+	}
+	sb.Write(b.old[offset:])
+	return sb.String()
+}
+
+// prepare sorts and validates edits and returns the exact output size.
+func (b *Buffer) prepare() int {
+	// Sort edits by starting position and then by ending position.
+	// Breaking ties by ending position allows insertions at point x
+	// to be applied before a replacement of the text at [x, y).
+	sort.Stable(b.q)
+	size := len(b.old)
+	offset := 0
+	for i, e := range b.q {
+		if e.start < offset {
+			e0 := b.q[i-1]
+			panic(fmt.Sprintf("overlapping edits: [%d,%d)->%q, [%d,%d)->%q", e0.start, e0.end, e0.new, e.start, e.end, e.new))
+		}
+		size += len(e.new) - (e.end - e.start)
+		offset = e.end
+	}
+	return size
 }
 
 func (b *Buffer) HasEdits() bool {
