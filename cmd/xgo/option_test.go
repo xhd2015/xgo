@@ -1,6 +1,7 @@
 package main
 
 import (
+	"reflect"
 	"testing"
 
 	"github.com/xhd2015/xgo/support/goinfo"
@@ -120,3 +121,20 @@ func TestResolveUseFilePatches(t *testing.T) {
 }
 
 func ptrBool(b bool) *bool { return &b }
+
+func TestGetPkgArgs(t *testing.T) {
+	tests := []struct {
+		args []string
+		want []string
+	}{
+		{[]string{"./...", "-race"}, []string{"./..."}},
+		{[]string{"./...", "-count=1"}, []string{"./..."}},
+		{[]string{"./a", "./b", "-timeout", "60s", "-bench", "."}, []string{"./a", "./b"}},
+		{[]string{"-race", "-count", "2", "./a", "./b", "-short"}, []string{"./a", "./b"}},
+	}
+	for _, tt := range tests {
+		if got := getPkgArgs(tt.args); !reflect.DeepEqual(got, tt.want) {
+			t.Errorf("getPkgArgs(%q) = %q, want %q", tt.args, got, tt.want)
+		}
+	}
+}
