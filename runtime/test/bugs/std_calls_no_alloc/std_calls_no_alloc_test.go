@@ -34,3 +34,36 @@ func TestWhitelistedStdFuncStillPatchable(t *testing.T) {
 		t.Fatalf("time.Now() = %v, want patched %v", got, fixed)
 	}
 }
+
+func BenchmarkStdTimeSubUnwhitelisted(b *testing.B) {
+	now := time.Now()
+	then := now.Add(-time.Hour)
+	b.ReportAllocs()
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		_ = now.Sub(then).Nanoseconds()
+	}
+}
+
+func BenchmarkStdTimeUnixUnwhitelisted(b *testing.B) {
+	now := time.Now()
+	b.ReportAllocs()
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		_ = now.Unix()
+	}
+}
+
+func TestOtherTimeMethodsDoNotAllocate(t *testing.T) {
+	now := time.Now()
+	then := now.Add(-time.Hour)
+	d := 90 * time.Second
+	allocs := testing.AllocsPerRun(100, func() {
+		_ = then.Unix()
+		_ = then.Equal(now)
+		_ = d.Seconds()
+	})
+	if allocs != 0 {
+		t.Fatalf("time methods outside the whitelist allocated %v times per run, want 0", allocs)
+	}
+}
