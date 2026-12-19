@@ -514,6 +514,12 @@ func (c *Scope) getPkgNameDecl(pkgPath string, name string) *edit.Decl {
 	if pkg == nil {
 		return nil
 	}
+	if !pkg.Parsed {
+		pkg = c.loadPackage(pkgPath)
+	}
+	if pkg == nil {
+		return nil
+	}
 	return pkg.Decls[name]
 }
 

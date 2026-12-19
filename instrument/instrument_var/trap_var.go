@@ -21,7 +21,7 @@ import (
 func TrapVariables(packages *edit.Packages, recorder *resolve.Recorder) error {
 	fset := packages.Fset
 	for _, pkg := range packages.Packages {
-		if !pkg.AllowInstrument {
+		if !pkg.AllowInstrument || !pkg.Parsed {
 			continue
 		}
 		var trapAll bool
