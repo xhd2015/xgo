@@ -149,7 +149,7 @@ func isFlagSpace(s byte) bool {
 	return s == ' ' || s == '\t' || s == '\r' || s == '\n'
 }
 
-func handleBuild(cmd string, args []string) error {
+func handleBuild(cmd string, args []string) (retErr error) {
 	cmdRun := cmd == "run"
 	cmdBuild := cmd == "build"
 	cmdTest := cmd == "test"
@@ -165,6 +165,21 @@ func handleBuild(cmd string, args []string) error {
 	opts, err := parseOptions(cmd, actualArgs)
 	if err != nil {
 		return err
+	}
+	profile, err := startXgoProfile(opts.profile)
+	if err != nil {
+		return err
+	}
+	if profile != nil {
+		defer func() {
+			if err := profile.Stop(); err != nil {
+				if retErr == nil {
+					retErr = err
+				} else {
+					logDebug("flush xgo profile: %v", err)
+				}
+			}
+		}()
 	}
 	remainArgs := opts.remainArgs
 	testArgs := opts.testArgs
@@ -822,7 +837,7 @@ xgo will try best to compile with newer xgo/runtime v%s, it's recommended to upg
 			execCmdEnv = append(execCmdEnv, exec_tool.XGO_COMPILER_SYNTAX_REWRITE_PACKAGES_SUM_FILE+"="+compilerExtraSumFile)
 		}
 
-		if len(overlayFS) > 0 {
+		if overlayFS.Len() > 0 {
 			generatedGoOverlay, err := overlayFS.MakeGoOverlay(filepath.Join(localXgoGenDir, "overlay"), overlay.Options{
 				NoLineDirective: noLineDirective,
 				PathMappings:    getPathMappings(instrumentGoroot, projectRoot),
@@ -1084,6 +1099,12 @@ xgo will try best to compile with newer xgo/runtime v%s, it's recommended to upg
 	logDebug("command executable path: %v", execCmd.Path)
 	if logCmdExec != nil {
 		logCmdExec()
+	}
+	// Stop profiling before the child go command runs: --xgo-profile-* only
+	// profiles the xgo process itself, and waiting for the child would else
+	// inflate the profile duration without recording any xgo CPU.
+	if err := profile.Stop(); err != nil {
+		return err
 	}
 	err = execCmd.Run()
 	if err != nil {

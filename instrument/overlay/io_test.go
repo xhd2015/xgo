@@ -242,8 +242,8 @@ func TestApplyFileRedirectsSingleIdentity(t *testing.T) {
 	fs := MakeOverlay()
 	parsed.ApplyFileRedirects(fs)
 	// One FS entry; both spellings resolve via absFileKey.
-	if len(fs) != 1 {
-		t.Fatalf("overlay entries = %d, want 1", len(fs))
+	if fs.Len() != 1 {
+		t.Fatalf("overlay entries = %d, want 1", fs.Len())
 	}
 	if fs.Get(srcLink) == nil {
 		t.Fatalf("Get(link spelling) miss")
