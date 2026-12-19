@@ -125,7 +125,7 @@ func importRuntimeDepGenOverlay(test bool, goroot string, goBinary string, goVer
 			return nil, err
 		}
 
-			overlayInfo, err := loadDependency(goroot, goBinary, goVersion, absModFile, xgoSrc, projectRoot, mainModule, vendorDir, overlayDir, runtimeModuleDir, forceCopyRuntime)
+		overlayInfo, err := loadDependency(goroot, goBinary, goVersion, absModFile, xgoSrc, projectRoot, mainModule, vendorDir, overlayDir, runtimeModuleDir, forceCopyRuntime)
 		if err != nil {
 			return nil, err
 		}
@@ -397,9 +397,12 @@ func loadDependency(goroot string, goBinary string, goVersion *goinfo.GoVersion,
 			fmt.Sprintf("-replace=%s=%s", constants.RUNTIME_MODULE, tmpRuntime),
 		}
 		// In Go 1.26+, 'go mod tidy' is required when using old go directives (e.g. go 1.14)
-		// with require/replace. Bump the go directive to at least 1.18 to avoid this.
-		if goVersion.Minor >= 26 {
-			modEditArgs = append(modEditArgs, fmt.Sprintf("-go=%d.%d", goVersion.Major, goVersion.Minor))
+		// with require/replace. Bump the go directive to the toolchain version to avoid
+		// this. Include the patch version: a dependency may declare e.g. go 1.26.0,
+		// which is higher than a bare go 1.26, and then go reports
+		// "updates to go.mod needed".
+		if goDirective := modGoDirective(goVersion); goDirective != "" {
+			modEditArgs = append(modEditArgs, "-go="+goDirective)
 		}
 		modEditArgs = append(modEditArgs, tmpGoMod)
 		err = cmd.Env([]string{
@@ -755,4 +758,21 @@ func createGoModPlaceholder(file string, modPath string, goVersion string) error
 		return err
 	}
 	return nil
+}
+
+// modGoDirective returns the value for `go mod edit -go=`, or "" when the
+// existing go directive does not need to be bumped. The patch version is
+// included because a dependency may declare e.g. `go 1.26.0`, which is higher
+// than a bare `go 1.26` and makes go report "updates to go.mod needed".
+func modGoDirective(goVersion *goinfo.GoVersion) string {
+	if goVersion.Minor < 26 {
+		return ""
+	}
+	// A prerelease toolchain (e.g. go1.27rc2) is below the release version
+	// (1.27.0), so writing the patch version would make go reject its own
+	// go.mod: "requires go >= 1.27.0 (running go 1.27rc2)".
+	if goVersion.Prerelease {
+		return fmt.Sprintf("%d.%d", goVersion.Major, goVersion.Minor)
+	}
+	return fmt.Sprintf("%d.%d.%d", goVersion.Major, goVersion.Minor, goVersion.Patch)
 }

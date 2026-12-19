@@ -43,6 +43,26 @@ type PkgRecorder struct {
 	NumVars int
 }
 
+// HasRefs reports whether the package has any recorded mock/var reference
+// that requires its AST to pick target functions or variables.
+func (c *PkgRecorder) HasRefs() bool {
+	if c == nil {
+		return false
+	}
+	if c.NumVars > 0 {
+		return true
+	}
+	for _, rec := range c.Names {
+		if rec == nil {
+			continue
+		}
+		if rec.HasMockRef || rec.HasVarTrap || len(rec.NamesHavingMock) > 0 {
+			return true
+		}
+	}
+	return false
+}
+
 func (c *PkgRecorder) GetOrInit(name string) *NameRecorder {
 	if c.Names == nil {
 		c.Names = make(map[string]*NameRecorder, 1)
@@ -120,7 +140,7 @@ type Scope struct {
 	File    *FileScope
 
 	Parent *Scope
-	Defs   map[string]*Define
+	Defs   map[string]Define
 	Names  map[string]bool
 
 	PkgDepth int
@@ -171,7 +191,7 @@ func (c *Scope) newScope() *Scope {
 }
 
 // tt:=tt --> creates a new scope in later phase
-func (c *Scope) splitScopeWithDef(defs map[string]*Define, names map[string]bool) {
+func (c *Scope) splitScopeWithDef(defs map[string]Define, names map[string]bool) {
 	clone := *c
 
 	c.Parent = &clone
@@ -186,9 +206,9 @@ func (c *Scope) Add(name string) {
 	c.Names[name] = true
 }
 
-func (c *Scope) AddDef(name string, def *Define) {
+func (c *Scope) AddDef(name string, def Define) {
 	if c.Defs == nil {
-		c.Defs = make(map[string]*Define, 1)
+		c.Defs = make(map[string]Define, 4)
 	}
 	c.Defs[name] = def
 }
@@ -206,15 +226,15 @@ func (c *Scope) Has(name string) bool {
 	return c.Parent != nil && c.Parent.Has(name)
 }
 
-func (c *Scope) GetDef(name string) *Define {
+func (c *Scope) GetDef(name string) (Define, bool) {
 	def, ok := c.Defs[name]
 	if ok {
-		return def
+		return def, true
 	}
 	if c.Parent != nil {
 		return c.Parent.GetDef(name)
 	}
-	return nil
+	return Define{}, false
 }
 
 func (c *Scope) needDetectVarTrap() bool {

@@ -149,6 +149,20 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
 			Fset:            fset,
 			// always load deps, should be fast enough
 			Deps: true,
+			// Only read/parse packages that can be instrumented or are
+			// explicitly requested. Other dependency packages stay as
+			// metadata placeholders and are materialized on demand during
+			// resolution (or for trap-all).
+			ParseFilter: func(pkg *goinfo.Package) bool {
+				if pkgWithinAnyModule(pkg.ImportPath, mainModule, includeAsMainModules) {
+					return true
+				}
+				if !pkg.DepOnly {
+					return true
+				}
+				isXgo, _ := config.CheckInstrument(pkg.ImportPath)
+				return isXgo
+			},
 		},
 	}
 	logDebug("start load: %v", loadArgs)
@@ -246,18 +260,40 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
 	}
 
 	logDebug("start instrumentVarTrap: len(mainPkgs)=%d", len(mainPkgs))
+	// ""->default
+	needTrapAll := trapAll == "true" || (trapAll == "" && recorder.HasTrapInterceptorRef)
+	var missing []*edit.Package
+	for _, pkg := range pkgs.Packages {
+		if pkg.Parsed || !pkg.AllowInstrument {
+			continue
+		}
+		goPkg := pkg.LoadPackage.GoPackage
+		mode := config.CheckInstrumentMode(goPkg.Standard, pkg.Main, pkg.Initial, needTrapAll)
+		if mode == config.InstrumentMode_None {
+			// A reference recorded by resolve (mock.Patch target / var trap
+			// target) still needs this package's AST. Stdlib whitelist mocks
+			// can reach this branch too.
+			if rec := recorder.Pkgs[goPkg.ImportPath]; rec == nil || !rec.HasRefs() {
+				continue
+			}
+		}
+		missing = append(missing, pkg)
+	}
+	if len(missing) > 0 {
+		logDebug("materialize dep packages for instrumentation: %d", len(missing))
+		if err := pkgs.MaterializePackages(missing); err != nil {
+			return nil, err
+		}
+	}
 	err = instrument_var.TrapVariables(pkgs, &recorder)
 	if err != nil {
 		return nil, err
 	}
 
-	// ""->default
-	needTrapAll := trapAll == "true" || (trapAll == "" && recorder.HasTrapInterceptorRef)
-
 	logDebug("start instrumentFuncTrap: len(packages)=%d, needTrapAll=%v", len(pkgs.Packages), needTrapAll)
 	var extraPkgs []*compiler_extra.Package
 	for _, pkg := range pkgs.Packages {
-		if !pkg.AllowInstrument {
+		if !pkg.AllowInstrument || !pkg.Parsed {
 			continue
 		}
 		pkgPath := pkg.LoadPackage.GoPackage.ImportPath
@@ -381,6 +417,9 @@ func md5sumTraps(files []*compiler_extra.File, hasVarTrap bool) string {
 func registerFuncTab(packages *edit.Packages) {
 	fset := packages.Fset
 	for _, pkg := range packages.Packages {
+		if !pkg.Parsed {
+			continue
+		}
 		pkgPath := pkg.LoadPackage.GoPackage.ImportPath
 		stdlib := pkg.LoadPackage.GoPackage.Standard
 		for _, file := range pkg.Files {
@@ -392,11 +431,14 @@ func registerFuncTab(packages *edit.Packages) {
 func applyInstrumentWithEditNotes(overlayFS overlay.Overlay, packages *edit.Packages, mayHaveCover bool, xgoOverrideContent func(absFile overlay.AbsFile, content string)) (int, error) {
 	updatedFiles := 0
 	for _, pkg := range packages.Packages {
+		if !pkg.Parsed {
+			continue
+		}
 		for _, file := range pkg.Files {
 			if !file.Edit.HasEdit() {
 				continue
 			}
-			content := string(file.Edit.Buffer().Bytes())
+			content := file.Edit.Buffer().String()
 			if mayHaveCover {
 				var err error
 				content, err = instrument_go.AddEditsNotes(file.Edit, file.File.AbsPath, strutil.ToReadonlyString(file.File.Content), content)
