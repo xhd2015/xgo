@@ -23,7 +23,13 @@ jobs:
     - name: Checkout merge branch
       env:
         HEAD_REF: ${{ github.head_ref }}
-      run: git checkout "$HEAD_REF"
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+      run: |
+          # For PRs from a fork, HEAD_REF lives in the fork and is not among
+          # the refs fetched from the base repo; fetch pull/<n>/head as a
+          # local branch with the same name.
+          git fetch origin "+pull/${PR_NUMBER}/head:refs/remotes/origin/${HEAD_REF}"
+          git checkout -B "$HEAD_REF" "refs/remotes/origin/${HEAD_REF}"
 
     - name: Set up Go
       uses: actions/setup-go@v5
