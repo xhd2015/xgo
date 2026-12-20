@@ -13,6 +13,10 @@ type GoVersion struct {
 	Minor int // 17
 	Patch int // 5
 
+	// Prerelease is set for toolchains like go1.27rc2 or go1.27beta1,
+	// whose Patch is 0 but which sort below the corresponding release.
+	Prerelease bool
+
 	OS   string
 	Arch string
 }
@@ -86,6 +90,7 @@ func ParseGoVersionNumber(version string) (*GoVersion, error) {
 				})
 				if idx > 0 {
 					num = num[:idx]
+					res.Prerelease = true
 				}
 			}
 			verInt, err := strconv.ParseInt(num, 10, 64)
