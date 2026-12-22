@@ -168,10 +168,13 @@ func pushMockReplacer(fn interface{}, replacer interface{}) func() {
 // the caller returned.
 // `mock` returns `false` if the original function should be called.
 func pushMockHandler(pc uintptr, recvPtr interface{}, handler func(fnInfo *core.FuncInfo, recvPtr interface{}, args []interface{}, results []interface{}) bool) func() {
+	enableTrapForPC(pc)
 	holder := &globalInterceptorHolder
 	if runtime.XgoInitFinished() {
 		stackData := getOrAttachStackData()
 		holder = &stackData.interceptors
+	} else {
+		markGlobalInterceptorHolderUsed()
 	}
 	if holder.mock == nil {
 		holder.mock = map[uintptr][]*mockHolder{}
@@ -204,6 +207,8 @@ func pushVarMockHandler(varAddr uintptr, mock func(fnInfo *core.FuncInfo, res in
 	if runtime.XgoInitFinished() {
 		stackData := getOrAttachStackData()
 		holder = &stackData.interceptors
+	} else {
+		markGlobalInterceptorHolderUsed()
 	}
 	if holder.varMock == nil {
 		holder.varMock = map[uintptr][]*varMockHolder{}
@@ -236,6 +241,8 @@ func pushVarPtrMockHandler(varAddr uintptr, mock func(fnInfo *core.FuncInfo, res
 	if runtime.XgoInitFinished() {
 		stackData := getOrAttachStackData()
 		holder = &stackData.interceptors
+	} else {
+		markGlobalInterceptorHolderUsed()
 	}
 	if holder.varPtrMock == nil {
 		holder.varPtrMock = map[uintptr][]*varMockHolder{}
