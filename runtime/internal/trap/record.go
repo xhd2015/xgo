@@ -138,13 +138,10 @@ func pushRecorderInterceptor(fn interface{}, preInterceptor PreInterceptor, post
 }
 
 func PushRecordHandler(pc uintptr, recvPtr interface{}, pre func(fnInfo *core.FuncInfo, recvPtr interface{}, args []interface{}, results []interface{}) (interface{}, bool), post func(fnInfo *core.FuncInfo, recvPtr interface{}, args []interface{}, results []interface{}, data interface{})) func() {
-	enableTrapForPC(pc)
 	holder := &globalInterceptorHolder
 	if runtime.XgoInitFinished() {
 		stack := getOrAttachStackData()
 		holder = &stack.interceptors
-	} else {
-		markGlobalInterceptorHolderUsed()
 	}
 	if holder.recorder == nil {
 		holder.recorder = map[uintptr][]*recorderHolder{}
@@ -177,8 +174,6 @@ func PushVarRecordHandler(varAddr uintptr, pre func(fnInfo *core.FuncInfo, res i
 	if runtime.XgoInitFinished() {
 		stack := getOrAttachStackData()
 		holder = &stack.interceptors
-	} else {
-		markGlobalInterceptorHolderUsed()
 	}
 	if holder.varRecorder == nil {
 		holder.varRecorder = map[uintptr][]*varRecordHolder{}
@@ -211,8 +206,6 @@ func PushVarPtrRecordHandler(varAddr uintptr, pre func(fnInfo *core.FuncInfo, re
 	if runtime.XgoInitFinished() {
 		stack := getOrAttachStackData()
 		holder = &stack.interceptors
-	} else {
-		markGlobalInterceptorHolderUsed()
 	}
 	if holder.varPtrRecorder == nil {
 		holder.varPtrRecorder = map[uintptr][]*varRecordHolder{}

@@ -116,9 +116,7 @@ type File struct {
 }
 
 type FuncInfo struct {
-	InfoVar string
-	// TrapOnVar is the flag the guard of the function checks, if guarded
-	TrapOnVar    string
+	InfoVar      string
 	FuncDecl     *ast.FuncDecl
 	IdentityName string
 	RecvPtr      bool

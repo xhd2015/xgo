@@ -77,8 +77,7 @@ func Inspect(f interface{}) (recvPtr interface{}, funcInfo *core.FuncInfo, funcP
 		}
 	}
 
-	// retrieve receive ptr: the call must reach trap
-	enableTrapFor(funcInfo)
+	// retrieve receive ptr
 	callFn := func() {
 		stack := getOrAttachStackData()
 		stack.inspecting = func(pc uintptr, f *core.FuncInfo, actRecvPtr interface{}, args []interface{}, results []interface{}) {

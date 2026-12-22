@@ -42,8 +42,8 @@ const NUMBER = 676
 //
 // finally you will find that the two groups of constants are the same.
 const CORE_VERSION = "1.2.2"
-const CORE_REVISION = "9859e1a49c5ed329aaef0a3f09bf3a95ff5a379b+1"
-const CORE_NUMBER = 676
+const CORE_REVISION = "c560347800d459ee6ec70cbcd6ff005599c14a99+1"
+const CORE_NUMBER = 642
 
 func getRevision() string {
 	return formatRevision(VERSION, REVISION, NUMBER)
