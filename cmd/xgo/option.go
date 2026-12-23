@@ -797,8 +797,11 @@ func getPkgArgs(args []string) []string {
 	for i := 0; i < n; i++ {
 		arg := args[i]
 		if !strings.HasPrefix(arg, "-") {
-			// stop at first non-arg
-			newArgs = append(newArgs, args[i:]...)
+			newArgs = append(newArgs, arg)
+			continue
+		}
+		if len(newArgs) > 0 {
+			// The first flag after a package ends the go test package list.
 			break
 		}
 		if arg == "-args" {
