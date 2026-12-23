@@ -31,6 +31,8 @@ var __xgo_var_trap func(info unsafe.Pointer, varAddr interface{}, res interface{
 var __xgo_var_ptr_trap func(info unsafe.Pointer, varAddr interface{}, res interface{})
 
 func XgoTrap(info interface{}, recvPtr interface{}, args []interface{}, results []interface{}) (func(), bool) {
+if !__xgo_can_trap() { return nil, false }
+
 	if __xgo_trap == nil {
 		return nil, false
 	}
@@ -38,6 +40,8 @@ func XgoTrap(info interface{}, recvPtr interface{}, args []interface{}, results 
 }
 
 func XgoTrapVar(info interface{}, varAddr interface{}, res interface{}) {
+if !__xgo_can_trap() { return  }
+
 	if __xgo_var_trap == nil {
 		return
 	}
@@ -45,6 +49,8 @@ func XgoTrapVar(info interface{}, varAddr interface{}, res interface{}) {
 }
 
 func XgoTrapVarPtr(info interface{}, varAddr interface{}, res interface{}) {
+if !__xgo_can_trap() { return  }
+
 	if __xgo_var_ptr_trap == nil {
 		return
 	}
@@ -306,6 +312,8 @@ var __xgo_trap_skip uint32
 // when nothing makes every function skip it, or when something was
 // registered for that function, which sets its flag.
 func XgoTrapOn(flag *uint32) bool {
+if !__xgo_can_trap() { return false }
+
 	return __xgo_atomic.Load(&__xgo_trap_skip) == 0 || __xgo_atomic.Load(flag) != 0
 }
 
@@ -315,4 +323,13 @@ func XgoSetTrapSkip(skip bool) {
 		v = 1
 	}
 	__xgo_atomic.Store(&__xgo_trap_skip, v)
+}
+
+// __xgo_can_trap must run before reading trap state or invoking user code.
+// Runtime callbacks can run on g0 (even with m.curg set), on gsignal, or
+// while holding runtime locks. They cannot safely allocate, defer or block.
+//go:nosplit
+func __xgo_can_trap() bool {
+	gp := getg()
+	return gp == gp.m.curg && gp.m.locks == 0
 }
