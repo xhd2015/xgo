@@ -1,11 +1,12 @@
 package overlay
 
 import (
+	"bytes"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
 
-	"github.com/xhd2015/xgo/instrument/patch"
 	"github.com/xhd2015/xgo/support/fileutil"
 )
 
@@ -147,6 +148,75 @@ func getPathMapping(path string, mappings []PathMapping) string {
 	return path
 }
 
+func writeOverlayFileIfChanged(file, lineDirective, content string, fileBuf, expectedBuf []byte) error {
+	totalSize := int64(len(lineDirective) + len(content))
+	if info, err := os.Stat(file); err == nil && info.Mode().IsRegular() && info.Size() == totalSize {
+		same, err := overlayFileContentEquals(file, lineDirective, content, fileBuf, expectedBuf)
+		if err != nil {
+			return err
+		}
+		if same {
+			return nil
+		}
+	}
+	f, err := os.OpenFile(file, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0644)
+	if err != nil {
+		return err
+	}
+	writeErr := writeOverlaySegments(f, lineDirective, content)
+	closeErr := f.Close()
+	if writeErr != nil {
+		return writeErr
+	}
+	return closeErr
+}
+
+func writeOverlaySegments(f *os.File, parts ...string) error {
+	for _, part := range parts {
+		if part == "" {
+			continue
+		}
+		if _, err := f.WriteString(part); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func overlayFileContentEquals(file, lineDirective, content string, fileBuf, expectedBuf []byte) (bool, error) {
+	f, err := os.Open(file)
+	if err != nil {
+		return false, err
+	}
+	defer f.Close()
+	expected := io.MultiReader(strings.NewReader(lineDirective), strings.NewReader(content))
+	for {
+		n, readErr := f.Read(fileBuf)
+		if n > 0 {
+			if _, err := io.ReadFull(expected, expectedBuf[:n]); err != nil {
+				if err == io.EOF || err == io.ErrUnexpectedEOF {
+					return false, nil
+				}
+				return false, err
+			}
+			if !bytes.Equal(fileBuf[:n], expectedBuf[:n]) {
+				return false, nil
+			}
+		}
+		if readErr != nil {
+			if readErr == io.EOF {
+				var one [1]byte
+				m, err := expected.Read(one[:])
+				if m == 0 && (err == io.EOF || err == nil) {
+					return true, nil
+				}
+				return false, nil
+			}
+			return false, readErr
+		}
+	}
+}
+
 func (o Overlay) MakeGoOverlay(overlayDir string, opts Options) (*GoOverlay, error) {
 	noLineDirective := opts.NoLineDirective
 	pathMappings := opts.PathMappings
@@ -156,20 +226,26 @@ func (o Overlay) MakeGoOverlay(overlayDir string, opts Options) (*GoOverlay, err
 		return nil, err
 	}
 	replace := make(Replace, len(o))
+	madeDirs := make(map[string]bool)
+	const compareBufSize = 32 * 1024
+	fileBuf := make([]byte, compareBufSize)
+	expectedBuf := make([]byte, compareBufSize)
 	for absFile, fileOverlay := range o {
 		if fileOverlay.hasOverriddenContent {
 			absFilePath := getPathMapping(string(absFile), pathMappings)
 			writeFile := fileutil.RebaseAbsPath(absOverlayDir, absFilePath)
-			err := os.MkdirAll(filepath.Dir(writeFile), 0755)
-			if err != nil {
-				return nil, err
+			dir := filepath.Dir(writeFile)
+			if !madeDirs[dir] {
+				if err := os.MkdirAll(dir, 0755); err != nil {
+					return nil, err
+				}
+				madeDirs[dir] = true
 			}
-			content := fileOverlay.Content
+			lineDirective := ""
 			if !noLineDirective {
-				content = patch.FmtLineDirective(string(absFile), 1) + "\n" + content
+				lineDirective = "//line " + string(absFile) + ":1\n"
 			}
-			err = os.WriteFile(writeFile, []byte(content), 0644)
-			if err != nil {
+			if err := writeOverlayFileIfChanged(writeFile, lineDirective, fileOverlay.Content, fileBuf, expectedBuf); err != nil {
 				return nil, err
 			}
 			replace[AbsFile(filepath.ToSlash(string(absFile)))] = AbsFile(filepath.ToSlash(writeFile))

@@ -402,7 +402,7 @@ func applyInstrumentWithEditNotes(overlayFS overlay.Overlay, packages *edit.Pack
 			if !file.Edit.HasEdit() {
 				continue
 			}
-			content := string(file.Edit.Buffer().Bytes())
+			content := file.Edit.Buffer().String()
 			if mayHaveCover {
 				var err error
 				content, err = instrument_go.AddEditsNotes(file.Edit, file.File.AbsPath, strutil.ToReadonlyString(file.File.Content), content)

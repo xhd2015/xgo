@@ -6,6 +6,7 @@ import (
 	"runtime"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestAbsFileKeyUnifiesSlashAndNative(t *testing.T) {
@@ -152,5 +153,75 @@ func TestAbsFileKeyUnifiesWindowsStyleSeparators(t *testing.T) {
 	got := fs.Get(AbsFile(file)) // native backslashes
 	if got == nil || got.Content != "instrumented" {
 		t.Fatalf("windows native Get after slash OverrideContent: got %#v", got)
+	}
+}
+
+func TestMakeGoOverlayLineDirectiveAndWriteIfChanged(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	src := filepath.Join(dir, "subject.go")
+	if err := os.WriteFile(src, []byte("package p\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	fs := MakeOverlay()
+	fs.OverrideContent(AbsFile(src), "package p\nfunc F() {}\n")
+	genDir := filepath.Join(dir, "gen")
+	goOverlay, err := fs.MakeGoOverlay(genDir, Options{
+		PathMappings: []PathMapping{{From: dir, To: "PROJECT"}},
+	})
+	if err != nil {
+		t.Fatalf("MakeGoOverlay: %v", err)
+	}
+	key := absFileKey(AbsFile(src))
+	target := string(goOverlay.Replace[AbsFile(filepath.ToSlash(string(key)))])
+	if target == "" {
+		t.Fatalf("missing Replace entry for %q: %#v", src, goOverlay.Replace)
+	}
+	want := "//line " + string(key) + ":1\npackage p\nfunc F() {}\n"
+	got, err := os.ReadFile(target)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != want {
+		t.Fatalf("written content = %q, want %q", got, want)
+	}
+
+	// Unchanged content must not be rewritten.
+	past := time.Now().Add(-time.Hour).Truncate(time.Second)
+	if err := os.Chtimes(target, past, past); err != nil {
+		t.Fatal(err)
+	}
+	before, err := os.Stat(target)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := fs.MakeGoOverlay(genDir, Options{
+		PathMappings: []PathMapping{{From: dir, To: "PROJECT"}},
+	}); err != nil {
+		t.Fatalf("second MakeGoOverlay: %v", err)
+	}
+	after, err := os.Stat(target)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !after.ModTime().Equal(before.ModTime()) {
+		t.Fatalf("unchanged overlay file was rewritten: mtime %v -> %v", before.ModTime(), after.ModTime())
+	}
+
+	// Changed content must be rewritten.
+	fs.OverrideContent(AbsFile(src), "package p\nfunc F() { /* new */ }\n")
+	if _, err := fs.MakeGoOverlay(genDir, Options{
+		PathMappings: []PathMapping{{From: dir, To: "PROJECT"}},
+	}); err != nil {
+		t.Fatalf("third MakeGoOverlay: %v", err)
+	}
+	got, err = os.ReadFile(target)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want = "//line " + string(key) + ":1\npackage p\nfunc F() { /* new */ }\n"
+	if string(got) != want {
+		t.Fatalf("updated content = %q, want %q", got, want)
 	}
 }
