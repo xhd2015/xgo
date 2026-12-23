@@ -63,7 +63,11 @@ func (c *Scope) traverseStmt(node ast.Stmt) {
 
 			// has name conflicts
 			var hasNameConflicts bool
-			var defs map[string]*Define
+			type namedDef struct {
+				name string
+				def  Define
+			}
+			defs := make([]namedDef, 0, leftTotal)
 			for i, lhs := range node.Lhs {
 				if name, ok := lhs.(*ast.Ident); ok {
 					if isBlankName(name.Name) {
@@ -81,26 +85,29 @@ func (c *Scope) traverseStmt(node ast.Stmt) {
 						defIdx = i
 						rhs = node.Rhs[0]
 					}
-					if defs == nil {
-						defs = make(map[string]*Define)
-					}
-					defs[name.Name] = &Define{
-						Expr:  rhs,
-						Index: defIdx,
-					}
+					defs = append(defs, namedDef{
+						name: name.Name,
+						def: Define{
+							Expr:  rhs,
+							Index: defIdx,
+						},
+					})
 				}
 			}
 
 			// should start a new scope
 			if !hasNameConflicts {
-				for name, def := range defs {
-					c.AddDef(name, def)
+				for _, entry := range defs {
+					c.AddDef(entry.name, entry.def)
 				}
 			} else {
-				for _, def := range defs {
+				defMap := make(map[string]Define, len(defs))
+				for _, entry := range defs {
+					def := entry.def
 					def.Split = true
+					defMap[entry.name] = def
 				}
-				c.splitScopeWithDef(defs, nil)
+				c.splitScopeWithDef(defMap, nil)
 			}
 		}
 	case *ast.TypeSwitchStmt:
