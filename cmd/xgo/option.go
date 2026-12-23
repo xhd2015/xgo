@@ -125,6 +125,9 @@ type options struct {
 	// after patching. Used by tests to speed up src-only comparisons.
 	skipRebuildCompilerAndGo bool
 
+	// --xgo-profile-* flags: profile the xgo process itself
+	profile profileOptions
+
 	remainArgs []string
 
 	testArgs   []string
@@ -201,6 +204,7 @@ func parseOptions(cmd string, args []string) (*options, error) {
 	var useFilePatches *bool
 	var patchGorootInPlace bool
 	var skipRebuildCompilerAndGo bool
+	var profileRaw profileRawOptions
 
 	nArg := len(args)
 
@@ -331,6 +335,76 @@ func parseOptions(cmd string, args []string) (*options, error) {
 			Single: true,
 			Set: func(v string) {
 				xgoRaceSafe = v == "" || v == "true"
+			},
+		},
+		{
+			Flags: []string{"--xgo-profile-cpuprofile"},
+			Set: func(v string) {
+				profileRaw.cpuProfile = v
+				profileRaw.cpuProfileSet = true
+			},
+		},
+		{
+			Flags: []string{"--xgo-profile-memprofile"},
+			Set: func(v string) {
+				profileRaw.memProfile = v
+				profileRaw.memProfileSet = true
+			},
+		},
+		{
+			Flags: []string{"--xgo-profile-memprofilerate"},
+			Set: func(v string) {
+				profileRaw.memProfileRate = v
+				profileRaw.memProfileRateSet = true
+			},
+		},
+		{
+			Flags: []string{"--xgo-profile-blockprofile"},
+			Set: func(v string) {
+				profileRaw.blockProfile = v
+				profileRaw.blockProfileSet = true
+			},
+		},
+		{
+			Flags: []string{"--xgo-profile-blockprofilerate"},
+			Set: func(v string) {
+				profileRaw.blockProfileRate = v
+				profileRaw.blockProfileRateSet = true
+			},
+		},
+		{
+			Flags: []string{"--xgo-profile-mutexprofile"},
+			Set: func(v string) {
+				profileRaw.mutexProfile = v
+				profileRaw.mutexProfileSet = true
+			},
+		},
+		{
+			Flags: []string{"--xgo-profile-mutexprofilefraction"},
+			Set: func(v string) {
+				profileRaw.mutexProfileFraction = v
+				profileRaw.mutexProfileFractionSet = true
+			},
+		},
+		{
+			Flags: []string{"--xgo-profile-goroutineprofile"},
+			Set: func(v string) {
+				profileRaw.goroutineProfile = v
+				profileRaw.goroutineProfileSet = true
+			},
+		},
+		{
+			Flags: []string{"--xgo-profile-threadcreateprofile"},
+			Set: func(v string) {
+				profileRaw.threadCreateProfile = v
+				profileRaw.threadCreateProfileSet = true
+			},
+		},
+		{
+			Flags: []string{"--xgo-profile-trace"},
+			Set: func(v string) {
+				profileRaw.traceFile = v
+				profileRaw.traceFileSet = true
 			},
 		},
 	}
@@ -595,6 +669,11 @@ func parseOptions(cmd string, args []string) (*options, error) {
 		return nil, fmt.Errorf("unrecognized flag: %s", arg)
 	}
 
+	profileOpts, err := profileRaw.build()
+	if err != nil {
+		return nil, err
+	}
+
 	return &options{
 		flagA:       flagA,
 		flagV:       flagV,
@@ -648,17 +727,18 @@ func parseOptions(cmd string, args []string) (*options, error) {
 
 		unified: unified,
 
-		remainArgs:      remainArgs,
-		testArgs:        testArgs,
-		buildFlags:      buildFlags,
-		progFlags:       progFlags,
-		noLineDirective: noLineDirective,
-		deleteFlag:      deleteFlag,
-		goFlag:          goFlag,
-		xgoRaceSafe:     xgoRaceSafe,
-		useFilePatches:      useFilePatches,
-		patchGorootInPlace:  patchGorootInPlace,
+		remainArgs:               remainArgs,
+		testArgs:                 testArgs,
+		buildFlags:               buildFlags,
+		progFlags:                progFlags,
+		noLineDirective:          noLineDirective,
+		deleteFlag:               deleteFlag,
+		goFlag:                   goFlag,
+		xgoRaceSafe:              xgoRaceSafe,
+		useFilePatches:           useFilePatches,
+		patchGorootInPlace:       patchGorootInPlace,
 		skipRebuildCompilerAndGo: skipRebuildCompilerAndGo,
+		profile:                  profileOpts,
 	}, nil
 }
 

@@ -75,6 +75,10 @@ type Packages struct {
 type Package struct {
 	LoadPackage *load.Package
 	Files       []*File
+	// Parsed is false for metadata-only placeholder packages (Files is nil).
+	// They are materialized on demand via Packages.LoadPackage /
+	// MaterializePackages.
+	Parsed bool
 
 	Decls map[string]*Decl
 
@@ -180,23 +184,30 @@ func (c *Packages) Add(packages *load.Packages) {
 		c.PackageByPath = make(map[string]*Package, len(packages.Packages))
 	}
 	for _, pkg := range packages.Packages {
-		files := make([]*File, len(pkg.Files))
-		for j, file := range pkg.Files {
-			files[j] = &File{
-				File:  file,
-				Index: j,
-				Edit:  goedit.New(packages.Fset, strutil.ToReadonlyString(file.Content)),
-			}
-		}
 		p := &Package{
 			LoadPackage: pkg,
-			Files:       files,
+			Parsed:      pkg.Parsed,
 		}
+		c.populatePackage(p)
 		// add flag
 		InitPkgFlag(p)
 		c.Packages = append(c.Packages, p)
 		c.PackageByPath[pkg.GoPackage.ImportPath] = p
 	}
+}
+
+// populatePackage (re)builds the editable file layer from pkg.LoadPackage.
+func (c *Packages) populatePackage(pkg *Package) {
+	files := make([]*File, len(pkg.LoadPackage.Files))
+	for j, file := range pkg.LoadPackage.Files {
+		files[j] = &File{
+			File:  file,
+			Index: j,
+			Edit:  goedit.New(c.Fset, strutil.ToReadonlyString(file.Content)),
+		}
+	}
+	pkg.Files = files
+	pkg.Parsed = pkg.LoadPackage.Parsed
 }
 
 func (p *Packages) Filter(f func(pkg *Package) bool) []*Package {
