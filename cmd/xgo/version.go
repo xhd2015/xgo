@@ -7,8 +7,8 @@ import "fmt"
 // VERSION is manually updated when needed a new tag
 // if you did not install git hooks, you can manually update them
 const VERSION = "1.2.9"
-const REVISION = "9859e1a49c5ed329aaef0a3f09bf3a95ff5a379b+1"
-const NUMBER = 676
+const REVISION = "2f63fd5eb7a7434710512cb98012e7d176c07ff1+1"
+const NUMBER = 677
 
 // Rationale: xgo consists of these modules:
 //
@@ -42,8 +42,8 @@ const NUMBER = 676
 //
 // finally you will find that the two groups of constants are the same.
 const CORE_VERSION = "1.2.2"
-const CORE_REVISION = "9859e1a49c5ed329aaef0a3f09bf3a95ff5a379b+1"
-const CORE_NUMBER = 676
+const CORE_REVISION = "2f63fd5eb7a7434710512cb98012e7d176c07ff1+1"
+const CORE_NUMBER = 677
 
 func getRevision() string {
 	return formatRevision(VERSION, REVISION, NUMBER)
