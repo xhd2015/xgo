@@ -761,10 +761,10 @@ func modGoDirective(goVersion *goinfo.GoVersion) string {
 	if goVersion.Minor < 26 {
 		return ""
 	}
-	// A prerelease toolchain (e.g. go1.27rc2) is below the release version
-	// (1.27.0), so writing the patch version would make go reject its own
-	// go.mod: "requires go >= 1.27.0 (running go 1.27rc2)".
-	if goVersion.Prerelease {
+	// A prerelease or development toolchain (e.g. go1.27rc2, go1.28-devel)
+	// sorts below the corresponding release version (1.27.0, 1.28.0), so
+	// writing the patch version would make go reject its own go.mod.
+	if goVersion.Development || goVersion.Prerelease {
 		return fmt.Sprintf("%d.%d", goVersion.Major, goVersion.Minor)
 	}
 	return fmt.Sprintf("%d.%d.%d", goVersion.Major, goVersion.Minor, goVersion.Patch)
