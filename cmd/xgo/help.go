@@ -31,6 +31,25 @@ Examples of Trace:
     xgo test -run TestSomething --strace ./      test and collect stack trace
     xgo tool trace TestSomething.json            view collected stack trace
 
+Examples of profiling xgo itself:
+    xgo test --xgo-cpuprofile xgo.cpu ./...
+    go tool pprof -top xgo.cpu
+
+The profile flags below profile the xgo process itself, not the test binary.
+Unprefixed go test flags such as -cpuprofile still go to 'go test' and profile
+the test binary.
+
+    --xgo-cpuprofile FILE              write xgo process CPU profile
+    --xgo-memprofile FILE              write xgo process heap profile
+    --xgo-memprofilerate N             set memory profiling rate
+    --xgo-blockprofile FILE            write xgo process block profile
+    --xgo-blockprofilerate N           set block profiling rate (default 1)
+    --xgo-mutexprofile FILE            write xgo process mutex profile
+    --xgo-mutexprofilefraction N       set mutex profiling fraction (default 1)
+    --xgo-goroutineprofile FILE        write xgo process goroutine profile
+    --xgo-threadcreateprofile FILE     write xgo process threadcreate profile
+    --xgo-profile-trace FILE           write xgo process execution trace (go tool trace)
+
 Example of Test Explorer:
     xgo e                                        open test explorer, alias for xgo tool test-explorer
     xgo explorer                                 alias for xgo tool test-explorer
