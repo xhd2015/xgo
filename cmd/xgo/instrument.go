@@ -50,13 +50,25 @@ type instrumentResult struct {
 	// traceImportsAdded: import _ "…/runtime/trace" was added to the
 	// packages of the command
 	traceImportsAdded bool
+	stats             *instrumentStats
+}
+
+func instrumentResultWithStats(st *instrumentStats) *instrumentResult {
+	if st == nil {
+		return nil
+	}
+	return &instrumentResult{stats: st}
 }
 
 // goroot is critical for stdlib
 // includeAsMainModules: extra module paths treated as main for mock/trap (option B:
 // reclassify packages already on the load graph; do not bulk-load module/...).
-func instrumentUserCode(goroot string, projectDir string, projectRoot string, goVersion *goinfo.GoVersion, xgoSrc string, mod string, modfile string, mainModule string, includeAsMainModules []string, xgoRuntimeModuleDir string, mayHaveCover bool, overlayFS overlay.Overlay, overlayFile string, includeTest bool, rules []Rule, trapPkgs []string, trapAll string, collectTestTrace bool, collectTestTraceDir string, xgoRaceSafe bool, goFlag bool, triedUpgrade bool, trimpath bool, pkgPatterns []string, addTraceImports bool) (*instrumentResult, error) {
+func instrumentUserCode(goroot string, projectDir string, projectRoot string, goVersion *goinfo.GoVersion, xgoSrc string, mod string, modfile string, mainModule string, includeAsMainModules []string, xgoRuntimeModuleDir string, mayHaveCover bool, overlayFS overlay.Overlay, overlayFile string, includeTest bool, rules []Rule, trapPkgs []string, trapAll string, collectTestTrace bool, collectTestTraceDir string, xgoRaceSafe bool, goFlag bool, triedUpgrade bool, trimpath bool, pkgPatterns []string, addTraceImports bool, collectStats bool) (*instrumentResult, error) {
 	logDebug("instrumentUserSpace: mod=%s, modfile=%s, xgoRuntimeModuleDir=%s, includeTest=%v, collectTestTrace=%v, includeAsMainModules=%v, overlayFile=%s", mod, modfile, xgoRuntimeModuleDir, includeTest, collectTestTrace, includeAsMainModules, overlayFile)
+	var st *instrumentStats
+	if collectStats {
+		st = &instrumentStats{}
+	}
 	if mod == "" {
 		// check vendor dir
 		vendorDir, err := getVendorDir(projectRoot)
@@ -164,6 +176,7 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
 		return r.pkgs, r.err
 	}
 
+	linkStart := time.Now()
 	xgoPkgs, err := instrument_xgo_runtime.LinkXgoRuntime(goroot, projectDir, xgoRuntimeModuleDir, goVersion, overlayFS, overrideXgoContent, instrument_xgo_runtime.LinkOptions{
 		Fset:                fset,
 		Mod:                 mod,
@@ -179,9 +192,16 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
 			return readRuntimeGenFile(xgoSrc, path)
 		},
 	})
+	if st != nil {
+		st.Phases.RuntimeLink = time.Since(linkStart).Milliseconds()
+		if xgoPkgs != nil {
+			st.Runtime.RuntimeLinked = true
+			st.Runtime.RuntimePackages = len(xgoPkgs.Packages)
+		}
+	}
 	if err != nil {
 		if err == instrument_xgo_runtime.ErrLinkFileNotRequired {
-			return nil, nil
+			return instrumentResultWithStats(st), nil
 		}
 		if err == instrument_xgo_runtime.ErrLinkFileNotFound {
 			if !goFlag {
@@ -190,7 +210,7 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
   import _ %q
 	`, constants.RUNTIME_INTERNAL_TRAP_PKG, constants.RUNTIME_INTERNAL_TRAP_PKG)
 			}
-			return nil, nil
+			return instrumentResultWithStats(st), nil
 		}
 		if errors.Is(err, instrument_xgo_runtime.ErrRuntimeVersionDeprecatedV1_0_0) {
 			if !goFlag {
@@ -199,18 +219,28 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
 				}
 				return nil, fmt.Errorf("xgo v%s cannot work with deprecated xgo/runtime: %w, upgrade with:\n  go get %s@latest", VERSION, err, constants.RUNTIME_MODULE)
 			}
-			return nil, nil
+			return instrumentResultWithStats(st), nil
 		}
 		return nil, err
 	}
 	funcTabPkg := xgoPkgs.PackageByPath[constants.RUNTIME_FUNCTAB_PKG]
 	if funcTabPkg == nil || !hasFunc(funcTabPkg, constants.RUNTIME_FUNCTAB_REGISTER) {
 		logDebug("skip functab registering")
-		return nil, nil
+		return instrumentResultWithStats(st), nil
 	}
 
 	logDebug("start load: %v", loadArgs)
+	loadStart := time.Now()
 	loadPackages, err := load.LoadPackages(loadArgs, pkgs.LoadOptions)
+	if st != nil {
+		st.Phases.LoadPackages = time.Since(loadStart).Milliseconds()
+		if loadPackages != nil {
+			st.Files.Scanned = loadPackages.Stats.Files
+			st.Files.Parsed = loadPackages.Stats.FilesParsed
+			st.Files.ParseErrors = loadPackages.Stats.FilesError
+			st.Files.TooLarge = loadPackages.Stats.FilesTooLarge
+		}
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -259,6 +289,14 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
 		}
 	}
 	logDebug("instrument: main pkgs=%d, init pkgs=%d, depOnly pkgs=%d, xgo pkgs=%d, allow pkgs=%d", mainCnt, initCnt, depOnlyCnt, xgoCnt, allowCnt)
+	if st != nil {
+		st.Packages.Loaded = len(pkgs.Packages)
+		st.Packages.Main = mainCnt
+		st.Packages.Initial = initCnt
+		st.Packages.DepOnly = depOnlyCnt
+		st.Packages.Xgo = xgoCnt
+		st.Packages.AllowInstrument = allowCnt
+	}
 
 	// insert func trap
 	// disable instrumenting xgo/runtime, except xgo/runtime/test
@@ -267,8 +305,12 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
 	mainPkgs := pkgs.Filter(func(pkg *edit.Package) bool {
 		return pkg.Main && pkg.AllowInstrument
 	})
+	collectStart := time.Now()
 	for _, pkg := range mainPkgs {
 		resolve.CollectDecls(pkg)
+	}
+	if st != nil {
+		st.Phases.CollectDecls = time.Since(collectStart).Milliseconds()
 	}
 
 	// List every import of the files traverse visits that is not listed
@@ -298,6 +340,9 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
 
 	var recorder resolve.Recorder
 	err = resolve.Traverse(reg, mainPkgs, &recorder)
+	if st != nil {
+		st.Phases.Traverse = time.Since(traverseBegin).Milliseconds()
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -306,6 +351,7 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
 	// Option B: reclassify packages loaded during traverse (deps pulled by
 	// imports/mock-refs) as main when they fall under include-as modules.
 	// Initial load often does not yet include those packages.
+	extraMainTotal := 0
 	if len(includeAsMainModules) > 0 {
 		var extraMain int
 		for _, pkg := range pkgs.Packages {
@@ -319,33 +365,59 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
 				logDebug("instrument: post-traverse include-as-main pkg=%s", pkgPath)
 			}
 		}
+		extraMainTotal = extraMain
 		if extraMain > 0 {
 			logDebug("instrument: post-traverse extra main pkgs=%d", extraMain)
 			// Collect decls on newly main packages so var trap / resolve stay consistent.
 			newMainPkgs := pkgs.Filter(func(pkg *edit.Package) bool {
 				return pkg.Main && pkg.AllowInstrument
 			})
+			collectExtraStart := time.Now()
 			for _, pkg := range newMainPkgs {
 				resolve.CollectDecls(pkg)
+			}
+			if st != nil {
+				st.Phases.CollectDecls += time.Since(collectExtraStart).Milliseconds()
 			}
 			mainPkgs = newMainPkgs
 		}
 	}
+	if st != nil {
+		st.Packages.TraversedMain = len(mainPkgs)
+		st.Packages.ExtraMain = extraMainTotal
+	}
 
 	logDebug("start instrumentVarTrap: len(mainPkgs)=%d", len(mainPkgs))
+	varsStart := time.Now()
 	err = instrument_var.TrapVariables(pkgs, &recorder)
+	if st != nil {
+		st.Phases.InstrumentVars = time.Since(varsStart).Milliseconds()
+	}
 	if err != nil {
 		return nil, err
+	}
+	if st != nil {
+		for _, pkg := range pkgs.Packages {
+			for _, file := range pkg.Files {
+				st.Files.TrapVars += len(file.TrapVars)
+			}
+		}
 	}
 
 	// ""->default
 	needTrapAll := trapAll == "true" || (trapAll == "" && recorder.HasTrapInterceptorRef)
+	if st != nil {
+		st.Runtime.HasTrapInterceptorRef = recorder.HasTrapInterceptorRef
+		st.Runtime.NeedTrapAll = needTrapAll
+		st.Packages.RecordedPkgs = len(recorder.Pkgs)
+	}
 	if needTrapAll {
 		// exported functions of every dependency are instrumented
 		pkgs.ParseDeferred()
 	}
 
 	logDebug("start instrumentFuncTrap: len(packages)=%d, needTrapAll=%v", len(pkgs.Packages), needTrapAll)
+	funcsStart := time.Now()
 	// packages are instrumented in parallel: each one edits only its own
 	// files; the recorder is not safe for concurrent use, look it up first
 	pkgRecorders := make([]*resolve.PkgRecorder, len(pkgs.Packages))
@@ -355,6 +427,9 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
 		}
 	}
 	pkgExtras := make([]*compiler_extra.Package, len(pkgs.Packages))
+	pkgModes := make([]config.InstrumentMode, len(pkgs.Packages))
+	pkgTrapFuncs := make([]int, len(pkgs.Packages))
+	pkgTestSkipped := make([]int, len(pkgs.Packages))
 	forEachParallel(len(pkgs.Packages), func(i int) {
 		pkg := pkgs.Packages[i]
 		if !pkg.AllowInstrument {
@@ -379,12 +454,14 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
 		}
 
 		mode := config.CheckInstrumentMode(stdlib, main, initial, needTrapAll)
+		pkgModes[i] = mode
 
 		var extraFiles []*compiler_extra.File
 		pkgExtraQuota := config.MAX_EXTRA_FUNCS_PER_PKG
 		for _, file := range pkg.Files {
 			if !pkg.Main && strings.HasSuffix(file.File.Name, "_test.go") {
 				// skip test files outside main package
+				pkgTestSkipped[i]++
 				continue
 			}
 			funcs, extraFuncs := instrument_func.TrapFuncs(file.Edit, pkgPath, file.File.Syntax, file.Index, instrument_func.Options{
@@ -395,6 +472,7 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
 				PkgExtraQuota:  &pkgExtraQuota,
 			})
 			file.TrapFuncs = append(file.TrapFuncs, funcs...)
+			pkgTrapFuncs[i] += len(funcs)
 
 			// interface types
 			var extraInterfaces []*compiler_extra.Interface
@@ -447,10 +525,42 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
 			extraPkgs = append(extraPkgs, extra)
 		}
 	}
+	if st != nil {
+		st.Phases.InstrumentFuncs = time.Since(funcsStart).Milliseconds()
+		st.Packages.ExtraPkgs = len(extraPkgs)
+		st.Overlay.CompilerExtraPkgs = len(extraPkgs)
+		for i := range pkgs.Packages {
+			if !pkgs.Packages[i].AllowInstrument {
+				continue
+			}
+			switch pkgModes[i] {
+			case config.InstrumentMode_None:
+				st.Packages.ModeNone++
+			case config.InstrumentMode_Exported:
+				st.Packages.ModeExported++
+			case config.InstrumentMode_All:
+				st.Packages.ModeAll++
+			}
+			st.Files.TrapFuncs += pkgTrapFuncs[i]
+			st.Files.TestFilesSkipped += pkgTestSkipped[i]
+		}
+		for _, ep := range extraPkgs {
+			st.Files.ExtraFiles += len(ep.Files)
+			st.Overlay.CompilerExtraFiles += len(ep.Files)
+			for _, ef := range ep.Files {
+				st.Files.ExtraFuncs += len(ef.Funcs)
+				st.Files.ExtraInterfaces += len(ef.Interfaces)
+			}
+		}
+	}
 	logDebug("extraPkgs: %d", len(extraPkgs))
 
 	logDebug("generate functab register")
+	registerStart := time.Now()
 	registerFuncTab(pkgs, trimpath)
+	if st != nil {
+		st.Phases.RegisterFunctab = time.Since(registerStart).Milliseconds()
+	}
 
 	var traceImportsAdded bool
 	if addTraceImports && targetPkgs != nil {
@@ -459,7 +569,15 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
 	}
 
 	logDebug("collect edits")
+	if st != nil {
+		collectFileEditStats(pkgs, &st.Files)
+	}
+	editStart := time.Now()
 	updatedFiles, err := applyInstrumentWithEditNotes(overlayFS, pkgs, mayHaveCover, overrideXgoContent)
+	if st != nil {
+		st.Phases.ApplyEdits = time.Since(editStart).Milliseconds()
+		st.Files.Rewritten = updatedFiles
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -473,7 +591,32 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
 	return &instrumentResult{
 		compilerExtra:     compilerExtra,
 		traceImportsAdded: traceImportsAdded,
+		stats:             st,
 	}, nil
+}
+
+func collectFileEditStats(pkgs *edit.Packages, fs *fileStats) {
+	for _, pkg := range pkgs.Packages {
+		for _, file := range pkg.Files {
+			if !file.HasEdit() {
+				continue
+			}
+			fs.WithEdits++
+			fs.OriginalBytes += int64(len(file.File.Content))
+			fs.RewrittenBytes += int64(len(file.Edit.Buffer().Bytes()))
+			file.Edit.Buffer().RangeEdits(func(start, end int, newText string) {
+				fs.Edits++
+				switch {
+				case start == end:
+					fs.Inserts++
+				case newText == "":
+					fs.Deletes++
+				default:
+					fs.Replaces++
+				}
+			})
+		}
+	}
 }
 
 // addTraceImportEdits adds import _ "…/runtime/trace" to the packages of

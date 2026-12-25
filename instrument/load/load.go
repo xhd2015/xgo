@@ -2,6 +2,7 @@ package load
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"go/ast"
 	"go/parser"
@@ -81,10 +82,29 @@ type File struct {
 	Syntax  *ast.File
 }
 
+type LoadStats struct {
+	Packages      int
+	Files         int
+	FilesParsed   int
+	FilesError    int
+	FilesTooLarge int
+	GoListMs      int64
+	ReadParseMs   int64
+}
+
+type ParseStats struct {
+	Files         int
+	FilesError    int
+	FilesTooLarge int
+}
+
 type Packages struct {
 	Fset     *token.FileSet
 	Packages []*Package
+	Stats    LoadStats
 }
+
+var errFileTooLarge = errors.New("file too large")
 
 // ListOptions are the options LoadPackages lists packages with.
 func ListOptions(opts LoadOptions) goinfo.LoadPackageOptions {
@@ -103,6 +123,7 @@ func ListOptions(opts LoadOptions) goinfo.LoadPackageOptions {
 func LoadPackages(args []string, opts LoadOptions) (*Packages, error) {
 	fset := opts.Fset
 
+	listBegin := time.Now()
 	var pkgs []*goinfo.Package
 	var err error
 	if opts.Listed != nil {
@@ -110,6 +131,7 @@ func LoadPackages(args []string, opts LoadOptions) (*Packages, error) {
 	} else {
 		pkgs, err = goinfo.ListPackages(args, ListOptions(opts))
 	}
+	goListMs := time.Since(listBegin).Milliseconds()
 	if err != nil {
 		return nil, err
 	}
@@ -132,11 +154,22 @@ func LoadPackages(args []string, opts LoadOptions) (*Packages, error) {
 		}
 		parsePkgs = append(parsePkgs, loadPkgs[i])
 	}
-	parsePackageFiles(parsePkgs, opts, fset)
+	parseBegin := time.Now()
+	parseStats := parsePackageFiles(parsePkgs, opts, fset)
+	readParseMs := time.Since(parseBegin).Milliseconds()
 
 	return &Packages{
 		Fset:     fset,
 		Packages: loadPkgs,
+		Stats: LoadStats{
+			Packages:      len(loadPkgs),
+			Files:         parseStats.Files,
+			FilesParsed:   parseStats.Files - parseStats.FilesError - parseStats.FilesTooLarge,
+			FilesError:    parseStats.FilesError,
+			FilesTooLarge: parseStats.FilesTooLarge,
+			GoListMs:      goListMs,
+			ReadParseMs:   readParseMs,
+		},
 	}, nil
 }
 
@@ -147,7 +180,7 @@ func readFile(overlayFS overlay.Overlay, absFilePath string, maxFileSize int64) 
 			return nil, err
 		}
 		if size > maxFileSize {
-			return nil, fmt.Errorf("file size %d large than %d", size, maxFileSize)
+			return nil, fmt.Errorf("%w: file size %d large than %d", errFileTooLarge, size, maxFileSize)
 		}
 	}
 	_, content, err := overlayFS.ReadBytes(overlay.AbsFile(absFilePath))
@@ -217,9 +250,10 @@ func ParseDeferred(pkgs []*Package, opts LoadOptions) {
 	parsePackageFiles(parsePkgs, opts, fset)
 }
 
-func parsePackageFiles(loadPkgs []*Package, opts LoadOptions, fset *token.FileSet) {
+func parsePackageFiles(loadPkgs []*Package, opts LoadOptions, fset *token.FileSet) ParseStats {
+	var stats ParseStats
 	if len(loadPkgs) == 0 {
-		return
+		return stats
 	}
 	overlayFS := opts.Overlay
 	maxFileSize := opts.MaxFileSize
@@ -332,8 +366,15 @@ func parsePackageFiles(loadPkgs []*Package, opts LoadOptions, fset *token.FileSe
 		j := 0
 		for i := 0; i < n; i++ {
 			file := pkg.Files[i]
-			if filterErrorFile && file.Error != nil {
-				continue
+			if file.Error != nil {
+				if errors.Is(file.Error, errFileTooLarge) {
+					stats.FilesTooLarge++
+				} else {
+					stats.FilesError++
+				}
+				if filterErrorFile {
+					continue
+				}
 			}
 			pkg.Files[j] = file
 			j++
@@ -343,6 +384,7 @@ func parsePackageFiles(loadPkgs []*Package, opts LoadOptions, fset *token.FileSe
 		numFiles += n
 		numErrFiles += n - j
 	}
+	stats.Files = numFiles
 
 	// serial loading:
 	// - LoadPackages: loaded 173 packages, parsed 1636 files, cost 1.054140333s
@@ -352,4 +394,5 @@ func parsePackageFiles(loadPkgs []*Package, opts LoadOptions, fset *token.FileSe
 	if config.EnabledLogDebug() {
 		config.LogDebug("LoadPackages: loaded %d packages, parsed %d files, %d files error, cost %v", len(loadPkgs), numFiles, numErrFiles, time.Since(begin))
 	}
+	return stats
 }

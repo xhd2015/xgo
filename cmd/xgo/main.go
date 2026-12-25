@@ -174,6 +174,21 @@ func handleBuild(cmd string, args []string) (retErr error) {
 	if err != nil {
 		return err
 	}
+	stats, err := startXgoStats(opts.xgoStats, cmd, args, opts.xgoStatsNoCache)
+	if err != nil {
+		return err
+	}
+	if stats != nil {
+		defer func() {
+			if err := stats.Stop(retErr); err != nil {
+				if retErr == nil {
+					retErr = err
+				} else {
+					logDebug("write xgo stats: %v", err)
+				}
+			}
+		}()
+	}
 	profile, err := startXgoProfile(opts.profile)
 	if err != nil {
 		return err
@@ -376,6 +391,7 @@ func handleBuild(cmd string, args []string) (retErr error) {
 
 	goVersionName := fmt.Sprintf("go%d.%d.%d", goVersion.Major, goVersion.Minor, goVersion.Patch)
 	logDebug("go version: %s", goVersionName)
+	stats.setContext(projectDir, mainModule, goVersionName, goroot)
 
 	// abs xgo dir of ~/.xgo
 	xgoDir, err := getOrMakeAbsXgoHome(xgoHome)
@@ -488,6 +504,13 @@ func handleBuild(cmd string, args []string) (retErr error) {
 	// but we need to separate it from normal GOCACHE
 	buildCacheDir := resolveBuildCacheDir(instrumentCacheDir, os.Getenv(XGO_BUILD_CACHE_DIR), sharedBuildCacheNamespace(goVersionName, instrumentSuffix))
 	revisionFile := filepath.Join(instrumentDir, INSTRUMENT_XGO_REVISION_FILE)
+	stats.registerCaches(goroot, []cacheDirSpec{
+		{Name: "xgo-build-cache", Path: buildCacheDir},
+		{Name: "xgo-instrument-cache", Path: instrumentCacheDir},
+		{Name: "xgo-instrumented-goroot", Path: instrumentGoroot},
+		{Name: "project-xgo-gen", Path: localXgoGenDir},
+	})
+	stats.startPhase("setup")
 
 	var realXgoSrc string
 	if isDevelopment {
@@ -844,10 +867,18 @@ xgo will try best to compile with newer xgo/runtime v%s, it's recommended to upg
 		if len(instrumentIncludeAsMain) == 0 {
 			instrumentIncludeAsMain = opts.MockRuleIncludeAsMainModule
 		}
-		instrumentUserCodeResult, err = instrumentUserCode(instrumentGoroot, projectDir, projectRoot, goVersion, realXgoSrc, modForLoad, modfileForLoad, mainModule, instrumentIncludeAsMain, xgoRuntimeModuleDir, mayHaveCover, overlayFS, overlayFile, cmdTest, opts.FilterRules, trapPkgs, trapAll, collectTestTrace, collectTestTraceDir, xgoRaceSafe, goFlag, needUpgrade, trimpath, pkgPatterns, traceImports != nil)
+		stats.endPhase("setup")
+		stats.startPhase("instrument")
+		instrumentUserCodeResult, err = instrumentUserCode(instrumentGoroot, projectDir, projectRoot, goVersion, realXgoSrc, modForLoad, modfileForLoad, mainModule, instrumentIncludeAsMain, xgoRuntimeModuleDir, mayHaveCover, overlayFS, overlayFile, cmdTest, opts.FilterRules, trapPkgs, trapAll, collectTestTrace, collectTestTraceDir, xgoRaceSafe, goFlag, needUpgrade, trimpath, pkgPatterns, traceImports != nil, stats != nil)
+		stats.endPhase("instrument")
 		if err != nil {
 			return err
 		}
+		if instrumentUserCodeResult != nil {
+			stats.mergeInstrumentStats(instrumentUserCodeResult.stats)
+		}
+		stats.startPhase("finish")
+		stats.setOverlayEntries(len(overlayFS))
 		if traceImports != nil && (instrumentUserCodeResult == nil || !instrumentUserCodeResult.traceImportsAdded) {
 			// instrumentation stopped before adding them
 			fileReplace, err := addBlankImports(instrumentGoroot, instrumentGo, projectDir, getPkgArgs(remainArgs), cmdTest, traceImports.overlayDir)
@@ -896,6 +927,7 @@ xgo will try best to compile with newer xgo/runtime v%s, it's recommended to upg
 			if err != nil {
 				return fmt.Errorf("compose go overlays: %w", err)
 			}
+			stats.setOverlayReplacements(len(goOverlay.Replace))
 			// Go uses caller-supplied paths literally. Project composed targets
 			// onto resolved source spellings after compose on canonical keys.
 			if callerOverlay != nil {
@@ -916,6 +948,7 @@ xgo will try best to compile with newer xgo/runtime v%s, it's recommended to upg
 				}
 			}
 		}
+		stats.endPhase("finish")
 		logDebug("resolved main module: %s", mainModule)
 		execCmdEnv = append(execCmdEnv, exec_tool.XGO_MAIN_MODULE+"="+mainModule)
 		// GOCACHE="$shdir/build-cache" PATH=$goroot/bin:$PATH GOROOT=$goroot DEBUG_PKG=$debug go build -toolexec="$shdir/exce_tool $cmd" "${build_flags[@]}" "$@"
@@ -1161,7 +1194,9 @@ xgo will try best to compile with newer xgo/runtime v%s, it's recommended to upg
 	// that nothing references anymore; hand it back to the OS instead of
 	// holding it next to the compilers and tests for the whole command
 	runtimedebug.FreeOSMemory()
+	stats.startPhase("goExec")
 	err = execCmd.Run()
+	stats.endPhase("goExec")
 	if err != nil {
 		return err
 	}
