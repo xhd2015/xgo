@@ -50,6 +50,14 @@ the test binary.
     --xgo-threadcreateprofile FILE     write xgo process threadcreate profile
     --xgo-profile-trace FILE           write xgo process execution trace (go tool trace)
 
+Examples of collecting internal xgo stats:
+    xgo test --xgo-stats xgo-stats.txt ./...
+    xgo test --xgo-stats xgo-stats.json ./...
+    xgo test --xgo-stats xgo-stats.html ./...
+
+    --xgo-stats FILE                   write xgo internal run stats (txt/json/html by extension)
+    --xgo-stats-no-cache               skip cache directory snapshot in --xgo-stats
+
 Example of Test Explorer:
     xgo e                                        open test explorer, alias for xgo tool test-explorer
     xgo explorer                                 alias for xgo tool test-explorer

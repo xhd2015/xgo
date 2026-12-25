@@ -128,6 +128,10 @@ type options struct {
 	// xgo profiling flags: profile the xgo process itself
 	profile profileOptions
 
+	// --xgo-stats FILE: write internal run stats
+	xgoStats        string
+	xgoStatsNoCache bool
+
 	remainArgs []string
 
 	testArgs   []string
@@ -205,6 +209,9 @@ func parseOptions(cmd string, args []string) (*options, error) {
 	var patchGorootInPlace bool
 	var skipRebuildCompilerAndGo bool
 	var profileRaw profileRawOptions
+	var xgoStats string
+	var xgoStatsSet bool
+	var xgoStatsNoCache bool
 
 	nArg := len(args)
 
@@ -405,6 +412,20 @@ func parseOptions(cmd string, args []string) (*options, error) {
 			Set: func(v string) {
 				profileRaw.traceFile = v
 				profileRaw.traceFileSet = true
+			},
+		},
+		{
+			Flags: []string{"--xgo-stats"},
+			Set: func(v string) {
+				xgoStats = v
+				xgoStatsSet = true
+			},
+		},
+		{
+			Flags:  []string{"--xgo-stats-no-cache"},
+			Single: true,
+			Set: func(v string) {
+				xgoStatsNoCache = true
 			},
 		},
 	}
@@ -673,6 +694,9 @@ func parseOptions(cmd string, args []string) (*options, error) {
 	if err != nil {
 		return nil, err
 	}
+	if xgoStatsSet && xgoStats == "" {
+		return nil, fmt.Errorf("--xgo-stats: requires a non-empty file path")
+	}
 
 	return &options{
 		flagA:       flagA,
@@ -739,6 +763,8 @@ func parseOptions(cmd string, args []string) (*options, error) {
 		patchGorootInPlace:       patchGorootInPlace,
 		skipRebuildCompilerAndGo: skipRebuildCompilerAndGo,
 		profile:                  profileOpts,
+		xgoStats:                 xgoStats,
+		xgoStatsNoCache:          xgoStatsNoCache,
 	}, nil
 }
 
