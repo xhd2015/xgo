@@ -11,17 +11,19 @@ import (
 )
 
 type targetRunOptions struct {
-	RepoRoot          string
-	TmpRoot           string
-	RunLabel          string
-	RunIndex          int
-	XgoBinary         string
-	XgoStatsSupported bool
-	Target            Target
-	BenchPattern      string
-	BenchTime         string
-	Count             int
-	Warn              func(format string, args ...interface{})
+	RepoRoot                string
+	TmpRoot                 string
+	RunLabel                string
+	RunIndex                int
+	XgoBinary               string
+	XgoStatsSupported       bool
+	Target                  Target
+	BenchPattern            string
+	BenchTime               string
+	Count                   int
+	RuntimeBench            bool
+	RuntimeBenchIncludeRace bool
+	Warn                    func(format string, args ...interface{})
 }
 
 func buildCompileArgs(xgoStatsPath string, binPath string, target Target) []string {
@@ -61,6 +63,9 @@ func commandExitCode(err error) int {
 func executeTarget(opts targetRunOptions) TargetReport {
 	if opts.Target.Kind == "project" {
 		return executeProjectTarget(opts)
+	}
+	if opts.Target.Kind == "module" {
+		return executeModuleTarget(opts)
 	}
 	report := TargetReport{
 		Name:       opts.Target.Name,

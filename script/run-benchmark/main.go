@@ -13,18 +13,24 @@ import (
 )
 
 type cliOptions struct {
-	outFile         string
-	outSet          bool
-	bench           string
-	benchtime       string
-	count           int
-	compareWith     string
-	compareBaseline string
-	recordLatest    bool
-	finalizeLatest  string
-	projects        []string
-	targets         []string
-	help            bool
+	outFile                 string
+	outSet                  bool
+	bench                   string
+	benchtime               string
+	count                   int
+	compareWith             string
+	compareBaseline         string
+	recordLatest            bool
+	finalizeLatest          string
+	runtimeTests            bool
+	runtimeTestFilter       string
+	runtimeBench            bool
+	runtimeBenchSet         bool
+	runtimeBenchIncludeRace bool
+	allowFailed             bool
+	projects                []string
+	targets                 []string
+	help                    bool
 }
 
 const helpText = `Usage:
@@ -43,6 +49,11 @@ Flags:
   --compare-baseline FILE use a recorded perf snapshot as baseline ("latest" = perf/latest.json)
   --record-latest         measure the default target set and write perf/latest.json
   --finalize-latest NAME  rename perf/latest.json to perf/baseline/NAME.json
+  --runtime-tests         include all runtime/test integration modules
+  --runtime-test-filter REGEX  only modules whose dir matches REGEX
+  --runtime-bench[=BOOL]  run module Benchmark functions when present (default true)
+  --runtime-bench-include-race  also benchmark modules using -race
+  --allow-failed          allow recording a snapshot when targets fail
   --project NAME          repeatable; predefined project: chi, cobra, echo, gin, pocketbase
   -h, --help              show this help
 
@@ -62,7 +73,7 @@ func main() {
 }
 
 func parseCLI(args []string) (*cliOptions, error) {
-	opts := &cliOptions{bench: ".", benchtime: "1s", count: 3}
+	opts := &cliOptions{bench: ".", benchtime: "1s", count: 3, runtimeBench: true}
 	for i := 0; i < len(args); i++ {
 		arg := args[i]
 		if arg == "--" {
@@ -171,6 +182,39 @@ func parseCLI(args []string) (*cliOptions, error) {
 				return nil, fmt.Errorf("--finalize-latest: requires a non-empty version")
 			}
 			opts.finalizeLatest = v
+		case "--runtime-tests":
+			if hasEq {
+				return nil, fmt.Errorf("--runtime-tests does not take a value")
+			}
+			opts.runtimeTests = true
+		case "--runtime-test-filter":
+			v, err := nextValue()
+			if err != nil {
+				return nil, err
+			}
+			opts.runtimeTestFilter = v
+		case "--runtime-bench", "--runtime-bench=true", "--runtime-bench=false":
+			if hasEq {
+				val := arg[len("--runtime-bench="):]
+				b, parseErr := strconv.ParseBool(val)
+				if parseErr != nil {
+					return nil, fmt.Errorf("--runtime-bench: invalid boolean %q", val)
+				}
+				opts.runtimeBench = b
+			} else {
+				opts.runtimeBench = true
+			}
+			opts.runtimeBenchSet = true
+		case "--runtime-bench-include-race":
+			if hasEq {
+				return nil, fmt.Errorf("--runtime-bench-include-race does not take a value")
+			}
+			opts.runtimeBenchIncludeRace = true
+		case "--allow-failed":
+			if hasEq {
+				return nil, fmt.Errorf("--allow-failed does not take a value")
+			}
+			opts.allowFailed = true
 		default:
 			return nil, fmt.Errorf("unknown flag: %s", arg)
 		}
@@ -241,7 +285,7 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 
 	resolveOpts := *opts
 	if opts.recordLatest {
-		if len(resolveOpts.projects) == 0 && len(resolveOpts.targets) == 0 {
+		if len(resolveOpts.projects) == 0 && len(resolveOpts.targets) == 0 && !resolveOpts.runtimeTests {
 			resolveOpts.projects = append([]string(nil), defaultRecordProjects...)
 			resolveOpts.targets = []string{defaultRecordInternalTarget}
 		}
@@ -348,17 +392,19 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 
 	for i, target := range targets {
 		tr := executeTarget(targetRunOptions{
-			RepoRoot:          repoRoot,
-			TmpRoot:           tmpRoot,
-			RunLabel:          "current",
-			RunIndex:          i,
-			XgoBinary:         currentBin,
-			XgoStatsSupported: true,
-			Target:            target,
-			BenchPattern:      opts.bench,
-			BenchTime:         opts.benchtime,
-			Count:             opts.count,
-			Warn:              warnf,
+			RepoRoot:                repoRoot,
+			TmpRoot:                 tmpRoot,
+			RunLabel:                "current",
+			RunIndex:                i,
+			XgoBinary:               currentBin,
+			XgoStatsSupported:       true,
+			Target:                  target,
+			BenchPattern:            opts.bench,
+			BenchTime:               opts.benchtime,
+			Count:                   opts.count,
+			RuntimeBench:            opts.runtimeBench,
+			RuntimeBenchIncludeRace: opts.runtimeBenchIncludeRace,
+			Warn:                    warnf,
 		})
 		report.Targets = append(report.Targets, tr)
 	}
@@ -373,17 +419,23 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 			if st == nil {
 				continue
 			}
+			status := st.Status
+			if status == "" {
+				status = "ok"
+			}
 			baselineReport.Targets = append(baselineReport.Targets, TargetReport{
-				Name:       st.Name,
-				Module:     st.Module,
-				Dir:        st.Dir,
-				Package:    st.Package,
-				Kind:       st.Kind,
-				Status:     "ok",
-				PhasesMs:   st.PhasesMs,
-				XgoStats:   st.Stats.toXgoStats(baselineSnapshot.Env, baselineSnapshot.Xgo),
-				Outcome:    st.Outcome,
-				Benchmarks: st.Benchmarks,
+				Name:          st.Name,
+				Module:        st.Module,
+				Dir:           st.Dir,
+				Package:       st.Package,
+				Kind:          st.Kind,
+				Mode:          st.Mode,
+				Status:        status,
+				PhasesMs:      st.PhasesMs,
+				BenchPhasesMs: st.BenchPhasesMs,
+				XgoStats:      st.Stats.toXgoStats(baselineSnapshot.Env, baselineSnapshot.Xgo),
+				Outcome:       st.Outcome,
+				Benchmarks:    st.Benchmarks,
 			})
 		}
 		report.Baseline = baselineReport
@@ -393,9 +445,14 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 
 	if opts.recordLatest {
 		for _, target := range report.Targets {
-			if target.Status != "ok" {
-				return fmt.Errorf("cannot record perf/latest.json: target %s failed: %s", targetLabel(target), target.Error)
+			if target.Status == "ok" || target.Status == "skipped" {
+				continue
 			}
+			if opts.allowFailed {
+				warnf("recording snapshot with failed target %s: %s", targetLabel(target), target.Error)
+				continue
+			}
+			return fmt.Errorf("cannot record perf/latest.json: target %s failed: %s", targetLabel(target), target.Error)
 		}
 		latestPath, parent, err := recordLatestSnapshot(repoRoot, report)
 		if err != nil {
@@ -448,13 +505,13 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 
 	failed := 0
 	for _, t := range report.Targets {
-		if t.Status != "ok" {
+		if t.Status != "ok" && t.Status != "skipped" {
 			failed++
 		}
 	}
 	if report.Baseline != nil {
 		for _, t := range report.Baseline.Targets {
-			if t.Status != "ok" {
+			if t.Status != "ok" && t.Status != "skipped" {
 				failed++
 			}
 		}

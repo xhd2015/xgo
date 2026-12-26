@@ -46,16 +46,19 @@ type SnapshotStats struct {
 }
 
 type SnapshotTarget struct {
-	Name       string            `json:"name"`
-	Kind       string            `json:"kind"`
-	Module     string            `json:"module,omitempty"`
-	Dir        string            `json:"dir,omitempty"`
-	Package    string            `json:"package,omitempty"`
-	Project    *SnapshotProject  `json:"project,omitempty"`
-	Outcome    *TestOutcome      `json:"outcome,omitempty"`
-	PhasesMs   PhasesMs          `json:"phasesMs"`
-	Benchmarks []BenchmarkReport `json:"benchmarks,omitempty"`
-	Stats      *SnapshotStats    `json:"stats,omitempty"`
+	Name          string            `json:"name"`
+	Kind          string            `json:"kind"`
+	Module        string            `json:"module,omitempty"`
+	Dir           string            `json:"dir,omitempty"`
+	Package       string            `json:"package,omitempty"`
+	Mode          string            `json:"mode,omitempty"`
+	Status        string            `json:"status,omitempty"`
+	Project       *SnapshotProject  `json:"project,omitempty"`
+	Outcome       *TestOutcome      `json:"outcome,omitempty"`
+	PhasesMs      PhasesMs          `json:"phasesMs"`
+	BenchPhasesMs *PhasesMs         `json:"benchPhasesMs,omitempty"`
+	Benchmarks    []BenchmarkReport `json:"benchmarks,omitempty"`
+	Stats         *SnapshotStats    `json:"stats,omitempty"`
 }
 
 type PerfSnapshot struct {
@@ -163,15 +166,18 @@ func buildSnapshot(report *Report, meta snapshotMeta) *PerfSnapshot {
 	}
 	for _, target := range report.Targets {
 		st := SnapshotTarget{
-			Name:       target.Name,
-			Kind:       target.Kind,
-			Module:     target.Module,
-			Dir:        target.Dir,
-			Package:    target.Package,
-			Outcome:    target.Outcome,
-			PhasesMs:   target.PhasesMs,
-			Benchmarks: target.Benchmarks,
-			Stats:      snapshotStatsFromXgoStats(target.XgoStats),
+			Name:          target.Name,
+			Kind:          target.Kind,
+			Mode:          target.Mode,
+			Status:        target.Status,
+			Module:        target.Module,
+			Dir:           target.Dir,
+			Package:       target.Package,
+			Outcome:       target.Outcome,
+			PhasesMs:      target.PhasesMs,
+			BenchPhasesMs: target.BenchPhasesMs,
+			Benchmarks:    target.Benchmarks,
+			Stats:         snapshotStatsFromXgoStats(target.XgoStats),
 		}
 		if st.Name == "" {
 			st.Name = snapshotTargetName(target)
@@ -194,17 +200,23 @@ func snapshotTargetName(target TargetReport) string {
 func (s *PerfSnapshot) baselineTargets() []TargetReport {
 	targets := make([]TargetReport, 0, len(s.Targets))
 	for _, st := range s.Targets {
+		status := st.Status
+		if status == "" {
+			status = "ok"
+		}
 		tr := TargetReport{
-			Name:       st.Name,
-			Module:     st.Module,
-			Dir:        st.Dir,
-			Package:    st.Package,
-			Kind:       st.Kind,
-			Status:     "ok",
-			PhasesMs:   st.PhasesMs,
-			XgoStats:   st.Stats.toXgoStats(s.Env, s.Xgo),
-			Outcome:    st.Outcome,
-			Benchmarks: st.Benchmarks,
+			Name:          st.Name,
+			Module:        st.Module,
+			Dir:           st.Dir,
+			Package:       st.Package,
+			Kind:          st.Kind,
+			Mode:          st.Mode,
+			Status:        status,
+			PhasesMs:      st.PhasesMs,
+			BenchPhasesMs: st.BenchPhasesMs,
+			XgoStats:      st.Stats.toXgoStats(s.Env, s.Xgo),
+			Outcome:       st.Outcome,
+			Benchmarks:    st.Benchmarks,
 		}
 		if tr.Benchmarks == nil {
 			tr.Benchmarks = []BenchmarkReport{}

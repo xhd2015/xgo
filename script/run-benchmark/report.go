@@ -79,18 +79,20 @@ type BenchmarkReport struct {
 }
 
 type TargetReport struct {
-	Name       string            `json:"name,omitempty"`
-	Module     string            `json:"module"`
-	Project    *SnapshotProject  `json:"project,omitempty"`
-	Dir        string            `json:"dir"`
-	Package    string            `json:"package"`
-	Kind       string            `json:"kind"`
-	Status     string            `json:"status"`
-	Error      string            `json:"error,omitempty"`
-	PhasesMs   PhasesMs          `json:"phasesMs"`
-	XgoStats   *XgoRunStats      `json:"xgoStats"`
-	Outcome    *TestOutcome      `json:"outcome,omitempty"`
-	Benchmarks []BenchmarkReport `json:"benchmarks"`
+	Name          string            `json:"name,omitempty"`
+	Module        string            `json:"module"`
+	Project       *SnapshotProject  `json:"project,omitempty"`
+	Dir           string            `json:"dir"`
+	Package       string            `json:"package"`
+	Kind          string            `json:"kind"`
+	Mode          string            `json:"mode,omitempty"`
+	Status        string            `json:"status"`
+	Error         string            `json:"error,omitempty"`
+	PhasesMs      PhasesMs          `json:"phasesMs"`
+	BenchPhasesMs *PhasesMs         `json:"benchPhasesMs,omitempty"`
+	XgoStats      *XgoRunStats      `json:"xgoStats"`
+	Outcome       *TestOutcome      `json:"outcome,omitempty"`
+	Benchmarks    []BenchmarkReport `json:"benchmarks"`
 }
 
 type SnapshotMeta struct {
