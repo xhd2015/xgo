@@ -121,6 +121,18 @@ func renderText(report *Report) []byte {
 				}
 			}
 		}
+		if baseTarget != nil {
+			rows := buildStatsComparison(target.XgoStats, baseTarget.XgoStats)
+			if len(rows) > 0 {
+				fmt.Fprintln(&b, "\nXGO STATS COMPARISON")
+				w := tabwriter.NewWriter(&b, 0, 4, 2, ' ', 0)
+				fmt.Fprintln(w, "  metric\tcurrent\tbaseline\tdelta")
+				for _, row := range rows {
+					fmt.Fprintf(w, "  %s\t%s\t%s\t%s\n", row.Label, row.Current, row.Baseline, row.Delta)
+				}
+				w.Flush()
+			}
+		}
 	}
 	return b.Bytes()
 }

@@ -36,6 +36,7 @@ type htmlTargetView struct {
 	Benchmarks     []htmlBenchRow
 	XgoStats       *XgoRunStats
 	CacheRows      []XgoCacheStats
+	StatsRows      []statsComparisonRow
 }
 
 type htmlReportView struct {
@@ -77,6 +78,7 @@ func renderHTML(report *Report) ([]byte, error) {
 			vt.Compare = true
 			vt.BaselineStatus = bt.Status
 			vt.BaselineError = bt.Error
+			vt.StatsRows = buildStatsComparison(t.XgoStats, bt.XgoStats)
 			vt.Phases = []htmlPhaseRow{
 				htmlPhase("prepare", t.PhasesMs.Prepare, bt.PhasesMs.Prepare),
 				htmlPhase("compile", t.PhasesMs.Compile, bt.PhasesMs.Compile),
@@ -224,6 +226,15 @@ const benchmarkHTMLTemplateText = `<!doctype html>
     {{end}}
     {{else}}
     <p class="note">xgo internal stats unavailable for this target.</p>
+    {{end}}
+    {{if .StatsRows}}
+    <h2 style="margin-top:16px">xgo internal stats comparison</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Metric</th><th class="num">Current</th><th class="num">Baseline</th><th class="num">Delta</th></tr></thead>
+        <tbody>{{range .StatsRows}}<tr><td class="name">{{.Label}}</td><td class="num">{{.Current}}</td><td class="num">{{.Baseline}}</td><td class="num">{{.Delta}}</td></tr>{{end}}</tbody>
+      </table>
+    </div>
     {{end}}
   </section>
   {{end}}
