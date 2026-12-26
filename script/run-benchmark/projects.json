@@ -1,0 +1,45 @@
+[
+  {
+    "name": "gin",
+    "repo": "https://github.com/gin-gonic/gin",
+    "ref": "8dd20118ba9a9dfa18ebba99e33d6a59b0090436",
+    "args": ["./..."],
+    "flags": ["-count=1", "-skip=TestSaveUploadedFileWithPermissionFailed"],
+    "source": "race-canary"
+  },
+  {
+    "name": "chi",
+    "repo": "https://github.com/go-chi/chi",
+    "ref": "7a71d40988a63728d8a700c0667325ed29fd3933",
+    "args": ["./..."],
+    "flags": ["-count=1"],
+    "source": "race-canary"
+  },
+  {
+    "name": "echo",
+    "repo": "https://github.com/labstack/echo",
+    "ref": "207d69645f7c30977d507021d4cf68d604fdaca1",
+    "args": ["./..."],
+    "flags": ["-count=1", "-skip=TestHandlerName"],
+    "source": "race-canary"
+  },
+  {
+    "name": "cobra",
+    "repo": "https://github.com/spf13/cobra",
+    "ref": "7e347144575b042e329f09a3d14110197f6d293a",
+    "args": ["./..."],
+    "flags": ["-count=1", "-skip=TestFailGenFishCompletionFile"],
+    "source": "race-canary"
+  },
+  {
+    "name": "pocketbase",
+    "repo": "https://github.com/pocketbase/pocketbase",
+    "ref": "97dd7754557f1afd4d6de7365822d0670282cfb9",
+    "args": ["./..."],
+    "flags": [
+      "-count=1",
+      "-skip=TestRandomStringByRegex|TestCronsRun|TestCronStartStop|TestDefaultRateLimitMiddleware"
+    ],
+    "source": "large-projects"
+  }
+]
