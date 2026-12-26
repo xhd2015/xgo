@@ -7,9 +7,11 @@
     "revision": "9859e1a49c5ed329aaef0a3f09bf3a95ff5a379b+1",
     "number": 676
   },
-  "commit": "3b949f7a1fe184fcca739b40d19424c3b7dcb66d",
-  "commitSubject": "feat: record per-version perf baseline snapshots",
+  "commit": "a2f3127b7cf74835f5fd4bc1fc75834a9b345370",
+  "commitSubject": "chore: record perf baseline snapshot",
   "dirty": false,
+  "parentCommit": "3b949f7a1fe184fcca739b40d19424c3b7dcb66d",
+  "parentSnapshot": "perf/latest.json",
   "env": {
     "goVersion": "go1.25.14",
     "goos": "linux",
@@ -36,11 +38,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 13726,
+        "prepare": 5780,
         "compile": null,
         "run": null,
-        "exec": 4465,
-        "total": 18191
+        "exec": 2907,
+        "total": 8687
       },
       "stats": {
         "packages": {
@@ -109,11 +111,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 3442,
+        "prepare": 3385,
         "compile": null,
         "run": null,
-        "exec": 27765,
-        "total": 31207
+        "exec": 27929,
+        "total": 31314
       },
       "stats": {
         "packages": {
@@ -182,11 +184,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 4317,
+        "prepare": 4245,
         "compile": null,
         "run": null,
-        "exec": 4563,
-        "total": 8880
+        "exec": 4337,
+        "total": 8582
       },
       "stats": {
         "packages": {
@@ -255,11 +257,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 1836,
+        "prepare": 1809,
         "compile": null,
         "run": null,
-        "exec": 1193,
-        "total": 3029
+        "exec": 1176,
+        "total": 2985
       },
       "stats": {
         "packages": {
@@ -318,10 +320,10 @@
       "dir": "script/run-benchmark/testdata/bench",
       "package": "github.com/xhd2015/xgo/script/run-benchmark/testdata/bench",
       "phasesMs": {
-        "prepare": 437,
-        "compile": 197,
-        "run": 374,
-        "total": 1008
+        "prepare": 721,
+        "compile": 321,
+        "run": 390,
+        "total": 1432
       },
       "benchmarks": [
         {
@@ -329,25 +331,25 @@
           "fullName": "BenchmarkAddOne-10",
           "gomaxprocs": 10,
           "sampleCount": 3,
-          "nsPerOp": 2.121,
+          "nsPerOp": 2.197,
           "bytesPerOp": 0,
           "allocsPerOp": 0,
           "samples": [
             {
-              "iterations": 56653772,
-              "nsPerOp": 2.147,
+              "iterations": 53028806,
+              "nsPerOp": 2.115,
               "bytesPerOp": 0,
               "allocsPerOp": 0
             },
             {
-              "iterations": 51227211,
-              "nsPerOp": 2.121,
+              "iterations": 56703968,
+              "nsPerOp": 2.197,
               "bytesPerOp": 0,
               "allocsPerOp": 0
             },
             {
-              "iterations": 57722278,
-              "nsPerOp": 2.093,
+              "iterations": 58131198,
+              "nsPerOp": 2.232,
               "bytesPerOp": 0,
               "allocsPerOp": 0
             }
