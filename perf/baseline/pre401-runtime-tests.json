@@ -1,0 +1,6519 @@
+{
+  "schemaVersion": 1,
+  "kind": "xgo-perf-baseline",
+  "version": "pre401-runtime-tests",
+  "xgo": {
+    "version": "1.2.9",
+    "revision": "9859e1a49c5ed329aaef0a3f09bf3a95ff5a379b+1",
+    "number": 676
+  },
+  "commit": "c5783ea4f09bda534c349efcadeb223be582c699",
+  "commitSubject": "fix: checkout fork PR head in check-merge and emit full go directive (#410)",
+  "dirty": false,
+  "note": "pre-#401 corpus baseline: upstream c5783ea plus PR #417 tooling and trap_bench cherry-picked; all runtime/test modules via run-test list, measured warm (2nd pass) on linux/arm64. runtime/test/build/env/nocoverageredisign fails on go1.25.14 (unknown GOEXPERIMENT coverageredesign).",
+  "env": {
+    "goVersion": "go1.25.14",
+    "goos": "linux",
+    "goarch": "arm64",
+    "cpus": 10
+  },
+  "runs": 1,
+  "selection": "median",
+  "targets": [
+    {
+      "name": "runtime/test",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test",
+      "dir": "runtime/test",
+      "package": "./bugs/... ./core/... ./functab/... ./hook/... ./mock/... ./patch/... ./tls/... ./trace ./trace/go_trace/... ./trace/marshal/cyclic/... ./trace/marshal/loose/... ./trace/record/... ./trace/trace_panic_peek/... ./trace/trace_sleep/... ./trace/trace_variable/... ./trap/inspect/... ./trap/interceptor/...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 49,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 3397,
+        "compile": null,
+        "run": null,
+        "exec": 2205,
+        "total": 5602
+      },
+      "stats": {
+        "packages": {
+          "loaded": 299,
+          "main": 93,
+          "initial": 109,
+          "depOnly": 190,
+          "xgo": 13,
+          "allowInstrument": 218,
+          "traversedMain": 93,
+          "extraMain": 0,
+          "extraPkgs": 8,
+          "recordedPkgs": 30,
+          "modeNone": 119,
+          "modeExported": 0,
+          "modeAll": 101
+        },
+        "files": {
+          "scanned": 2024,
+          "parsed": 2024,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 531,
+          "withEdits": 149,
+          "rewritten": 149,
+          "edits": 1638,
+          "inserts": 1565,
+          "replaces": 5,
+          "deletes": 68,
+          "originalBytes": 188819,
+          "rewrittenBytes": 629821,
+          "trapFuncs": 477,
+          "trapVars": 69,
+          "extraFiles": 145,
+          "extraFuncs": 2299,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 154,
+          "replacements": 154,
+          "compilerExtraPkgs": 8,
+          "compilerExtraFiles": 145
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": true,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/bugs/issue_194_asm_func/demo",
+      "kind": "module",
+      "module": "test",
+      "dir": "runtime/test/bugs/issue_194_asm_func/demo",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 496,
+        "compile": null,
+        "run": null,
+        "exec": 250,
+        "total": 746
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1738,
+          "parsed": 1738,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 4,
+          "rewritten": 4,
+          "edits": 12,
+          "inserts": 12,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1403,
+          "rewrittenBytes": 8060,
+          "trapFuncs": 3,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 4,
+          "replacements": 4,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/debug",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/debug",
+      "dir": "runtime/test/build/debug",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 380,
+        "compile": null,
+        "run": null,
+        "exec": 214,
+        "total": 594
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 6,
+          "inserts": 6,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1030,
+          "rewrittenBytes": 4445,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/duplicate_func_arg_name_and_pkg_var",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/duplicate_func_arg_name_and_pkg_var",
+      "dir": "runtime/test/build/duplicate_func_arg_name_and_pkg_var",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 419,
+        "compile": null,
+        "run": null,
+        "exec": 225,
+        "total": 644
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 7,
+          "inserts": 7,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1355,
+          "rewrittenBytes": 5441,
+          "trapFuncs": 2,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/env/amd64",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/env/amd64",
+      "dir": "runtime/test/build/env/amd64",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "phasesMs": {
+        "prepare": 392,
+        "compile": null,
+        "run": null,
+        "exec": 184,
+        "total": 576
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1738,
+          "parsed": 1738,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 501,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 6,
+          "inserts": 6,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1168,
+          "rewrittenBytes": 4642,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2287,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/env/arm64",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/env/arm64",
+      "dir": "runtime/test/build/env/arm64",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "phasesMs": {
+        "prepare": 420,
+        "compile": null,
+        "run": null,
+        "exec": 176,
+        "total": 596
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 6,
+          "inserts": 6,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1168,
+          "rewrittenBytes": 4642,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/env/linux",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/env/linux",
+      "dir": "runtime/test/build/env/linux",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "phasesMs": {
+        "prepare": 415,
+        "compile": null,
+        "run": null,
+        "exec": 191,
+        "total": 606
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 6,
+          "inserts": 6,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1168,
+          "rewrittenBytes": 4642,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/env/nocoverageredisign",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/env/windows",
+      "dir": "runtime/test/build/env/nocoverageredisign",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "error",
+      "outcome": {
+        "exitCode": 2,
+        "status": "fail",
+        "packagesOK": 0,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 0,
+        "compile": null,
+        "run": null,
+        "exec": 0,
+        "total": 0
+      },
+      "stats": {
+        "packages": {
+          "loaded": 0,
+          "main": 0,
+          "initial": 0,
+          "depOnly": 0,
+          "xgo": 0,
+          "allowInstrument": 0,
+          "traversedMain": 0,
+          "extraMain": 0,
+          "extraPkgs": 0,
+          "recordedPkgs": 0,
+          "modeNone": 0,
+          "modeExported": 0,
+          "modeAll": 0
+        },
+        "files": {
+          "scanned": 0,
+          "parsed": 0,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 0,
+          "withEdits": 0,
+          "rewritten": 0,
+          "edits": 0,
+          "inserts": 0,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 0,
+          "rewrittenBytes": 0,
+          "trapFuncs": 0,
+          "trapVars": 0,
+          "extraFiles": 0,
+          "extraFuncs": 0,
+          "extraInterfaces": 0
+        },
+        "overlay": {
+          "entries": 0,
+          "replacements": 0,
+          "compilerExtraPkgs": 0,
+          "compilerExtraFiles": 0
+        },
+        "runtime": {
+          "runtimeLinked": false,
+          "runtimePackages": 0,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/env/windows",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/env/windows",
+      "dir": "runtime/test/build/env/windows",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "phasesMs": {
+        "prepare": 394,
+        "compile": null,
+        "run": null,
+        "exec": 218,
+        "total": 612
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 120,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 111,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1597,
+          "parsed": 1597,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 469,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 6,
+          "inserts": 6,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1168,
+          "rewrittenBytes": 4652,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 130,
+          "extraFuncs": 2287,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 130
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/external_overlay_composition",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/external_overlay_composition",
+      "dir": "runtime/test/build/external_overlay_composition",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 2,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 407,
+        "compile": null,
+        "run": null,
+        "exec": 186,
+        "total": 593
+      },
+      "stats": {
+        "packages": {
+          "loaded": 192,
+          "main": 2,
+          "initial": 18,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 120,
+          "traversedMain": 2,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1738,
+          "parsed": 1738,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 4,
+          "rewritten": 4,
+          "edits": 18,
+          "inserts": 18,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2009,
+          "rewrittenBytes": 9019,
+          "trapFuncs": 3,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 7,
+          "replacements": 7,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/external_overlay_gomod_list",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/external_overlay_gomod_list",
+      "dir": "runtime/test/build/external_overlay_gomod_list",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 487,
+        "compile": null,
+        "run": null,
+        "exec": 227,
+        "total": 714
+      },
+      "stats": {
+        "packages": {
+          "loaded": 192,
+          "main": 2,
+          "initial": 18,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 120,
+          "traversedMain": 3,
+          "extraMain": 1,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 11
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 12,
+          "inserts": 12,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1809,
+          "rewrittenBytes": 7106,
+          "trapFuncs": 2,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 4,
+          "replacements": 4,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/external_overlay_instrument",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/external_overlay_instrument",
+      "dir": "runtime/test/build/external_overlay_instrument",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 2,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 448,
+        "compile": null,
+        "run": null,
+        "exec": 247,
+        "total": 695
+      },
+      "stats": {
+        "packages": {
+          "loaded": 192,
+          "main": 2,
+          "initial": 18,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 120,
+          "traversedMain": 2,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1738,
+          "parsed": 1738,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 4,
+          "rewritten": 4,
+          "edits": 18,
+          "inserts": 18,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1831,
+          "rewrittenBytes": 8992,
+          "trapFuncs": 3,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 4,
+          "replacements": 4,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/external_overlay_multifile",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/external_overlay_multifile",
+      "dir": "runtime/test/build/external_overlay_multifile",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 2,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 495,
+        "compile": null,
+        "run": null,
+        "exec": 256,
+        "total": 751
+      },
+      "stats": {
+        "packages": {
+          "loaded": 192,
+          "main": 2,
+          "initial": 18,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 120,
+          "traversedMain": 2,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1740,
+          "parsed": 1740,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 6,
+          "rewritten": 6,
+          "edits": 30,
+          "inserts": 30,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2046,
+          "rewrittenBytes": 12597,
+          "trapFuncs": 5,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 6,
+          "replacements": 6,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/external_overlay_path_identity",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/external_overlay_path_identity",
+      "dir": "runtime/test/build/external_overlay_path_identity",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 432,
+        "compile": null,
+        "run": null,
+        "exec": 2432,
+        "total": 2864
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 111,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 515,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 26,
+          "inserts": 26,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 6756,
+          "rewrittenBytes": 14423,
+          "trapFuncs": 9,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/external_overlay_strace",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/external_overlay_strace",
+      "dir": "runtime/test/build/external_overlay_strace",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 2,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 524,
+        "compile": null,
+        "run": null,
+        "exec": 257,
+        "total": 781
+      },
+      "stats": {
+        "packages": {
+          "loaded": 192,
+          "main": 2,
+          "initial": 18,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 120,
+          "traversedMain": 2,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1738,
+          "parsed": 1738,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 4,
+          "rewritten": 4,
+          "edits": 20,
+          "inserts": 20,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1780,
+          "rewrittenBytes": 9653,
+          "trapFuncs": 5,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 4,
+          "replacements": 4,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/external_overlay_strace_has_import",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/external_overlay_strace_has_import",
+      "dir": "runtime/test/build/external_overlay_strace_has_import",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 2,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 582,
+        "compile": null,
+        "run": null,
+        "exec": 258,
+        "total": 840
+      },
+      "stats": {
+        "packages": {
+          "loaded": 204,
+          "main": 2,
+          "initial": 18,
+          "depOnly": 186,
+          "xgo": 13,
+          "allowInstrument": 123,
+          "traversedMain": 2,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 113,
+          "modeExported": 0,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1846,
+          "parsed": 1846,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 522,
+          "withEdits": 4,
+          "rewritten": 4,
+          "edits": 20,
+          "inserts": 20,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1586,
+          "rewrittenBytes": 9557,
+          "trapFuncs": 5,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 4,
+          "replacements": 4,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/external_overlay_strace_sibling",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/external_overlay_strace_sibling",
+      "dir": "runtime/test/build/external_overlay_strace_sibling",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 2,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 535,
+        "compile": null,
+        "run": null,
+        "exec": 263,
+        "total": 798
+      },
+      "stats": {
+        "packages": {
+          "loaded": 192,
+          "main": 2,
+          "initial": 18,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 120,
+          "traversedMain": 2,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1739,
+          "parsed": 1739,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 5,
+          "rewritten": 5,
+          "edits": 25,
+          "inserts": 25,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2202,
+          "rewrittenBytes": 11511,
+          "trapFuncs": 5,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 5,
+          "replacements": 5,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/flag_parallel",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/flag_parallel",
+      "dir": "runtime/test/build/flag_parallel",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 412,
+        "compile": null,
+        "run": null,
+        "exec": 219,
+        "total": 631
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 6,
+          "inserts": 6,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1043,
+          "rewrittenBytes": 4496,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/flag_race",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/flag_race",
+      "dir": "runtime/test/build/flag_race",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 431,
+        "compile": null,
+        "run": null,
+        "exec": 1253,
+        "total": 1684
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 6,
+          "inserts": 6,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1559,
+          "rewrittenBytes": 5017,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/golang_x_sys",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/golang_x_sys",
+      "dir": "runtime/test/build/golang_x_sys",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 529,
+        "compile": null,
+        "run": null,
+        "exec": 254,
+        "total": 783
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 111,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 523,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 6,
+          "inserts": 6,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1178,
+          "rewrittenBytes": 4631,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/hello_world/debug",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/hello_world/debug",
+      "dir": "runtime/test/build/hello_world/debug",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 442,
+        "compile": null,
+        "run": null,
+        "exec": 234,
+        "total": 676
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 12,
+          "inserts": 12,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1341,
+          "rewrittenBytes": 6266,
+          "trapFuncs": 3,
+          "trapVars": 1,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/instrument_raw_string",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/instrument_raw_string",
+      "dir": "runtime/test/build/instrument_raw_string",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 425,
+        "compile": null,
+        "run": null,
+        "exec": 258,
+        "total": 683
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 12,
+          "inserts": 12,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1225,
+          "rewrittenBytes": 6419,
+          "trapFuncs": 2,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/legacy_depend_1_0_52",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/legacy_depend_1_0_52",
+      "dir": "runtime/test/build/legacy_depend_1_0_52",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 549,
+        "compile": null,
+        "run": null,
+        "exec": 234,
+        "total": 783
+      },
+      "stats": {
+        "packages": {
+          "loaded": 198,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 181,
+          "xgo": 8,
+          "allowInstrument": 122,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 113,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1832,
+          "parsed": 1832,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 522,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 18,
+          "inserts": 18,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 5005,
+          "rewrittenBytes": 12809,
+          "trapFuncs": 8,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": true,
+          "needTrapAll": true
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/legacy_depend_1_1_0",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/legacy_depend_1_1_0",
+      "dir": "runtime/test/build/legacy_depend_1_1_0",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 593,
+        "compile": null,
+        "run": null,
+        "exec": 238,
+        "total": 831
+      },
+      "stats": {
+        "packages": {
+          "loaded": 203,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 186,
+          "xgo": 13,
+          "allowInstrument": 122,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 113,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1847,
+          "parsed": 1847,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 522,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 31,
+          "inserts": 28,
+          "replaces": 0,
+          "deletes": 3,
+          "originalBytes": 5071,
+          "rewrittenBytes": 14370,
+          "trapFuncs": 10,
+          "trapVars": 1,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": true,
+          "needTrapAll": true
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/legacy_depend_1_1_1",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/legacy_depend_1_1_1",
+      "dir": "runtime/test/build/legacy_depend_1_1_1",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 587,
+        "compile": null,
+        "run": null,
+        "exec": 238,
+        "total": 825
+      },
+      "stats": {
+        "packages": {
+          "loaded": 203,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 186,
+          "xgo": 13,
+          "allowInstrument": 122,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 113,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1846,
+          "parsed": 1846,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 522,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 31,
+          "inserts": 28,
+          "replaces": 0,
+          "deletes": 3,
+          "originalBytes": 5071,
+          "rewrittenBytes": 14370,
+          "trapFuncs": 10,
+          "trapVars": 1,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": true,
+          "needTrapAll": true
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/legacy_depend_vendor",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/legacy_depend_vendor",
+      "dir": "runtime/test/build/legacy_depend_vendor",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 547,
+        "compile": null,
+        "run": null,
+        "exec": 223,
+        "total": 770
+      },
+      "stats": {
+        "packages": {
+          "loaded": 199,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 182,
+          "xgo": 8,
+          "allowInstrument": 123,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 8,
+          "recordedPkgs": 1,
+          "modeNone": 113,
+          "modeExported": 1,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1835,
+          "parsed": 1835,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 524,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 18,
+          "inserts": 18,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 5059,
+          "rewrittenBytes": 12891,
+          "trapFuncs": 8,
+          "trapVars": 0,
+          "extraFiles": 145,
+          "extraFuncs": 2299,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 8,
+          "compilerExtraFiles": 145
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": true,
+          "needTrapAll": true
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/modules_with_trap_all/service",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/modules_with_trap_all/service",
+      "dir": "runtime/test/build/modules_with_trap_all/service",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 2,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 521,
+        "compile": null,
+        "run": null,
+        "exec": 262,
+        "total": 783
+      },
+      "stats": {
+        "packages": {
+          "loaded": 194,
+          "main": 2,
+          "initial": 18,
+          "depOnly": 176,
+          "xgo": 8,
+          "allowInstrument": 122,
+          "traversedMain": 2,
+          "extraMain": 0,
+          "extraPkgs": 9,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 2,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1739,
+          "parsed": 1739,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 18,
+          "inserts": 18,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2388,
+          "rewrittenBytes": 8972,
+          "trapFuncs": 5,
+          "trapVars": 0,
+          "extraFiles": 146,
+          "extraFuncs": 2300,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 9,
+          "compilerExtraFiles": 146
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": true
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/modules_with_trap_all/sub_a",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/modules_with_trap_all/sub_a",
+      "dir": "runtime/test/build/modules_with_trap_all/sub_a",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 449,
+        "compile": null,
+        "run": null,
+        "exec": 184,
+        "total": 633
+      },
+      "stats": {
+        "packages": {
+          "loaded": 192,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 175,
+          "xgo": 8,
+          "allowInstrument": 120,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 111,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 6,
+          "inserts": 6,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1073,
+          "rewrittenBytes": 4548,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/modules_with_trap_all/sub_b",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/modules_with_trap_all/sub_b",
+      "dir": "runtime/test/build/modules_with_trap_all/sub_b",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 428,
+        "compile": null,
+        "run": null,
+        "exec": 208,
+        "total": 636
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 6,
+          "inserts": 6,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 980,
+          "rewrittenBytes": 4455,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/modules_without_trap_all/service",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/modules_without_trap_all/service",
+      "dir": "runtime/test/build/modules_without_trap_all/service",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 2,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 519,
+        "compile": null,
+        "run": null,
+        "exec": 264,
+        "total": 783
+      },
+      "stats": {
+        "packages": {
+          "loaded": 194,
+          "main": 2,
+          "initial": 18,
+          "depOnly": 176,
+          "xgo": 8,
+          "allowInstrument": 122,
+          "traversedMain": 2,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 112,
+          "modeExported": 0,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1739,
+          "parsed": 1739,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 18,
+          "inserts": 18,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2427,
+          "rewrittenBytes": 9035,
+          "trapFuncs": 5,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/modules_without_trap_all/sub_a",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/modules_without_trap_all/sub_a",
+      "dir": "runtime/test/build/modules_without_trap_all/sub_a",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 460,
+        "compile": null,
+        "run": null,
+        "exec": 180,
+        "total": 640
+      },
+      "stats": {
+        "packages": {
+          "loaded": 192,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 175,
+          "xgo": 8,
+          "allowInstrument": 120,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 111,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 6,
+          "inserts": 6,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1076,
+          "rewrittenBytes": 4566,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/modules_without_trap_all/sub_b",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/modules_without_trap_all/sub_b",
+      "dir": "runtime/test/build/modules_without_trap_all/sub_b",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 420,
+        "compile": null,
+        "run": null,
+        "exec": 210,
+        "total": 630
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 6,
+          "inserts": 6,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 980,
+          "rewrittenBytes": 4470,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/nosplit",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/nosplit",
+      "dir": "runtime/test/build/nosplit",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 420,
+        "compile": null,
+        "run": null,
+        "exec": 264,
+        "total": 684
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1738,
+          "parsed": 1738,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 8,
+          "inserts": 8,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1157,
+          "rewrittenBytes": 5469,
+          "trapFuncs": 3,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/overlay_build_cache_error_with_go",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/overlay_build_cache_error_with_go",
+      "dir": "runtime/test/build/overlay_build_cache_error_with_go",
+      "package": "./...",
+      "mode": "plain",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 7,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": null,
+        "compile": null,
+        "run": null,
+        "total": 25158
+      }
+    },
+    {
+      "name": "runtime/test/build/overlay_build_cache_ok_with_xgo",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/overlay_build_cache_ok_with_xgo",
+      "dir": "runtime/test/build/overlay_build_cache_ok_with_xgo",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 6,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 791,
+        "compile": null,
+        "run": null,
+        "exec": 26218,
+        "total": 27009
+      },
+      "stats": {
+        "packages": {
+          "loaded": 197,
+          "main": 7,
+          "initial": 23,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 125,
+          "traversedMain": 7,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 114,
+          "modeExported": 0,
+          "modeAll": 15
+        },
+        "files": {
+          "scanned": 1743,
+          "parsed": 1743,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 507,
+          "withEdits": 8,
+          "rewritten": 8,
+          "edits": 47,
+          "inserts": 47,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 9506,
+          "rewrittenBytes": 27116,
+          "trapFuncs": 13,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 9,
+          "replacements": 9,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/pkg_with_different_name",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/pkg_with_different_name",
+      "dir": "runtime/test/build/pkg_with_different_name",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 728,
+        "compile": null,
+        "run": null,
+        "exec": 497,
+        "total": 1225
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 8,
+          "recordedPkgs": 1,
+          "modeNone": 111,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 503,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 6,
+          "inserts": 6,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1473,
+          "rewrittenBytes": 4974,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 145,
+          "extraFuncs": 2299,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 8,
+          "compilerExtraFiles": 145
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/recv_selector",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/recv_selector",
+      "dir": "runtime/test/build/recv_selector",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 448,
+        "compile": null,
+        "run": null,
+        "exec": 271,
+        "total": 719
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 12,
+          "inserts": 12,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1801,
+          "rewrittenBytes": 7090,
+          "trapFuncs": 2,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/unified",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/unified",
+      "dir": "runtime/test/build/unified",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 467,
+        "compile": null,
+        "run": null,
+        "exec": 303,
+        "total": 770
+      },
+      "stats": {
+        "packages": {
+          "loaded": 193,
+          "main": 3,
+          "initial": 19,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 121,
+          "traversedMain": 3,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 11
+        },
+        "files": {
+          "scanned": 1739,
+          "parsed": 1739,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 5,
+          "rewritten": 5,
+          "edits": 21,
+          "inserts": 21,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2023,
+          "rewrittenBytes": 11721,
+          "trapFuncs": 6,
+          "trapVars": 1,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 5,
+          "replacements": 5,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/build/unified/unified_overlay",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/build/unified/unified_overlay",
+      "dir": "runtime/test/build/unified/unified_overlay",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "skipped",
+      "phasesMs": {
+        "prepare": null,
+        "compile": null,
+        "run": null,
+        "total": null
+      }
+    },
+    {
+      "name": "runtime/test/func_names/pkg_with_only_test_files",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/func_names/pkg_with_only_test_files",
+      "dir": "runtime/test/func_names/pkg_with_only_test_files",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 434,
+        "compile": null,
+        "run": null,
+        "exec": 215,
+        "total": 649
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 8,
+          "inserts": 8,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1680,
+          "rewrittenBytes": 6096,
+          "trapFuncs": 3,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/func_names/pkg_with_source_files_with_4_files_with_4_decls",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/func_names/pkg_with_source_files_with_4_files_with_4_decls",
+      "dir": "runtime/test/func_names/pkg_with_source_files_with_4_files_with_4_decls",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 456,
+        "compile": null,
+        "run": null,
+        "exec": 256,
+        "total": 712
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1738,
+          "parsed": 1738,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 13,
+          "inserts": 13,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 3475,
+          "rewrittenBytes": 9862,
+          "trapFuncs": 3,
+          "trapVars": 1,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/func_names/pkg_with_source_files_with_4_files_with_5_decls",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/func_names/pkg_with_source_files_with_4_files_with_5_decls",
+      "dir": "runtime/test/func_names/pkg_with_source_files_with_4_files_with_5_decls",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 427,
+        "compile": null,
+        "run": null,
+        "exec": 253,
+        "total": 680
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1738,
+          "parsed": 1738,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 13,
+          "inserts": 13,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 3472,
+          "rewrittenBytes": 9859,
+          "trapFuncs": 3,
+          "trapVars": 1,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/func_names/pkg_with_source_files_with_5_files_with_4_decls",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/func_names/pkg_with_source_files_with_5_files_with_4_decls",
+      "dir": "runtime/test/func_names/pkg_with_source_files_with_5_files_with_4_decls",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 451,
+        "compile": null,
+        "run": null,
+        "exec": 267,
+        "total": 718
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1739,
+          "parsed": 1739,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 13,
+          "inserts": 13,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 3639,
+          "rewrittenBytes": 10026,
+          "trapFuncs": 3,
+          "trapVars": 1,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 4,
+          "replacements": 4,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/mock/interceptor_ctx",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/mock/interceptor_ctx",
+      "dir": "runtime/test/mock/interceptor_ctx",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 437,
+        "compile": null,
+        "run": null,
+        "exec": 233,
+        "total": 670
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 37,
+          "inserts": 37,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 3789,
+          "rewrittenBytes": 14262,
+          "trapFuncs": 12,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/mock/interceptor_ctx_legacy_1.1.0",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/mock/interceptor_ctx_legacy_1.1.0",
+      "dir": "runtime/test/mock/interceptor_ctx_legacy_1.1.0",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 438,
+        "compile": null,
+        "run": null,
+        "exec": 224,
+        "total": 662
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 14,
+          "inserts": 14,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2554,
+          "rewrittenBytes": 8170,
+          "trapFuncs": 5,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/mock/mock_rule_include_as_main_module/app",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/mock/mock_rule_include_as_main_module/app",
+      "dir": "runtime/test/mock/mock_rule_include_as_main_module/app",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 429,
+        "compile": null,
+        "run": null,
+        "exec": 207,
+        "total": 636
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 9,
+          "inserts": 9,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1132,
+          "rewrittenBytes": 4721,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/mock/mock_rule_include_as_main_module/flag_overrides_env",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/mock/mock_rule_include_as_main_module/flag_overrides_env",
+      "dir": "runtime/test/mock/mock_rule_include_as_main_module/flag_overrides_env",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 522,
+        "compile": null,
+        "run": null,
+        "exec": 278,
+        "total": 800
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 2,
+          "extraMain": 1,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 111,
+          "modeExported": 0,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 4,
+          "rewritten": 4,
+          "edits": 22,
+          "inserts": 22,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2867,
+          "rewrittenBytes": 11837,
+          "trapFuncs": 7,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 4,
+          "replacements": 4,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/mock/mock_rule_include_as_main_module/lib",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/mock/mock_rule_include_as_main_module/lib",
+      "dir": "runtime/test/mock/mock_rule_include_as_main_module/lib",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 421,
+        "compile": null,
+        "run": null,
+        "exec": 190,
+        "total": 611
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 9,
+          "inserts": 9,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1116,
+          "rewrittenBytes": 4705,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/mock/mock_rule_include_as_main_module/other",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/mock/mock_rule_include_as_main_module/other",
+      "dir": "runtime/test/mock/mock_rule_include_as_main_module/other",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 412,
+        "compile": null,
+        "run": null,
+        "exec": 202,
+        "total": 614
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 9,
+          "inserts": 9,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1152,
+          "rewrittenBytes": 4755,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/mock/mock_rule_include_as_main_module/with_env",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/mock/mock_rule_include_as_main_module/with_env",
+      "dir": "runtime/test/mock/mock_rule_include_as_main_module/with_env",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 525,
+        "compile": null,
+        "run": null,
+        "exec": 281,
+        "total": 806
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 2,
+          "extraMain": 1,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 111,
+          "modeExported": 0,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 4,
+          "rewritten": 4,
+          "edits": 22,
+          "inserts": 22,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2800,
+          "rewrittenBytes": 11696,
+          "trapFuncs": 7,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 4,
+          "replacements": 4,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/mock/mock_rule_include_as_main_module/with_flag",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/mock/mock_rule_include_as_main_module/with_flag",
+      "dir": "runtime/test/mock/mock_rule_include_as_main_module/with_flag",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 545,
+        "compile": null,
+        "run": null,
+        "exec": 289,
+        "total": 834
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 2,
+          "extraMain": 1,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 111,
+          "modeExported": 0,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 4,
+          "rewritten": 4,
+          "edits": 22,
+          "inserts": 22,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 3075,
+          "rewrittenBytes": 11979,
+          "trapFuncs": 7,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 4,
+          "replacements": 4,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/mock/mock_rule_include_as_main_module/with_flag_two_modules",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/mock/mock_rule_include_as_main_module/with_flag_two_modules",
+      "dir": "runtime/test/mock/mock_rule_include_as_main_module/with_flag_two_modules",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 565,
+        "compile": null,
+        "run": null,
+        "exec": 279,
+        "total": 844
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 3,
+          "extraMain": 2,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 111,
+          "modeExported": 0,
+          "modeAll": 11
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 5,
+          "rewritten": 5,
+          "edits": 29,
+          "inserts": 29,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 3170,
+          "rewrittenBytes": 14335,
+          "trapFuncs": 9,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 5,
+          "replacements": 5,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/mock/mock_rule_include_as_main_module/without",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/mock/mock_rule_include_as_main_module/without",
+      "dir": "runtime/test/mock/mock_rule_include_as_main_module/without",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 512,
+        "compile": null,
+        "run": null,
+        "exec": 282,
+        "total": 794
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 112,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 15,
+          "inserts": 15,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2403,
+          "rewrittenBytes": 9103,
+          "trapFuncs": 5,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/mock/mock_var/mock_var_generic_issue_357",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/mock/mock_var/mock_var_generic_issue_357",
+      "dir": "runtime/test/mock/mock_var/mock_var_generic_issue_357",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 3,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 587,
+        "compile": null,
+        "run": null,
+        "exec": 307,
+        "total": 894
+      },
+      "stats": {
+        "packages": {
+          "loaded": 193,
+          "main": 3,
+          "initial": 19,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 121,
+          "traversedMain": 3,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 11
+        },
+        "files": {
+          "scanned": 1741,
+          "parsed": 1741,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 4,
+          "rewritten": 4,
+          "edits": 23,
+          "inserts": 23,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2213,
+          "rewrittenBytes": 10271,
+          "trapFuncs": 3,
+          "trapVars": 1,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 6,
+          "replacements": 6,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/patch/debug",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/patch/debug",
+      "dir": "runtime/test/patch/debug",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 430,
+        "compile": null,
+        "run": null,
+        "exec": 225,
+        "total": 655
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 10,
+          "inserts": 10,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1295,
+          "rewrittenBytes": 5186,
+          "trapFuncs": 2,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/patch/patch_arbitrary_stdlib",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/patch/patch_arbitrary_stdlib",
+      "dir": "runtime/test/patch/patch_arbitrary_stdlib",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 526,
+        "compile": null,
+        "run": null,
+        "exec": 281,
+        "total": 807
+      },
+      "stats": {
+        "packages": {
+          "loaded": 10,
+          "main": 1,
+          "initial": 10,
+          "depOnly": 0,
+          "xgo": 8,
+          "allowInstrument": 2,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 6,
+          "recordedPkgs": 6,
+          "modeNone": 7,
+          "modeExported": 0,
+          "modeAll": 2
+        },
+        "files": {
+          "scanned": 1,
+          "parsed": 1,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 162,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 20,
+          "inserts": 19,
+          "replaces": 0,
+          "deletes": 1,
+          "originalBytes": 39364,
+          "rewrittenBytes": 47802,
+          "trapFuncs": 8,
+          "trapVars": 1,
+          "extraFiles": 16,
+          "extraFuncs": 35,
+          "extraInterfaces": 0
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 6,
+          "compilerExtraFiles": 16
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/patch/patch_third_party_func/service",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/patch/patch_third_party_func/service",
+      "dir": "runtime/test/patch/patch_third_party_func/service",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 2,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 734,
+        "compile": null,
+        "run": null,
+        "exec": 281,
+        "total": 1015
+      },
+      "stats": {
+        "packages": {
+          "loaded": 192,
+          "main": 2,
+          "initial": 18,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 120,
+          "traversedMain": 2,
+          "extraMain": 0,
+          "extraPkgs": 12,
+          "recordedPkgs": 5,
+          "modeNone": 118,
+          "modeExported": 0,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1738,
+          "parsed": 1738,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 4,
+          "rewritten": 4,
+          "edits": 21,
+          "inserts": 21,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 5933,
+          "rewrittenBytes": 17125,
+          "trapFuncs": 12,
+          "trapVars": 0,
+          "extraFiles": 149,
+          "extraFuncs": 2306,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 4,
+          "replacements": 4,
+          "compilerExtraPkgs": 12,
+          "compilerExtraFiles": 149
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/patch/patch_third_party_func/third",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/patch/patch_third_party_func/third",
+      "dir": "runtime/test/patch/patch_third_party_func/third",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 8,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 703,
+        "compile": null,
+        "run": null,
+        "exec": 363,
+        "total": 1066
+      },
+      "stats": {
+        "packages": {
+          "loaded": 198,
+          "main": 8,
+          "initial": 24,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 126,
+          "traversedMain": 8,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 16
+        },
+        "files": {
+          "scanned": 1745,
+          "parsed": 1745,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 7,
+          "rewritten": 7,
+          "edits": 55,
+          "inserts": 55,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2379,
+          "rewrittenBytes": 17438,
+          "trapFuncs": 10,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 9,
+          "replacements": 9,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/patch/patch_third_party_interface/service",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/patch/patch_third_party_interface/service",
+      "dir": "runtime/test/patch/patch_third_party_interface/service",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 449,
+        "compile": null,
+        "run": null,
+        "exec": 243,
+        "total": 692
+      },
+      "stats": {
+        "packages": {
+          "loaded": 192,
+          "main": 1,
+          "initial": 18,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 120,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 8,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 6,
+          "inserts": 6,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1410,
+          "rewrittenBytes": 5057,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 145,
+          "extraFuncs": 2300,
+          "extraInterfaces": 65
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 8,
+          "compilerExtraFiles": 145
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/patch/patch_third_party_interface/third",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/patch/patch_third_party_interface/third",
+      "dir": "runtime/test/patch/patch_third_party_interface/third",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 424,
+        "compile": null,
+        "run": null,
+        "exec": 208,
+        "total": 632
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 13,
+          "inserts": 13,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1183,
+          "rewrittenBytes": 5564,
+          "trapFuncs": 2,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/patch/patch_var/generic_return/service",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/patch/patch_var/generic_return/service",
+      "dir": "runtime/test/patch/patch_var/generic_return/service",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 565,
+        "compile": null,
+        "run": null,
+        "exec": 295,
+        "total": 860
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 112,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 7,
+          "inserts": 7,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1422,
+          "rewrittenBytes": 5523,
+          "trapFuncs": 2,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/patch/patch_var/generic_return/third",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/patch/patch_var/generic_return/third",
+      "dir": "runtime/test/patch/patch_var/generic_return/third",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 2,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 478,
+        "compile": null,
+        "run": null,
+        "exec": 227,
+        "total": 705
+      },
+      "stats": {
+        "packages": {
+          "loaded": 192,
+          "main": 2,
+          "initial": 18,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 120,
+          "traversedMain": 2,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1738,
+          "parsed": 1738,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 15,
+          "inserts": 15,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1380,
+          "rewrittenBytes": 6715,
+          "trapFuncs": 2,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/patch/patch_var/patch_var_third_party/service",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/patch/patch_var/patch_var_third_party/service",
+      "dir": "runtime/test/patch/patch_var/patch_var_third_party/service",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 594,
+        "compile": null,
+        "run": null,
+        "exec": 275,
+        "total": 869
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 8,
+          "recordedPkgs": 2,
+          "modeNone": 113,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 4,
+          "rewritten": 4,
+          "edits": 28,
+          "inserts": 27,
+          "replaces": 0,
+          "deletes": 1,
+          "originalBytes": 2980,
+          "rewrittenBytes": 12538,
+          "trapFuncs": 4,
+          "trapVars": 3,
+          "extraFiles": 145,
+          "extraFuncs": 2299,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 4,
+          "replacements": 4,
+          "compilerExtraPkgs": 8,
+          "compilerExtraFiles": 145
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/patch/patch_var/patch_var_third_party/third",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/patch/patch_var/patch_var_third_party/third",
+      "dir": "runtime/test/patch/patch_var/patch_var_third_party/third",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 3,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 530,
+        "compile": null,
+        "run": null,
+        "exec": 270,
+        "total": 800
+      },
+      "stats": {
+        "packages": {
+          "loaded": 193,
+          "main": 3,
+          "initial": 19,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 121,
+          "traversedMain": 3,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 11
+        },
+        "files": {
+          "scanned": 1738,
+          "parsed": 1738,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 13,
+          "inserts": 13,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1170,
+          "rewrittenBytes": 5352,
+          "trapFuncs": 2,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 4,
+          "replacements": 4,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/patch/patch_var/type_alias",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/patch/patch_var/type_alias",
+      "dir": "runtime/test/patch/patch_var/type_alias",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 462,
+        "compile": null,
+        "run": null,
+        "exec": 256,
+        "total": 718
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 36,
+          "inserts": 33,
+          "replaces": 0,
+          "deletes": 3,
+          "originalBytes": 3086,
+          "rewrittenBytes": 11486,
+          "trapFuncs": 5,
+          "trapVars": 3,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/patch/patch_var/type_ref_multiple_times",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/patch/patch_var/type_ref_multiple_times",
+      "dir": "runtime/test/patch/patch_var/type_ref_multiple_times",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 2,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 467,
+        "compile": null,
+        "run": null,
+        "exec": 268,
+        "total": 735
+      },
+      "stats": {
+        "packages": {
+          "loaded": 192,
+          "main": 2,
+          "initial": 18,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 120,
+          "traversedMain": 2,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 13,
+          "inserts": 12,
+          "replaces": 0,
+          "deletes": 1,
+          "originalBytes": 1562,
+          "rewrittenBytes": 5923,
+          "trapFuncs": 1,
+          "trapVars": 1,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/patch/real_world/kusia_ipc",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/patch/real_world/kusia_ipc",
+      "dir": "runtime/test/patch/real_world/kusia_ipc",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 1313,
+        "compile": null,
+        "run": null,
+        "exec": 811,
+        "total": 2124
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 8,
+          "recordedPkgs": 1,
+          "modeNone": 112,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 516,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 6,
+          "inserts": 6,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1375,
+          "rewrittenBytes": 4996,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 145,
+          "extraFuncs": 2299,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 8,
+          "compilerExtraFiles": 145
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/patch/simple",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/patch/simple",
+      "dir": "runtime/test/patch/simple",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 432,
+        "compile": null,
+        "run": null,
+        "exec": 227,
+        "total": 659
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 10,
+          "inserts": 10,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1425,
+          "rewrittenBytes": 5321,
+          "trapFuncs": 2,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/tls/race_inherit",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/tls/race_inherit",
+      "dir": "runtime/test/tls/race_inherit",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 495,
+        "compile": null,
+        "run": null,
+        "exec": 1315,
+        "total": 1810
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 17,
+          "inserts": 17,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 3140,
+          "rewrittenBytes": 7906,
+          "trapFuncs": 1,
+          "trapVars": 2,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/tls/race_inherit_trap_all",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/tls/race_inherit_trap_all",
+      "dir": "runtime/test/tls/race_inherit_trap_all",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 469,
+        "compile": null,
+        "run": null,
+        "exec": 1296,
+        "total": 1765
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 17,
+          "inserts": 17,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2524,
+          "rewrittenBytes": 7380,
+          "trapFuncs": 1,
+          "trapVars": 2,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": true
+        }
+      }
+    },
+    {
+      "name": "runtime/test/tls/race_inherit_trap_stdlib",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/tls/race_inherit_trap_stdlib",
+      "dir": "runtime/test/tls/race_inherit_trap_stdlib",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 477,
+        "compile": null,
+        "run": null,
+        "exec": 1291,
+        "total": 1768
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 17,
+          "inserts": 17,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2536,
+          "rewrittenBytes": 7422,
+          "trapFuncs": 1,
+          "trapVars": 2,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trace/go_trace/race_export",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trace/go_trace/race_export",
+      "dir": "runtime/test/trace/go_trace/race_export",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 457,
+        "compile": null,
+        "run": null,
+        "exec": 1344,
+        "total": 1801
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 14,
+          "inserts": 14,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2438,
+          "rewrittenBytes": 6976,
+          "trapFuncs": 3,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trace/go_trace/race_export_trap_all",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trace/go_trace/race_export_trap_all",
+      "dir": "runtime/test/trace/go_trace/race_export_trap_all",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 467,
+        "compile": null,
+        "run": null,
+        "exec": 1344,
+        "total": 1811
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 14,
+          "inserts": 14,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2630,
+          "rewrittenBytes": 7258,
+          "trapFuncs": 3,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": true
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trace/go_trace/race_export_trap_stdlib",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trace/go_trace/race_export_trap_stdlib",
+      "dir": "runtime/test/trace/go_trace/race_export_trap_stdlib",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 466,
+        "compile": null,
+        "run": null,
+        "exec": 1341,
+        "total": 1807
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 14,
+          "inserts": 14,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2578,
+          "rewrittenBytes": 7236,
+          "trapFuncs": 3,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trace/go_trace/race_inherit",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trace/go_trace/race_inherit",
+      "dir": "runtime/test/trace/go_trace/race_inherit",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 455,
+        "compile": null,
+        "run": null,
+        "exec": 1312,
+        "total": 1767
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 10,
+          "inserts": 10,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2810,
+          "rewrittenBytes": 6861,
+          "trapFuncs": 2,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trace/go_trace/race_inherit_trap_all",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trace/go_trace/race_inherit_trap_all",
+      "dir": "runtime/test/trace/go_trace/race_inherit_trap_all",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 469,
+        "compile": null,
+        "run": null,
+        "exec": 1330,
+        "total": 1799
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 10,
+          "inserts": 10,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2298,
+          "rewrittenBytes": 6439,
+          "trapFuncs": 2,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": true
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trace/go_trace/race_inherit_trap_stdlib",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trace/go_trace/race_inherit_trap_stdlib",
+      "dir": "runtime/test/trace/go_trace/race_inherit_trap_stdlib",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 465,
+        "compile": null,
+        "run": null,
+        "exec": 1325,
+        "total": 1790
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 10,
+          "inserts": 10,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2246,
+          "rewrittenBytes": 6417,
+          "trapFuncs": 2,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trace/go_trace/with_race",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trace/go_trace/with_race",
+      "dir": "runtime/test/trace/go_trace/with_race",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 468,
+        "compile": null,
+        "run": null,
+        "exec": 1317,
+        "total": 1785
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 17,
+          "inserts": 17,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1899,
+          "rewrittenBytes": 6905,
+          "trapFuncs": 4,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trace/record/ctx",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trace/record/ctx",
+      "dir": "runtime/test/trace/record/ctx",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 450,
+        "compile": null,
+        "run": null,
+        "exec": 237,
+        "total": 687
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 14,
+          "inserts": 14,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2809,
+          "rewrittenBytes": 8316,
+          "trapFuncs": 5,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trace/record/ctx_legacy_1.1.0",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trace/record/ctx_legacy_1.1.0",
+      "dir": "runtime/test/trace/record/ctx_legacy_1.1.0",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 451,
+        "compile": null,
+        "run": null,
+        "exec": 236,
+        "total": 687
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 14,
+          "inserts": 14,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2809,
+          "rewrittenBytes": 8381,
+          "trapFuncs": 5,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trace/trace_without_dep",
+      "kind": "module",
+      "module": "demo",
+      "dir": "runtime/test/trace/trace_without_dep",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 381,
+        "compile": null,
+        "run": null,
+        "exec": 229,
+        "total": 610
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 11,
+          "inserts": 11,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1542,
+          "rewrittenBytes": 5854,
+          "trapFuncs": 3,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trace/trace_without_dep_vendor",
+      "kind": "module",
+      "module": "demo",
+      "dir": "runtime/test/trace/trace_without_dep_vendor",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 542,
+        "compile": null,
+        "run": null,
+        "exec": 238,
+        "total": 780
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 111,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 11,
+          "inserts": 11,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1558,
+          "rewrittenBytes": 5898,
+          "trapFuncs": 3,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trace/trace_without_dep_vendor_replace",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trace_without_dep_vendor_replace",
+      "dir": "runtime/test/trace/trace_without_dep_vendor_replace",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 541,
+        "compile": null,
+        "run": null,
+        "exec": 240,
+        "total": 781
+      },
+      "stats": {
+        "packages": {
+          "loaded": 192,
+          "main": 2,
+          "initial": 18,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 120,
+          "traversedMain": 2,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 13,
+          "inserts": 13,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1605,
+          "rewrittenBytes": 7476,
+          "trapFuncs": 3,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 4,
+          "replacements": 4,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trace/trace_without_dep_vendor_replace/lib",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trace_without_dep_vendor_replace/lib2",
+      "dir": "runtime/test/trace/trace_without_dep_vendor_replace/lib",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 430,
+        "compile": null,
+        "run": null,
+        "exec": 207,
+        "total": 637
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 9,
+          "inserts": 9,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1014,
+          "rewrittenBytes": 4628,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trap/err_mocked",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trap/err_mocked",
+      "dir": "runtime/test/trap/err_mocked",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 512,
+        "compile": null,
+        "run": null,
+        "exec": 220,
+        "total": 732
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 8,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 1,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 504,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 7,
+          "inserts": 7,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2315,
+          "rewrittenBytes": 6194,
+          "trapFuncs": 2,
+          "trapVars": 0,
+          "extraFiles": 145,
+          "extraFuncs": 2299,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 8,
+          "compilerExtraFiles": 145
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": true,
+          "needTrapAll": true
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trap/interceptor/interceptor_ctx",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trap/interceptor/interceptor_ctx",
+      "dir": "runtime/test/trap/interceptor/interceptor_ctx",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 485,
+        "compile": null,
+        "run": null,
+        "exec": 259,
+        "total": 744
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1738,
+          "parsed": 1738,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 4,
+          "rewritten": 4,
+          "edits": 42,
+          "inserts": 42,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 6962,
+          "rewrittenBytes": 20206,
+          "trapFuncs": 15,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 4,
+          "replacements": 4,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": true,
+          "needTrapAll": true
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trap/interceptor/interceptor_ctx_legacy_1.1.0",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trap/interceptor/interceptor_ctx_legacy_1.1.0",
+      "dir": "runtime/test/trap/interceptor/interceptor_ctx_legacy_1.1.0",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 469,
+        "compile": null,
+        "run": null,
+        "exec": 244,
+        "total": 713
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 14,
+          "inserts": 14,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 3250,
+          "rewrittenBytes": 8926,
+          "trapFuncs": 5,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": true,
+          "needTrapAll": true
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trap/trap_all_flag/auto_all",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trap/trap_all_flag/auto_all",
+      "dir": "runtime/test/trap/trap_all_flag/auto_all",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 479,
+        "compile": null,
+        "run": null,
+        "exec": 236,
+        "total": 715
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 8,
+          "recordedPkgs": 0,
+          "modeNone": 110,
+          "modeExported": 1,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 504,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 6,
+          "inserts": 6,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1549,
+          "rewrittenBytes": 5062,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 145,
+          "extraFuncs": 2299,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 8,
+          "compilerExtraFiles": 145
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": true,
+          "needTrapAll": true
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trap/trap_all_flag/no_auto_all",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trap/trap_all_flag/no_auto_all",
+      "dir": "runtime/test/trap/trap_all_flag/no_auto_all",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 484,
+        "compile": null,
+        "run": null,
+        "exec": 255,
+        "total": 739
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 111,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 504,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 6,
+          "inserts": 6,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1553,
+          "rewrittenBytes": 5093,
+          "trapFuncs": 1,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": true,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trap/trap_arbitrary_stdlib",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trap/trap_arbitrary_stdlib",
+      "dir": "runtime/test/trap/trap_arbitrary_stdlib",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 427,
+        "compile": null,
+        "run": null,
+        "exec": 304,
+        "total": 731
+      },
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 8,
+          "recordedPkgs": 4,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 8,
+          "inserts": 8,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2791,
+          "rewrittenBytes": 7260,
+          "trapFuncs": 3,
+          "trapVars": 0,
+          "extraFiles": 145,
+          "extraFuncs": 2299,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 8,
+          "compilerExtraFiles": 145
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": true
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trap/trap_bench",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trap/trap_bench",
+      "dir": "runtime/test/trap/trap_bench",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 434,
+        "compile": null,
+        "run": null,
+        "exec": 232,
+        "total": 666
+      },
+      "benchPhasesMs": {
+        "prepare": 426,
+        "compile": 185,
+        "run": 629,
+        "total": 1240
+      },
+      "benchmarks": [
+        {
+          "name": "BenchmarkMockedFunctionCall",
+          "fullName": "BenchmarkMockedFunctionCall-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 384.8,
+          "bytesPerOp": 168,
+          "allocsPerOp": 9,
+          "samples": [
+            {
+              "iterations": 303205,
+              "nsPerOp": 384.8,
+              "bytesPerOp": 168,
+              "allocsPerOp": 9
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkOtherFunctionWhileOneMocked",
+          "fullName": "BenchmarkOtherFunctionWhileOneMocked-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 226.2,
+          "bytesPerOp": 96,
+          "allocsPerOp": 6,
+          "samples": [
+            {
+              "iterations": 553813,
+              "nsPerOp": 226.2,
+              "bytesPerOp": 96,
+              "allocsPerOp": 6
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkUnmockedFunctionCall",
+          "fullName": "BenchmarkUnmockedFunctionCall-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 153.3,
+          "bytesPerOp": 64,
+          "allocsPerOp": 5,
+          "samples": [
+            {
+              "iterations": 725914,
+              "nsPerOp": 153.3,
+              "bytesPerOp": 64,
+              "allocsPerOp": 5
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkUnmockedMethodCall",
+          "fullName": "BenchmarkUnmockedMethodCall-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 160.7,
+          "bytesPerOp": 72,
+          "allocsPerOp": 6,
+          "samples": [
+            {
+              "iterations": 764451,
+              "nsPerOp": 160.7,
+              "bytesPerOp": 72,
+              "allocsPerOp": 6
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkUnmockedStdTimeCalls",
+          "fullName": "BenchmarkUnmockedStdTimeCalls-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 1062,
+          "bytesPerOp": 496,
+          "allocsPerOp": 35,
+          "samples": [
+            {
+              "iterations": 109302,
+              "nsPerOp": 1062,
+              "bytesPerOp": 496,
+              "allocsPerOp": 35
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 9
+        },
+        "files": {
+          "scanned": 1737,
+          "parsed": 1737,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 3,
+          "rewritten": 3,
+          "edits": 29,
+          "inserts": 29,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 2539,
+          "rewrittenBytes": 11793,
+          "trapFuncs": 10,
+          "trapVars": 0,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 3,
+          "replacements": 3,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "runtime/test/trap/trap_init",
+      "kind": "module",
+      "module": "github.com/xhd2015/xgo/runtime/test/trap/trap_init",
+      "dir": "runtime/test/trap/trap_init",
+      "package": "./...",
+      "mode": "xgo",
+      "status": "ok",
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 4,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 526,
+        "compile": null,
+        "run": null,
+        "exec": 301,
+        "total": 827
+      },
+      "stats": {
+        "packages": {
+          "loaded": 194,
+          "main": 4,
+          "initial": 20,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 122,
+          "traversedMain": 4,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 1,
+          "modeNone": 110,
+          "modeExported": 0,
+          "modeAll": 12
+        },
+        "files": {
+          "scanned": 1739,
+          "parsed": 1739,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 5,
+          "rewritten": 5,
+          "edits": 67,
+          "inserts": 65,
+          "replaces": 0,
+          "deletes": 2,
+          "originalBytes": 5517,
+          "rewrittenBytes": 20088,
+          "trapFuncs": 10,
+          "trapVars": 6,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 5,
+          "replacements": 5,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": true,
+          "needTrapAll": true
+        }
+      }
+    }
+  ]
+}
