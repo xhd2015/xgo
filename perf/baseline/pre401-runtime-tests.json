@@ -10,7 +10,14 @@
   "commit": "c5783ea4f09bda534c349efcadeb223be582c699",
   "commitSubject": "fix: checkout fork PR head in check-merge and emit full go directive (#410)",
   "dirty": false,
-  "note": "pre-#401 corpus baseline: upstream c5783ea plus PR #417 tooling and trap_bench cherry-picked; all runtime/test modules via run-test list, measured warm (2nd pass) on linux/arm64. runtime/test/build/env/nocoverageredisign fails on go1.25.14 (unknown GOEXPERIMENT coverageredesign).",
+  "note": "pre-#401 corpus baseline: upstream c5783ea plus PR #417 tooling and trap_bench cherry-picked; all runtime/test modules via run-test list, measured warm on linux/arm64 (go1.25.14); partial=true because runtime/test/build/env/nocoverageredisign fails with unknown GOEXPERIMENT coverageredesign.",
+  "partial": true,
+  "failedTargets": [
+    "runtime/test/build/env/nocoverageredisign"
+  ],
+  "skippedTargets": [
+    "runtime/test/build/unified/unified_overlay"
+  ],
   "env": {
     "goVersion": "go1.25.14",
     "goos": "linux",
@@ -19,6 +26,87 @@
   },
   "runs": 1,
   "selection": "median",
+  "summary": {
+    "modulesTotal": 92,
+    "ok": 90,
+    "failed": 1,
+    "skipped": 1,
+    "plain": 1,
+    "buildOnly": 4,
+    "failedModules": [
+      "runtime/test/build/env/nocoverageredisign"
+    ],
+    "skippedModules": [
+      "runtime/test/build/unified/unified_overlay"
+    ],
+    "xgo": {
+      "modules": 91,
+      "prepare": 59014,
+      "exec": 119709,
+      "total": 178723,
+      "maxPrepareMs": 18328,
+      "maxExecMs": 26457,
+      "maxTotalMs": 27252,
+      "medianPrepareMs": 427,
+      "medianExecMs": 440,
+      "medianTotalMs": 925
+    },
+    "plainMode": {
+      "modules": 1,
+      "total": 24939,
+      "maxTotalMs": 24939,
+      "medianTotalMs": 24939
+    },
+    "stats": {
+      "packages": {
+        "loaded": 17019,
+        "main": 216,
+        "initial": 1634,
+        "depOnly": 15385,
+        "xgo": 732,
+        "allowInstrument": 10632,
+        "traversedMain": 222,
+        "extraMain": 6,
+        "extraPkgs": 638,
+        "recordedPkgs": 80,
+        "modeNone": 9746,
+        "modeExported": 5,
+        "modeAll": 928
+      },
+      "files": {
+        "scanned": 153539,
+        "parsed": 153539,
+        "parseErrors": 0,
+        "tooLarge": 0,
+        "testFilesSkipped": 44495,
+        "withEdits": 395,
+        "rewritten": 395,
+        "edits": 3052,
+        "inserts": 2965,
+        "replaces": 5,
+        "deletes": 82,
+        "originalBytes": 436147,
+        "rewrittenBytes": 1416566,
+        "trapFuncs": 820,
+        "trapVars": 97,
+        "extraFiles": 12690,
+        "extraFuncs": 202257,
+        "extraInterfaces": 5633
+      },
+      "overlay": {
+        "entries": 428,
+        "replacements": 428,
+        "compilerExtraPkgs": 638,
+        "compilerExtraFiles": 12690
+      },
+      "runtime": {
+        "runtimeLinked": false,
+        "runtimePackages": 0,
+        "hasTrapInterceptorRef": false,
+        "needTrapAll": false
+      }
+    }
+  },
   "targets": [
     {
       "name": "runtime/test",
@@ -35,11 +123,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 3397,
+        "prepare": 18328,
         "compile": null,
         "run": null,
-        "exec": 2205,
-        "total": 5602
+        "exec": 8199,
+        "total": 26527
       },
       "stats": {
         "packages": {
@@ -106,11 +194,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 496,
+        "prepare": 480,
         "compile": null,
         "run": null,
-        "exec": 250,
-        "total": 746
+        "exec": 805,
+        "total": 1285
       },
       "stats": {
         "packages": {
@@ -177,11 +265,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 380,
+        "prepare": 369,
         "compile": null,
         "run": null,
-        "exec": 214,
-        "total": 594
+        "exec": 393,
+        "total": 762
       },
       "stats": {
         "packages": {
@@ -248,11 +336,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 419,
+        "prepare": 394,
         "compile": null,
         "run": null,
-        "exec": 225,
-        "total": 644
+        "exec": 406,
+        "total": 800
       },
       "stats": {
         "packages": {
@@ -312,12 +400,13 @@
       "package": "./...",
       "mode": "xgo",
       "status": "ok",
+      "buildOnly": true,
       "phasesMs": {
-        "prepare": 392,
+        "prepare": 381,
         "compile": null,
         "run": null,
-        "exec": 184,
-        "total": 576
+        "exec": 2525,
+        "total": 2906
       },
       "stats": {
         "packages": {
@@ -377,12 +466,13 @@
       "package": "./...",
       "mode": "xgo",
       "status": "ok",
+      "buildOnly": true,
       "phasesMs": {
-        "prepare": 420,
+        "prepare": 389,
         "compile": null,
         "run": null,
-        "exec": 176,
-        "total": 596
+        "exec": 459,
+        "total": 848
       },
       "stats": {
         "packages": {
@@ -442,12 +532,13 @@
       "package": "./...",
       "mode": "xgo",
       "status": "ok",
+      "buildOnly": true,
       "phasesMs": {
-        "prepare": 415,
+        "prepare": 385,
         "compile": null,
         "run": null,
-        "exec": 191,
-        "total": 606
+        "exec": 455,
+        "total": 840
       },
       "stats": {
         "packages": {
@@ -507,6 +598,7 @@
       "package": "./...",
       "mode": "xgo",
       "status": "error",
+      "error": "test: exit status 2: go: unknown GOEXPERIMENT coverageredesign\ngo: unknown GOEXPERIMENT coverageredesign",
       "outcome": {
         "exitCode": 2,
         "status": "fail",
@@ -578,12 +670,13 @@
       "package": "./...",
       "mode": "xgo",
       "status": "ok",
+      "buildOnly": true,
       "phasesMs": {
-        "prepare": 394,
+        "prepare": 374,
         "compile": null,
         "run": null,
-        "exec": 218,
-        "total": 612
+        "exec": 2583,
+        "total": 2957
       },
       "stats": {
         "packages": {
@@ -650,11 +743,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 407,
+        "prepare": 403,
         "compile": null,
         "run": null,
-        "exec": 186,
-        "total": 593
+        "exec": 430,
+        "total": 833
       },
       "stats": {
         "packages": {
@@ -721,11 +814,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 487,
+        "prepare": 472,
         "compile": null,
         "run": null,
-        "exec": 227,
-        "total": 714
+        "exec": 421,
+        "total": 893
       },
       "stats": {
         "packages": {
@@ -792,11 +885,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 448,
+        "prepare": 447,
         "compile": null,
         "run": null,
-        "exec": 247,
-        "total": 695
+        "exec": 424,
+        "total": 871
       },
       "stats": {
         "packages": {
@@ -863,11 +956,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 495,
+        "prepare": 476,
         "compile": null,
         "run": null,
-        "exec": 256,
-        "total": 751
+        "exec": 453,
+        "total": 929
       },
       "stats": {
         "packages": {
@@ -934,11 +1027,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 432,
+        "prepare": 414,
         "compile": null,
         "run": null,
-        "exec": 2432,
-        "total": 2864
+        "exec": 8635,
+        "total": 9049
       },
       "stats": {
         "packages": {
@@ -1005,11 +1098,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 524,
+        "prepare": 491,
         "compile": null,
         "run": null,
-        "exec": 257,
-        "total": 781
+        "exec": 437,
+        "total": 928
       },
       "stats": {
         "packages": {
@@ -1076,11 +1169,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 582,
+        "prepare": 560,
         "compile": null,
         "run": null,
-        "exec": 258,
-        "total": 840
+        "exec": 422,
+        "total": 982
       },
       "stats": {
         "packages": {
@@ -1147,11 +1240,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 535,
+        "prepare": 502,
         "compile": null,
         "run": null,
-        "exec": 263,
-        "total": 798
+        "exec": 439,
+        "total": 941
       },
       "stats": {
         "packages": {
@@ -1218,11 +1311,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 412,
+        "prepare": 364,
         "compile": null,
         "run": null,
-        "exec": 219,
-        "total": 631
+        "exec": 392,
+        "total": 756
       },
       "stats": {
         "packages": {
@@ -1289,11 +1382,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 431,
+        "prepare": 383,
         "compile": null,
         "run": null,
-        "exec": 1253,
-        "total": 1684
+        "exec": 4578,
+        "total": 4961
       },
       "stats": {
         "packages": {
@@ -1360,11 +1453,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 529,
+        "prepare": 472,
         "compile": null,
         "run": null,
-        "exec": 254,
-        "total": 783
+        "exec": 817,
+        "total": 1289
       },
       "stats": {
         "packages": {
@@ -1431,11 +1524,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 442,
+        "prepare": 421,
         "compile": null,
         "run": null,
-        "exec": 234,
-        "total": 676
+        "exec": 415,
+        "total": 836
       },
       "stats": {
         "packages": {
@@ -1502,11 +1595,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 425,
+        "prepare": 403,
         "compile": null,
         "run": null,
-        "exec": 258,
-        "total": 683
+        "exec": 433,
+        "total": 836
       },
       "stats": {
         "packages": {
@@ -1573,11 +1666,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 549,
+        "prepare": 513,
         "compile": null,
         "run": null,
-        "exec": 234,
-        "total": 783
+        "exec": 419,
+        "total": 932
       },
       "stats": {
         "packages": {
@@ -1644,11 +1737,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 593,
+        "prepare": 562,
         "compile": null,
         "run": null,
-        "exec": 238,
-        "total": 831
+        "exec": 417,
+        "total": 979
       },
       "stats": {
         "packages": {
@@ -1715,11 +1808,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 587,
+        "prepare": 550,
         "compile": null,
         "run": null,
-        "exec": 238,
-        "total": 825
+        "exec": 420,
+        "total": 970
       },
       "stats": {
         "packages": {
@@ -1786,11 +1879,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 547,
+        "prepare": 505,
         "compile": null,
         "run": null,
-        "exec": 223,
-        "total": 770
+        "exec": 418,
+        "total": 923
       },
       "stats": {
         "packages": {
@@ -1857,11 +1950,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 521,
+        "prepare": 474,
         "compile": null,
         "run": null,
-        "exec": 262,
-        "total": 783
+        "exec": 450,
+        "total": 924
       },
       "stats": {
         "packages": {
@@ -1928,11 +2021,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 449,
+        "prepare": 395,
         "compile": null,
         "run": null,
-        "exec": 184,
-        "total": 633
+        "exec": 356,
+        "total": 751
       },
       "stats": {
         "packages": {
@@ -1999,11 +2092,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 428,
+        "prepare": 382,
         "compile": null,
         "run": null,
-        "exec": 208,
-        "total": 636
+        "exec": 385,
+        "total": 767
       },
       "stats": {
         "packages": {
@@ -2070,11 +2163,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 519,
+        "prepare": 482,
         "compile": null,
         "run": null,
-        "exec": 264,
-        "total": 783
+        "exec": 454,
+        "total": 936
       },
       "stats": {
         "packages": {
@@ -2141,11 +2234,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 460,
+        "prepare": 394,
         "compile": null,
         "run": null,
-        "exec": 180,
-        "total": 640
+        "exec": 380,
+        "total": 774
       },
       "stats": {
         "packages": {
@@ -2212,11 +2305,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 420,
+        "prepare": 372,
         "compile": null,
         "run": null,
-        "exec": 210,
-        "total": 630
+        "exec": 376,
+        "total": 748
       },
       "stats": {
         "packages": {
@@ -2283,11 +2376,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 420,
+        "prepare": 382,
         "compile": null,
         "run": null,
-        "exec": 264,
-        "total": 684
+        "exec": 2102,
+        "total": 2484
       },
       "stats": {
         "packages": {
@@ -2357,7 +2450,7 @@
         "prepare": null,
         "compile": null,
         "run": null,
-        "total": 25158
+        "total": 24939
       }
     },
     {
@@ -2375,11 +2468,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 791,
+        "prepare": 795,
         "compile": null,
         "run": null,
-        "exec": 26218,
-        "total": 27009
+        "exec": 26457,
+        "total": 27252
       },
       "stats": {
         "packages": {
@@ -2446,11 +2539,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 728,
+        "prepare": 693,
         "compile": null,
         "run": null,
-        "exec": 497,
-        "total": 1225
+        "exec": 4136,
+        "total": 4829
       },
       "stats": {
         "packages": {
@@ -2517,11 +2610,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 448,
+        "prepare": 422,
         "compile": null,
         "run": null,
-        "exec": 271,
-        "total": 719
+        "exec": 447,
+        "total": 869
       },
       "stats": {
         "packages": {
@@ -2588,11 +2681,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 467,
+        "prepare": 435,
         "compile": null,
         "run": null,
-        "exec": 303,
-        "total": 770
+        "exec": 493,
+        "total": 928
       },
       "stats": {
         "packages": {
@@ -2652,6 +2745,7 @@
       "package": "./...",
       "mode": "xgo",
       "status": "skipped",
+      "error": "concept of proof",
       "phasesMs": {
         "prepare": null,
         "compile": null,
@@ -2674,11 +2768,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 434,
+        "prepare": 399,
         "compile": null,
         "run": null,
-        "exec": 215,
-        "total": 649
+        "exec": 368,
+        "total": 767
       },
       "stats": {
         "packages": {
@@ -2745,11 +2839,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 456,
+        "prepare": 415,
         "compile": null,
         "run": null,
-        "exec": 256,
-        "total": 712
+        "exec": 416,
+        "total": 831
       },
       "stats": {
         "packages": {
@@ -2816,11 +2910,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 427,
+        "prepare": 418,
         "compile": null,
         "run": null,
-        "exec": 253,
-        "total": 680
+        "exec": 413,
+        "total": 831
       },
       "stats": {
         "packages": {
@@ -2887,11 +2981,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 451,
+        "prepare": 408,
         "compile": null,
         "run": null,
-        "exec": 267,
-        "total": 718
+        "exec": 424,
+        "total": 832
       },
       "stats": {
         "packages": {
@@ -2958,11 +3052,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 437,
+        "prepare": 403,
         "compile": null,
         "run": null,
-        "exec": 233,
-        "total": 670
+        "exec": 412,
+        "total": 815
       },
       "stats": {
         "packages": {
@@ -3029,11 +3123,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 438,
+        "prepare": 400,
         "compile": null,
         "run": null,
-        "exec": 224,
-        "total": 662
+        "exec": 395,
+        "total": 795
       },
       "stats": {
         "packages": {
@@ -3100,11 +3194,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 429,
+        "prepare": 393,
         "compile": null,
         "run": null,
-        "exec": 207,
-        "total": 636
+        "exec": 378,
+        "total": 771
       },
       "stats": {
         "packages": {
@@ -3171,11 +3265,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 522,
+        "prepare": 498,
         "compile": null,
         "run": null,
-        "exec": 278,
-        "total": 800
+        "exec": 456,
+        "total": 954
       },
       "stats": {
         "packages": {
@@ -3242,11 +3336,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 421,
+        "prepare": 377,
         "compile": null,
         "run": null,
-        "exec": 190,
-        "total": 611
+        "exec": 401,
+        "total": 778
       },
       "stats": {
         "packages": {
@@ -3313,11 +3407,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 412,
+        "prepare": 383,
         "compile": null,
         "run": null,
-        "exec": 202,
-        "total": 614
+        "exec": 389,
+        "total": 772
       },
       "stats": {
         "packages": {
@@ -3384,11 +3478,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 525,
+        "prepare": 487,
         "compile": null,
         "run": null,
-        "exec": 281,
-        "total": 806
+        "exec": 471,
+        "total": 958
       },
       "stats": {
         "packages": {
@@ -3455,11 +3549,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 545,
+        "prepare": 501,
         "compile": null,
         "run": null,
-        "exec": 289,
-        "total": 834
+        "exec": 455,
+        "total": 956
       },
       "stats": {
         "packages": {
@@ -3526,11 +3620,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 565,
+        "prepare": 530,
         "compile": null,
         "run": null,
-        "exec": 279,
-        "total": 844
+        "exec": 463,
+        "total": 993
       },
       "stats": {
         "packages": {
@@ -3597,11 +3691,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 512,
+        "prepare": 474,
         "compile": null,
         "run": null,
-        "exec": 282,
-        "total": 794
+        "exec": 452,
+        "total": 926
       },
       "stats": {
         "packages": {
@@ -3668,11 +3762,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 587,
+        "prepare": 557,
         "compile": null,
         "run": null,
-        "exec": 307,
-        "total": 894
+        "exec": 507,
+        "total": 1064
       },
       "stats": {
         "packages": {
@@ -3739,11 +3833,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 430,
+        "prepare": 392,
         "compile": null,
         "run": null,
-        "exec": 225,
-        "total": 655
+        "exec": 395,
+        "total": 787
       },
       "stats": {
         "packages": {
@@ -3810,11 +3904,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 526,
+        "prepare": 488,
         "compile": null,
         "run": null,
-        "exec": 281,
-        "total": 807
+        "exec": 2940,
+        "total": 3428
       },
       "stats": {
         "packages": {
@@ -3881,11 +3975,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 734,
+        "prepare": 694,
         "compile": null,
         "run": null,
-        "exec": 281,
-        "total": 1015
+        "exec": 491,
+        "total": 1185
       },
       "stats": {
         "packages": {
@@ -3952,11 +4046,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 703,
+        "prepare": 672,
         "compile": null,
         "run": null,
-        "exec": 363,
-        "total": 1066
+        "exec": 536,
+        "total": 1208
       },
       "stats": {
         "packages": {
@@ -4023,11 +4117,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 449,
+        "prepare": 422,
         "compile": null,
         "run": null,
-        "exec": 243,
-        "total": 692
+        "exec": 419,
+        "total": 841
       },
       "stats": {
         "packages": {
@@ -4094,11 +4188,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 424,
+        "prepare": 389,
         "compile": null,
         "run": null,
-        "exec": 208,
-        "total": 632
+        "exec": 374,
+        "total": 763
       },
       "stats": {
         "packages": {
@@ -4165,11 +4259,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 565,
+        "prepare": 516,
         "compile": null,
         "run": null,
-        "exec": 295,
-        "total": 860
+        "exec": 468,
+        "total": 984
       },
       "stats": {
         "packages": {
@@ -4236,11 +4330,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 478,
+        "prepare": 459,
         "compile": null,
         "run": null,
-        "exec": 227,
-        "total": 705
+        "exec": 376,
+        "total": 835
       },
       "stats": {
         "packages": {
@@ -4307,11 +4401,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 594,
+        "prepare": 568,
         "compile": null,
         "run": null,
-        "exec": 275,
-        "total": 869
+        "exec": 449,
+        "total": 1017
       },
       "stats": {
         "packages": {
@@ -4378,11 +4472,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 530,
+        "prepare": 486,
         "compile": null,
         "run": null,
-        "exec": 270,
-        "total": 800
+        "exec": 441,
+        "total": 927
       },
       "stats": {
         "packages": {
@@ -4449,11 +4543,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 462,
+        "prepare": 427,
         "compile": null,
         "run": null,
-        "exec": 256,
-        "total": 718
+        "exec": 424,
+        "total": 851
       },
       "stats": {
         "packages": {
@@ -4520,11 +4614,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 467,
+        "prepare": 441,
         "compile": null,
         "run": null,
-        "exec": 268,
-        "total": 735
+        "exec": 458,
+        "total": 899
       },
       "stats": {
         "packages": {
@@ -4591,11 +4685,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 1313,
+        "prepare": 1318,
         "compile": null,
         "run": null,
-        "exec": 811,
-        "total": 2124
+        "exec": 10865,
+        "total": 12183
       },
       "stats": {
         "packages": {
@@ -4662,11 +4756,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 432,
+        "prepare": 383,
         "compile": null,
         "run": null,
-        "exec": 227,
-        "total": 659
+        "exec": 395,
+        "total": 778
       },
       "stats": {
         "packages": {
@@ -4733,11 +4827,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 495,
+        "prepare": 449,
         "compile": null,
         "run": null,
-        "exec": 1315,
-        "total": 1810
+        "exec": 1527,
+        "total": 1976
       },
       "stats": {
         "packages": {
@@ -4804,11 +4898,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 469,
+        "prepare": 430,
         "compile": null,
         "run": null,
-        "exec": 1296,
-        "total": 1765
+        "exec": 1511,
+        "total": 1941
       },
       "stats": {
         "packages": {
@@ -4875,11 +4969,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 477,
+        "prepare": 456,
         "compile": null,
         "run": null,
-        "exec": 1291,
-        "total": 1768
+        "exec": 1513,
+        "total": 1969
       },
       "stats": {
         "packages": {
@@ -4946,11 +5040,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 457,
+        "prepare": 419,
         "compile": null,
         "run": null,
-        "exec": 1344,
-        "total": 1801
+        "exec": 1577,
+        "total": 1996
       },
       "stats": {
         "packages": {
@@ -5017,11 +5111,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 467,
+        "prepare": 409,
         "compile": null,
         "run": null,
-        "exec": 1344,
-        "total": 1811
+        "exec": 1577,
+        "total": 1986
       },
       "stats": {
         "packages": {
@@ -5088,11 +5182,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 466,
+        "prepare": 415,
         "compile": null,
         "run": null,
-        "exec": 1341,
-        "total": 1807
+        "exec": 1574,
+        "total": 1989
       },
       "stats": {
         "packages": {
@@ -5159,11 +5253,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 455,
+        "prepare": 426,
         "compile": null,
         "run": null,
-        "exec": 1312,
-        "total": 1767
+        "exec": 1558,
+        "total": 1984
       },
       "stats": {
         "packages": {
@@ -5230,11 +5324,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 469,
+        "prepare": 444,
         "compile": null,
         "run": null,
-        "exec": 1330,
-        "total": 1799
+        "exec": 1545,
+        "total": 1989
       },
       "stats": {
         "packages": {
@@ -5301,11 +5395,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 465,
+        "prepare": 425,
         "compile": null,
         "run": null,
-        "exec": 1325,
-        "total": 1790
+        "exec": 1555,
+        "total": 1980
       },
       "stats": {
         "packages": {
@@ -5372,11 +5466,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 468,
+        "prepare": 410,
         "compile": null,
         "run": null,
-        "exec": 1317,
-        "total": 1785
+        "exec": 1549,
+        "total": 1959
       },
       "stats": {
         "packages": {
@@ -5443,11 +5537,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 450,
+        "prepare": 412,
         "compile": null,
         "run": null,
-        "exec": 237,
-        "total": 687
+        "exec": 393,
+        "total": 805
       },
       "stats": {
         "packages": {
@@ -5514,11 +5608,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 451,
+        "prepare": 418,
         "compile": null,
         "run": null,
-        "exec": 236,
-        "total": 687
+        "exec": 418,
+        "total": 836
       },
       "stats": {
         "packages": {
@@ -5585,11 +5679,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 381,
+        "prepare": 355,
         "compile": null,
         "run": null,
-        "exec": 229,
-        "total": 610
+        "exec": 390,
+        "total": 745
       },
       "stats": {
         "packages": {
@@ -5656,11 +5750,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 542,
+        "prepare": 512,
         "compile": null,
         "run": null,
-        "exec": 238,
-        "total": 780
+        "exec": 404,
+        "total": 916
       },
       "stats": {
         "packages": {
@@ -5727,11 +5821,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 541,
+        "prepare": 514,
         "compile": null,
         "run": null,
-        "exec": 240,
-        "total": 781
+        "exec": 415,
+        "total": 929
       },
       "stats": {
         "packages": {
@@ -5798,11 +5892,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 430,
+        "prepare": 379,
         "compile": null,
         "run": null,
-        "exec": 207,
-        "total": 637
+        "exec": 372,
+        "total": 751
       },
       "stats": {
         "packages": {
@@ -5869,11 +5963,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 512,
+        "prepare": 479,
         "compile": null,
         "run": null,
-        "exec": 220,
-        "total": 732
+        "exec": 398,
+        "total": 877
       },
       "stats": {
         "packages": {
@@ -5940,11 +6034,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 485,
+        "prepare": 476,
         "compile": null,
         "run": null,
-        "exec": 259,
-        "total": 744
+        "exec": 442,
+        "total": 918
       },
       "stats": {
         "packages": {
@@ -6011,11 +6105,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 469,
+        "prepare": 427,
         "compile": null,
         "run": null,
-        "exec": 244,
-        "total": 713
+        "exec": 409,
+        "total": 836
       },
       "stats": {
         "packages": {
@@ -6082,11 +6176,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 479,
+        "prepare": 467,
         "compile": null,
         "run": null,
-        "exec": 236,
-        "total": 715
+        "exec": 397,
+        "total": 864
       },
       "stats": {
         "packages": {
@@ -6153,11 +6247,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 484,
+        "prepare": 436,
         "compile": null,
         "run": null,
-        "exec": 255,
-        "total": 739
+        "exec": 408,
+        "total": 844
       },
       "stats": {
         "packages": {
@@ -6224,11 +6318,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 427,
+        "prepare": 395,
         "compile": null,
         "run": null,
-        "exec": 304,
-        "total": 731
+        "exec": 1571,
+        "total": 1966
       },
       "stats": {
         "packages": {
@@ -6295,17 +6389,17 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 434,
+        "prepare": 403,
         "compile": null,
         "run": null,
-        "exec": 232,
-        "total": 666
+        "exec": 463,
+        "total": 866
       },
       "benchPhasesMs": {
-        "prepare": 426,
-        "compile": 185,
-        "run": 629,
-        "total": 1240
+        "prepare": 544,
+        "compile": 333,
+        "run": 610,
+        "total": 1487
       },
       "benchmarks": [
         {
@@ -6313,13 +6407,13 @@
           "fullName": "BenchmarkMockedFunctionCall-10",
           "gomaxprocs": 10,
           "sampleCount": 1,
-          "nsPerOp": 384.8,
+          "nsPerOp": 385.8,
           "bytesPerOp": 168,
           "allocsPerOp": 9,
           "samples": [
             {
-              "iterations": 303205,
-              "nsPerOp": 384.8,
+              "iterations": 301222,
+              "nsPerOp": 385.8,
               "bytesPerOp": 168,
               "allocsPerOp": 9
             }
@@ -6330,13 +6424,13 @@
           "fullName": "BenchmarkOtherFunctionWhileOneMocked-10",
           "gomaxprocs": 10,
           "sampleCount": 1,
-          "nsPerOp": 226.2,
+          "nsPerOp": 226.6,
           "bytesPerOp": 96,
           "allocsPerOp": 6,
           "samples": [
             {
-              "iterations": 553813,
-              "nsPerOp": 226.2,
+              "iterations": 528632,
+              "nsPerOp": 226.6,
               "bytesPerOp": 96,
               "allocsPerOp": 6
             }
@@ -6347,13 +6441,13 @@
           "fullName": "BenchmarkUnmockedFunctionCall-10",
           "gomaxprocs": 10,
           "sampleCount": 1,
-          "nsPerOp": 153.3,
+          "nsPerOp": 155.9,
           "bytesPerOp": 64,
           "allocsPerOp": 5,
           "samples": [
             {
-              "iterations": 725914,
-              "nsPerOp": 153.3,
+              "iterations": 679659,
+              "nsPerOp": 155.9,
               "bytesPerOp": 64,
               "allocsPerOp": 5
             }
@@ -6364,13 +6458,13 @@
           "fullName": "BenchmarkUnmockedMethodCall-10",
           "gomaxprocs": 10,
           "sampleCount": 1,
-          "nsPerOp": 160.7,
+          "nsPerOp": 160.3,
           "bytesPerOp": 72,
           "allocsPerOp": 6,
           "samples": [
             {
-              "iterations": 764451,
-              "nsPerOp": 160.7,
+              "iterations": 755467,
+              "nsPerOp": 160.3,
               "bytesPerOp": 72,
               "allocsPerOp": 6
             }
@@ -6381,13 +6475,13 @@
           "fullName": "BenchmarkUnmockedStdTimeCalls-10",
           "gomaxprocs": 10,
           "sampleCount": 1,
-          "nsPerOp": 1062,
+          "nsPerOp": 1058,
           "bytesPerOp": 496,
           "allocsPerOp": 35,
           "samples": [
             {
-              "iterations": 109302,
-              "nsPerOp": 1062,
+              "iterations": 102496,
+              "nsPerOp": 1058,
               "bytesPerOp": 496,
               "allocsPerOp": 35
             }
@@ -6459,11 +6553,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 526,
+        "prepare": 496,
         "compile": null,
         "run": null,
-        "exec": 301,
-        "total": 827
+        "exec": 481,
+        "total": 977
       },
       "stats": {
         "packages": {
