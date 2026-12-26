@@ -520,6 +520,10 @@ func (c *Scope) getPkgNameDecl(pkgPath string, name string) *edit.Decl {
 	}
 	pkg := c.Global.Packages.GetPackage(pkgPath)
 	if pkg == nil {
+		// listed but not parsed yet, or not listed: load it on demand
+		pkg = c.loadPackage(pkgPath)
+	}
+	if pkg == nil {
 		return nil
 	}
 	return pkg.Decls[name]
