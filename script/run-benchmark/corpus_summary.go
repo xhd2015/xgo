@@ -398,6 +398,65 @@ func populateCorpusSummary(report *Report) {
 		report.CorpusModules = buildCorpusModuleRows(report.Targets, nil)
 	}
 	report.CorpusSummary = comp
+	report.CorpusBenchmarks = buildCorpusBenchmarkRows(report.Targets, baselineByName)
+}
+
+func buildCorpusBenchmarkRows(current []TargetReport, baselineByName map[string]TargetReport) []CorpusBenchmarkRow {
+	var rows []CorpusBenchmarkRow
+	for _, t := range current {
+		if t.Kind != "module" || len(t.Benchmarks) == 0 {
+			continue
+		}
+		var bt *TargetReport
+		if b, ok := baselineByName[t.Name]; ok {
+			bt = &b
+		}
+		for _, bench := range t.Benchmarks {
+			display := bench.Name
+			if t.Name != "" {
+				display = t.Name + "::" + bench.Name
+			}
+			row := CorpusBenchmarkRow{
+				Name:               display,
+				Module:             t.Name,
+				CurrentNsPerOp:     bench.NsPerOp,
+				CurrentBytesPerOp:  bench.BytesPerOp,
+				CurrentAllocsPerOp: bench.AllocsPerOp,
+				GOMAXPROCS:         bench.GOMAXPROCS,
+			}
+			if bt != nil {
+				if bb := findBenchmarkByName(bt.Benchmarks, bench.Name, bench.GOMAXPROCS); bb != nil {
+					row.BaselineNsPerOp = float64Ptr(bb.NsPerOp)
+					row.BaselineBytesPerOp = bb.BytesPerOp
+					row.BaselineAllocsPerOp = bb.AllocsPerOp
+				}
+			}
+			rows = append(rows, row)
+		}
+	}
+	sortCorpusBenchmarkRows(rows)
+	return rows
+}
+
+func sortCorpusBenchmarkRows(rows []CorpusBenchmarkRow) {
+	pct := func(r CorpusBenchmarkRow) float64 {
+		if r.BaselineNsPerOp == nil || *r.BaselineNsPerOp == 0 {
+			return 0
+		}
+		return (r.CurrentNsPerOp - *r.BaselineNsPerOp) / *r.BaselineNsPerOp
+	}
+	sort.SliceStable(rows, func(i, j int) bool {
+		bi, bj := rows[i].BaselineNsPerOp != nil, rows[j].BaselineNsPerOp != nil
+		if bi != bj {
+			return bi
+		}
+		if bi {
+			if pi, pj := pct(rows[i]), pct(rows[j]); pi != pj {
+				return pi > pj
+			}
+		}
+		return rows[i].Name < rows[j].Name
+	})
 }
 
 // aggregateStatsRowBuild converts aggregated SnapshotStats into the display rows
