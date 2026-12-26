@@ -71,6 +71,9 @@ func renderHTML(report *Report) ([]byte, error) {
 	}
 	view.Corpus = buildHTMLCorpusView(report)
 	for _, t := range report.Targets {
+		if t.Kind == "module" {
+			continue
+		}
 		vt := htmlTargetView{
 			Name:     t.Name,
 			Kind:     t.Kind,
@@ -225,7 +228,7 @@ const benchmarkHTMLTemplateText = `<!doctype html>
   {{if .Corpus}}
   <section class="section">
     <div class="target-head">
-      <div><h2>runtime test corpus summary</h2><span class="hint">xgo modules phases/stats and module-level deltas; baseline totals include added/removed, sums use intersection</span></div>
+      <div><h2>runtime/test/... <span class="hint">· runtime test corpus summary</span></h2><span class="hint">all runtime/test modules and subpackages aggregated here; baseline totals include added/removed, sums use intersection</span></div>
     </div>
     <div class="grid">
       <div class="stat"><span class="k">modules current</span><span class="v">{{.Corpus.Current.Total}} total · {{.Corpus.Current.OK}} ok · {{.Corpus.Current.Failed}} failed · {{.Corpus.Current.Skipped}} skipped</span></div>
@@ -255,13 +258,24 @@ const benchmarkHTMLTemplateText = `<!doctype html>
       </table>
     </div>
     {{end}}
-    <h2 style="margin-top:16px">modules sorted by total delta (regressions first)</h2>
+    {{if .Corpus.Benchmarks}}
+    <h2 style="margin-top:16px">corpus benchmarks (ns/op)</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Module</th><th>Mode</th><th>Status</th><th class="num">Prepare (cur / base)</th><th class="num">Exec</th><th class="num">Total</th><th class="num">Delta total</th><th class="num">Files scanned</th><th class="num">Edits</th><th class="num">Trap funcs</th><th>Error</th></tr></thead>
-        <tbody>{{range .Corpus.Modules}}<tr><td class="name">{{.Name}}</td><td>{{.Mode}}</td><td>{{.Status}}</td><td class="num">{{.Prepare}}</td><td class="num">{{.Exec}}</td><td class="num">{{.Total}}</td><td class="num">{{.DeltaTotal}}</td><td class="num">{{.FilesScanned}}</td><td class="num">{{.Edits}}</td><td class="num">{{.TrapFuncs}}</td><td>{{if .Error}}{{.Error}}{{else}}{{.BaselineError}}{{end}}</td></tr>{{end}}</tbody>
+        <thead><tr><th>Benchmark</th><th class="num">Current ns/op</th><th class="num">Baseline ns/op</th><th class="num">Delta</th><th class="num">Current B/op</th><th class="num">Baseline B/op</th><th class="num">Current allocs/op</th><th class="num">Baseline allocs/op</th></tr></thead>
+        <tbody>{{range .Corpus.Benchmarks}}<tr><td class="name">{{.Name}}</td><td class="num">{{.CurrentNs}}</td><td class="num">{{.BaselineNs}}</td><td class="num">{{.DeltaNs}}</td><td class="num">{{.CurrentBytes}}</td><td class="num">{{.BaselineBytes}}</td><td class="num">{{.CurrentAllocs}}</td><td class="num">{{.BaselineAllocs}}</td></tr>{{end}}</tbody>
       </table>
     </div>
+    {{end}}
+    <details>
+      <summary>modules sorted by total delta (regressions first) · {{len .Corpus.Modules}} modules</summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Module</th><th>Mode</th><th>Status</th><th class="num">Prepare (cur / base)</th><th class="num">Exec</th><th class="num">Total</th><th class="num">Delta total</th><th class="num">Files scanned</th><th class="num">Edits</th><th class="num">Trap funcs</th><th>Error</th></tr></thead>
+          <tbody>{{range .Corpus.Modules}}<tr><td class="name">{{.Name}}</td><td>{{.Mode}}</td><td>{{.Status}}</td><td class="num">{{.Prepare}}</td><td class="num">{{.Exec}}</td><td class="num">{{.Total}}</td><td class="num">{{.DeltaTotal}}</td><td class="num">{{.FilesScanned}}</td><td class="num">{{.Edits}}</td><td class="num">{{.TrapFuncs}}</td><td>{{if .Error}}{{.Error}}{{else}}{{.BaselineError}}{{end}}</td></tr>{{end}}</tbody>
+        </table>
+      </div>
+    </details>
   </section>
   {{end}}
   {{range .Targets}}

@@ -148,6 +148,18 @@ type CorpusComparisonSummary struct {
 	StatsBaseline       *SnapshotStats    `json:"statsBaseline,omitempty"`
 }
 
+type CorpusBenchmarkRow struct {
+	Name                string   `json:"name"`
+	Module              string   `json:"module,omitempty"`
+	CurrentNsPerOp      float64  `json:"currentNsPerOp"`
+	BaselineNsPerOp     *float64 `json:"baselineNsPerOp,omitempty"`
+	CurrentBytesPerOp   *float64 `json:"currentBytesPerOp,omitempty"`
+	BaselineBytesPerOp  *float64 `json:"baselineBytesPerOp,omitempty"`
+	CurrentAllocsPerOp  *float64 `json:"currentAllocsPerOp,omitempty"`
+	BaselineAllocsPerOp *float64 `json:"baselineAllocsPerOp,omitempty"`
+	GOMAXPROCS          int      `json:"gomaxprocs,omitempty"`
+}
+
 type CorpusModuleRow struct {
 	Name                 string `json:"name"`
 	Mode                 string `json:"mode,omitempty"`
@@ -184,18 +196,19 @@ type BaselineReport struct {
 }
 
 type Report struct {
-	SchemaVersion int                      `json:"schemaVersion"`
-	Kind          string                   `json:"kind"`
-	GeneratedAt   string                   `json:"generatedAt"`
-	Xgo           XgoInfo                  `json:"xgo"`
-	CompareWith   *CompareWith             `json:"compareWith,omitempty"`
-	Runs          int                      `json:"runs,omitempty"`
-	Snapshot      *SnapshotMeta            `json:"snapshot,omitempty"`
-	CorpusSummary *CorpusComparisonSummary `json:"corpusSummary,omitempty"`
-	CorpusModules []CorpusModuleRow        `json:"corpusModules,omitempty"`
-	ToolBuildMs   ToolBuildStats           `json:"toolBuildMs"`
-	Targets       []TargetReport           `json:"targets"`
-	Baseline      *BaselineReport          `json:"baseline,omitempty"`
+	SchemaVersion    int                      `json:"schemaVersion"`
+	Kind             string                   `json:"kind"`
+	GeneratedAt      string                   `json:"generatedAt"`
+	Xgo              XgoInfo                  `json:"xgo"`
+	CompareWith      *CompareWith             `json:"compareWith,omitempty"`
+	Runs             int                      `json:"runs,omitempty"`
+	Snapshot         *SnapshotMeta            `json:"snapshot,omitempty"`
+	CorpusSummary    *CorpusComparisonSummary `json:"corpusSummary,omitempty"`
+	CorpusModules    []CorpusModuleRow        `json:"corpusModules,omitempty"`
+	CorpusBenchmarks []CorpusBenchmarkRow     `json:"corpusBenchmarks,omitempty"`
+	ToolBuildMs      ToolBuildStats           `json:"toolBuildMs"`
+	Targets          []TargetReport           `json:"targets"`
+	Baseline         *BaselineReport          `json:"baseline,omitempty"`
 }
 
 func int64Ptr(v int64) *int64 {
