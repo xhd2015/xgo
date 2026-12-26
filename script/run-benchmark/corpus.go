@@ -281,7 +281,11 @@ func hasTimeoutFlag(flags []string) bool {
 }
 
 func runModuleBenchmarks(opts targetRunOptions, target Target, runDir string, env []string, report *TargetReport) error {
-	pkgs, err := findBenchmarkPackages(target.ModuleDir)
+	return runBenchmarkPackages(opts, target.ModuleDir, target.Flags, env, runDir, report)
+}
+
+func runBenchmarkPackages(opts targetRunOptions, moduleDir string, flags []string, env []string, runDir string, report *TargetReport) error {
+	pkgs, err := findBenchmarkPackages(moduleDir)
 	if err != nil {
 		return fmt.Errorf("find benchmark packages: %w", err)
 	}
@@ -294,7 +298,7 @@ func runModuleBenchmarks(opts targetRunOptions, target Target, runDir string, en
 	}
 	totals := PhasesMs{}
 	for idx, rel := range pkgs {
-		pkgDir := filepath.Join(target.ModuleDir, filepath.FromSlash(rel))
+		pkgDir := filepath.Join(moduleDir, filepath.FromSlash(rel))
 		pkgArg := "."
 		if rel != "." {
 			pkgArg = "./" + rel
@@ -305,8 +309,8 @@ func runModuleBenchmarks(opts targetRunOptions, target Target, runDir string, en
 		}
 		statsPath := filepath.Join(pkgWork, "xgo-stats.json")
 		binPath := filepath.Join(pkgWork, "bench.test")
-		compileArgs := []string{"test", "--xgo-stats", statsPath, "--project-dir", target.ModuleDir}
-		compileArgs = append(compileArgs, target.Flags...)
+		compileArgs := []string{"test", "--xgo-stats", statsPath, "--project-dir", moduleDir}
+		compileArgs = append(compileArgs, flags...)
 		compileArgs = append(compileArgs, "-c", "-o", binPath, pkgArg)
 		cOut, cErrOut, cWall, cErr := runCommandWithEnv(opts.RepoRoot, env, opts.XgoBinary, compileArgs...)
 		if cErr != nil {
