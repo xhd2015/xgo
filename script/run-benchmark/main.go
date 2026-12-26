@@ -13,15 +13,18 @@ import (
 )
 
 type cliOptions struct {
-	outFile     string
-	outSet      bool
-	bench       string
-	benchtime   string
-	count       int
-	compareWith string
-	projects    []string
-	targets     []string
-	help        bool
+	outFile         string
+	outSet          bool
+	bench           string
+	benchtime       string
+	count           int
+	compareWith     string
+	compareBaseline string
+	recordLatest    bool
+	finalizeLatest  string
+	projects        []string
+	targets         []string
+	help            bool
 }
 
 const helpText = `Usage:
@@ -37,11 +40,18 @@ Flags:
   --benchtime DURATION    go test -benchtime (default 1s)
   --count N               benchmark repetitions, median (default 3)
   --compare-with REF      compare with baseline tag, commit id, or PR (#401)
+  --compare-baseline FILE use a recorded perf snapshot as baseline ("latest" = perf/latest.json)
+  --record-latest         measure the default target set and write perf/latest.json
+  --finalize-latest NAME  rename perf/latest.json to perf/baseline/NAME.json
   --project NAME          repeatable; predefined project: chi, cobra, echo, gin, pocketbase
   -h, --help              show this help
 
 Baseline worktrees are cached under tmp/benchmark/baseline/<sha>
 (git clean -xfd removes them).
+
+Per-version perf snapshots:
+  perf/latest.json        latest recorded baseline, refreshed any time
+  perf/baseline/<tag>.json  archived snapshot (finalize-latest on release)
 `
 
 func main() {
@@ -138,6 +148,29 @@ func parseCLI(args []string) (*cliOptions, error) {
 				return nil, fmt.Errorf("--project: requires a non-empty project name")
 			}
 			opts.projects = append(opts.projects, v)
+		case "--compare-baseline":
+			v, err := nextValue()
+			if err != nil {
+				return nil, err
+			}
+			if strings.TrimSpace(v) == "" {
+				return nil, fmt.Errorf("--compare-baseline: requires a non-empty file path")
+			}
+			opts.compareBaseline = v
+		case "--record-latest":
+			if hasEq {
+				return nil, fmt.Errorf("--record-latest does not take a value")
+			}
+			opts.recordLatest = true
+		case "--finalize-latest":
+			v, err := nextValue()
+			if err != nil {
+				return nil, err
+			}
+			if strings.TrimSpace(v) == "" {
+				return nil, fmt.Errorf("--finalize-latest: requires a non-empty version")
+			}
+			opts.finalizeLatest = v
 		default:
 			return nil, fmt.Errorf("unknown flag: %s", arg)
 		}
@@ -153,6 +186,18 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 	if opts.help {
 		_, err := io.WriteString(stdout, helpText)
 		return err
+	}
+	if opts.recordLatest && opts.compareWith != "" {
+		return fmt.Errorf("--record-latest cannot be combined with --compare-with")
+	}
+	if opts.recordLatest && opts.compareBaseline != "" {
+		return fmt.Errorf("--record-latest cannot be combined with --compare-baseline")
+	}
+	if opts.compareBaseline != "" && opts.compareWith != "" {
+		return fmt.Errorf("--compare-baseline cannot be combined with --compare-with")
+	}
+	if opts.finalizeLatest != "" && (opts.recordLatest || opts.compareWith != "" || opts.compareBaseline != "") {
+		return fmt.Errorf("--finalize-latest cannot be combined with other measurement flags")
 	}
 
 	format := formatText
@@ -175,6 +220,17 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 		return fmt.Errorf("run-benchmark requires executing from xgo project root, current: %s", repoRoot)
 	}
 
+	if opts.finalizeLatest != "" {
+		dest, err := finalizeLatest(repoRoot, opts.finalizeLatest)
+		if err != nil {
+			return err
+		}
+		if _, err := fmt.Fprintf(stderr, "archived baseline snapshot: %s\n", dest); err != nil {
+			return err
+		}
+		return nil
+	}
+
 	tmpRoot := filepath.Join(repoRoot, "tmp", "benchmark")
 	if err := os.MkdirAll(tmpRoot, 0755); err != nil {
 		return err
@@ -182,9 +238,39 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 	warnf := func(format string, args ...interface{}) {
 		fmt.Fprintf(stderr, "warning: "+format+"\n", args...)
 	}
-	targets, err := resolveTargetsWithProjects(repoRoot, opts, warnf)
+
+	resolveOpts := *opts
+	if opts.recordLatest {
+		if len(resolveOpts.projects) == 0 && len(resolveOpts.targets) == 0 {
+			resolveOpts.projects = append([]string(nil), defaultRecordProjects...)
+			resolveOpts.targets = []string{defaultRecordInternalTarget}
+		}
+	}
+	targets, err := resolveTargetsWithProjects(repoRoot, &resolveOpts, warnf)
 	if err != nil {
 		return err
+	}
+
+	var baselineSnapshot *PerfSnapshot
+	var baselineSnapshotPath string
+	if opts.compareBaseline != "" {
+		baselineSnapshotPath, err = resolveBaselineSnapshotPath(repoRoot, opts.compareBaseline)
+		if err != nil {
+			return err
+		}
+		baselineSnapshot, err = readSnapshot(baselineSnapshotPath)
+		if err != nil {
+			return err
+		}
+	} else if opts.recordLatest {
+		latestPath := snapshotLatestPath(repoRoot)
+		if _, statErr := os.Stat(latestPath); statErr == nil {
+			baselineSnapshotPath = latestPath
+			baselineSnapshot, err = readSnapshot(latestPath)
+			if err != nil {
+				return err
+			}
+		}
 	}
 
 	currentBin := filepath.Join(tmpRoot, "bin", "xgo-current")
@@ -198,7 +284,28 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 		GeneratedAt:   time.Now().Format(time.RFC3339),
 		Xgo:           xgoRevisionInfo(repoRoot, currentBin),
 		ToolBuildMs:   ToolBuildStats{Current: currentBuildMs},
+		Runs:          opts.count,
 		Targets:       []TargetReport{},
+	}
+	if baselineSnapshot != nil {
+		rel := baselineSnapshotPath
+		if r, relErr := filepath.Rel(repoRoot, baselineSnapshotPath); relErr == nil && !strings.HasPrefix(r, "..") {
+			rel = filepath.ToSlash(r)
+		}
+		report.CompareWith = &CompareWith{
+			RequestedRef:     rel,
+			ResolvedCommit:   baselineSnapshot.Commit,
+			ResolutionMethod: "snapshot",
+		}
+		report.Snapshot = &SnapshotMeta{
+			Path:           rel,
+			Version:        baselineSnapshot.Version,
+			Commit:         baselineSnapshot.Commit,
+			Dirty:          baselineSnapshot.Dirty,
+			ParentCommit:   baselineSnapshot.ParentCommit,
+			ParentVersion:  baselineSnapshot.ParentVersion,
+			ParentSnapshot: baselineSnapshot.ParentSnapshot,
+		}
 	}
 
 	var baselineWorktree string
@@ -254,6 +361,51 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 			Warn:              warnf,
 		})
 		report.Targets = append(report.Targets, tr)
+	}
+
+	if baselineSnapshot != nil {
+		baselineReport := &BaselineReport{
+			ResolvedCommit: baselineSnapshot.Commit,
+			Targets:        []TargetReport{},
+		}
+		for _, target := range report.Targets {
+			st := baselineSnapshot.targetFor(target)
+			if st == nil {
+				continue
+			}
+			baselineReport.Targets = append(baselineReport.Targets, TargetReport{
+				Name:       st.Name,
+				Module:     st.Module,
+				Dir:        st.Dir,
+				Package:    st.Package,
+				Kind:       st.Kind,
+				Status:     "ok",
+				PhasesMs:   st.PhasesMs,
+				XgoStats:   st.Stats.toXgoStats(baselineSnapshot.Env, baselineSnapshot.Xgo),
+				Outcome:    st.Outcome,
+				Benchmarks: st.Benchmarks,
+			})
+		}
+		report.Baseline = baselineReport
+		warnSnapshotEnvMismatch(baselineSnapshot, snapshotEnvFromReport(report), warnf)
+		warnSnapshotProjectMismatch(baselineSnapshot, targets, warnf)
+	}
+
+	if opts.recordLatest {
+		for _, target := range report.Targets {
+			if target.Status != "ok" {
+				return fmt.Errorf("cannot record perf/latest.json: target %s failed: %s", targetLabel(target), target.Error)
+			}
+		}
+		latestPath, parent, err := recordLatestSnapshot(repoRoot, report)
+		if err != nil {
+			return fmt.Errorf("record perf snapshot: %w", err)
+		}
+		if parent != nil {
+			fmt.Fprintf(stderr, "recorded perf snapshot: %s (parent %s)\n", latestPath, shortSHA(parent.Commit))
+		} else {
+			fmt.Fprintf(stderr, "recorded perf snapshot: %s (no parent snapshot)\n", latestPath)
+		}
 	}
 
 	if baselineWorktree != "" {
@@ -373,3 +525,13 @@ func shortSHA(sha string) string {
 }
 
 var _ = errors.New
+
+func targetLabel(target TargetReport) string {
+	if target.Name != "" {
+		return target.Name
+	}
+	if target.Dir != "" {
+		return target.Dir
+	}
+	return target.Package
+}

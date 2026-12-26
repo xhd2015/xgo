@@ -45,6 +45,7 @@ type htmlTargetView struct {
 
 type htmlReportView struct {
 	GeneratedAt      string
+	Snapshot         *SnapshotMeta
 	Xgo              XgoInfo
 	CompareWith      *CompareWith
 	BaselineCommit   string
@@ -56,6 +57,7 @@ type htmlReportView struct {
 func renderHTML(report *Report) ([]byte, error) {
 	view := htmlReportView{
 		GeneratedAt:      report.GeneratedAt,
+		Snapshot:         report.Snapshot,
 		Xgo:              report.Xgo,
 		CompareWith:      report.CompareWith,
 		ToolBuildCurrent: formatMsPtr(&report.ToolBuildMs.Current),
@@ -215,6 +217,7 @@ const benchmarkHTMLTemplateText = `<!doctype html>
     generated <code>{{.GeneratedAt}}</code> · xgo <code>v{{.Xgo.Version}} {{.Xgo.Revision}} BUILD_{{.Xgo.Number}}</code>
     · tool build current <code>{{.ToolBuildCurrent}}</code>{{if .ToolBuildBase}} baseline <code>{{.ToolBuildBase}}</code>{{end}}
     {{if .CompareWith}}<br>compare with <code>{{.CompareWith.RequestedRef}}</code> → <code>{{.CompareWith.ResolvedCommit}}</code> ({{.CompareWith.ResolutionMethod}}){{end}}
+    {{if .Snapshot}}<br>snapshot <code>{{.Snapshot.Path}}</code> version <code>{{.Snapshot.Version}}</code> commit <code>{{.Snapshot.Commit}}</code> dirty <code>{{.Snapshot.Dirty}}</code> parent <code>{{if .Snapshot.ParentCommit}}{{.Snapshot.ParentCommit}}{{else}}—{{end}}</code>{{end}}
   </p>
 
   {{range .Targets}}

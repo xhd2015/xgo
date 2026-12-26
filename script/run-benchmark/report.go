@@ -81,6 +81,7 @@ type BenchmarkReport struct {
 type TargetReport struct {
 	Name       string            `json:"name,omitempty"`
 	Module     string            `json:"module"`
+	Project    *SnapshotProject  `json:"project,omitempty"`
 	Dir        string            `json:"dir"`
 	Package    string            `json:"package"`
 	Kind       string            `json:"kind"`
@@ -90,6 +91,16 @@ type TargetReport struct {
 	XgoStats   *XgoRunStats      `json:"xgoStats"`
 	Outcome    *TestOutcome      `json:"outcome,omitempty"`
 	Benchmarks []BenchmarkReport `json:"benchmarks"`
+}
+
+type SnapshotMeta struct {
+	Path           string `json:"path"`
+	Version        string `json:"version"`
+	Commit         string `json:"commit"`
+	Dirty          bool   `json:"dirty"`
+	ParentCommit   string `json:"parentCommit,omitempty"`
+	ParentVersion  string `json:"parentVersion,omitempty"`
+	ParentSnapshot string `json:"parentSnapshot,omitempty"`
 }
 
 type BaselineReport struct {
@@ -103,6 +114,8 @@ type Report struct {
 	GeneratedAt   string          `json:"generatedAt"`
 	Xgo           XgoInfo         `json:"xgo"`
 	CompareWith   *CompareWith    `json:"compareWith,omitempty"`
+	Runs          int             `json:"runs,omitempty"`
+	Snapshot      *SnapshotMeta   `json:"snapshot,omitempty"`
 	ToolBuildMs   ToolBuildStats  `json:"toolBuildMs"`
 	Targets       []TargetReport  `json:"targets"`
 	Baseline      *BaselineReport `json:"baseline,omitempty"`
