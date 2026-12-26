@@ -23,6 +23,7 @@ type targetRunOptions struct {
 	Count                   int
 	RuntimeBench            bool
 	RuntimeBenchIncludeRace bool
+	ProjectBench            bool
 	Warn                    func(format string, args ...interface{})
 }
 
@@ -205,6 +206,13 @@ func executeProjectTarget(opts targetRunOptions) TargetReport {
 	if outcome.Status != "ok" {
 		report.Status = "error"
 		report.Error = fmt.Sprintf("test failed: %d package(s) failed", outcome.PackagesFailed)
+		return report
+	}
+	if opts.ProjectBench && (!flagsContainRace(p.Flags) || opts.RuntimeBenchIncludeRace) {
+		if err := runBenchmarkPackages(opts, worktreeDir, p.Flags, os.Environ(), runDir, &report); err != nil {
+			report.Status = "error"
+			report.Error = err.Error()
+		}
 	}
 	return report
 }
