@@ -68,6 +68,7 @@ type PerfSnapshot struct {
 	Commit        string `json:"commit"`
 	CommitSubject string `json:"commitSubject,omitempty"`
 	Dirty         bool   `json:"dirty"`
+	Note          string `json:"note,omitempty"`
 
 	ParentCommit   string `json:"parentCommit,omitempty"`
 	ParentVersion  string `json:"parentVersion,omitempty"`
@@ -135,6 +136,7 @@ type snapshotMeta struct {
 	Commit         string
 	CommitSubject  string
 	Dirty          bool
+	Note           string
 	ParentCommit   string
 	ParentVersion  string
 	ParentSnapshot string
@@ -150,6 +152,7 @@ func buildSnapshot(report *Report, meta snapshotMeta) *PerfSnapshot {
 		Commit:         meta.Commit,
 		CommitSubject:  meta.CommitSubject,
 		Dirty:          meta.Dirty,
+		Note:           meta.Note,
 		ParentCommit:   meta.ParentCommit,
 		ParentVersion:  meta.ParentVersion,
 		ParentSnapshot: meta.ParentSnapshot,
