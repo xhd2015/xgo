@@ -181,6 +181,7 @@ func executeModuleTarget(opts targetRunOptions) TargetReport {
 		Kind:       "module",
 		Mode:       "xgo",
 		Status:     "ok",
+		BuildOnly:  target.BuildOnly,
 		Benchmarks: []BenchmarkReport{},
 	}
 	if target.Skip != "" {
