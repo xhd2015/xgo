@@ -140,6 +140,7 @@ func executeProjectTarget(opts targetRunOptions) TargetReport {
 	report := TargetReport{
 		Name:       opts.Target.Name,
 		Module:     opts.Target.Module,
+		Project:    &SnapshotProject{Repo: p.Repo, Ref: p.Ref},
 		Dir:        "projects/" + opts.Target.Name,
 		Package:    strings.Join(p.Args, " "),
 		Kind:       "project",
