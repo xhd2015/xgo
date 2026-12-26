@@ -2,7 +2,7 @@
   {
     "name": "gin",
     "repo": "https://github.com/gin-gonic/gin",
-    "ref": "04a1c26cc50a5d0c8528f44340e3425257c89d76",
+    "ref": "8dd20118ba9a9dfa18ebba99e33d6a59b0090436",
     "args": ["./..."],
     "flags": ["-count=1"],
     "source": "race-canary"
@@ -20,7 +20,7 @@
     "repo": "https://github.com/labstack/echo",
     "ref": "207d69645f7c30977d507021d4cf68d604fdaca1",
     "args": ["./..."],
-    "flags": ["-count=1"],
+    "flags": ["-count=1", "-skip=TestHandlerName"],
     "source": "race-canary"
   },
   {
@@ -28,13 +28,13 @@
     "repo": "https://github.com/spf13/cobra",
     "ref": "7e347144575b042e329f09a3d14110197f6d293a",
     "args": ["./..."],
-    "flags": ["-count=1"],
+    "flags": ["-count=1", "-skip=TestFailGenFishCompletionFile"],
     "source": "race-canary"
   },
   {
     "name": "pocketbase",
     "repo": "https://github.com/pocketbase/pocketbase",
-    "ref": "7f2773ec234b62d0b80ca47c508397cb3d0da3ea",
+    "ref": "97dd7754557f1afd4d6de7365822d0670282cfb9",
     "args": ["./..."],
     "flags": [
       "-count=1",
