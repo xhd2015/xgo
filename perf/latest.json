@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "kind": "xgo-perf-baseline",
+  "version": "latest",
+  "xgo": {
+    "version": "1.2.9",
+    "revision": "9859e1a49c5ed329aaef0a3f09bf3a95ff5a379b+1",
+    "number": 676
+  },
+  "commit": "3b949f7a1fe184fcca739b40d19424c3b7dcb66d",
+  "commitSubject": "feat: record per-version perf baseline snapshots",
+  "dirty": false,
+  "env": {
+    "goVersion": "go1.25.14",
+    "goos": "linux",
+    "goarch": "arm64",
+    "cpus": 10
+  },
+  "runs": 3,
+  "selection": "median",
+  "targets": [
+    {
+      "name": "gin",
+      "kind": "project",
+      "module": "github.com/gin-gonic/gin",
+      "dir": "projects/gin",
+      "package": "./...",
+      "project": {
+        "repo": "https://github.com/gin-gonic/gin",
+        "ref": "8dd20118ba9a9dfa18ebba99e33d6a59b0090436"
+      },
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 7,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 13726,
+        "compile": null,
+        "run": null,
+        "exec": 4465,
+        "total": 18191
+      },
+      "stats": {
+        "packages": {
+          "loaded": 316,
+          "main": 7,
+          "initial": 23,
+          "depOnly": 293,
+          "xgo": 8,
+          "allowInstrument": 243,
+          "traversedMain": 7,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 241,
+          "modeExported": 0,
+          "modeAll": 8
+        },
+        "files": {
+          "scanned": 3203,
+          "parsed": 3203,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 1118,
+          "withEdits": 92,
+          "rewritten": 92,
+          "edits": 5597,
+          "inserts": 5587,
+          "replaces": 1,
+          "deletes": 9,
+          "originalBytes": 675831,
+          "rewrittenBytes": 2012375,
+          "trapFuncs": 1267,
+          "trapVars": 56,
+          "extraFiles": 20,
+          "extraFuncs": 40,
+          "extraInterfaces": 0
+        },
+        "overlay": {
+          "entries": 92,
+          "replacements": 92,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 20
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "chi",
+      "kind": "project",
+      "module": "github.com/go-chi/chi/v5",
+      "dir": "projects/chi",
+      "package": "./...",
+      "project": {
+        "repo": "https://github.com/go-chi/chi",
+        "ref": "7a71d40988a63728d8a700c0667325ed29fd3933"
+      },
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 2,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 3442,
+        "compile": null,
+        "run": null,
+        "exec": 27765,
+        "total": 31207
+      },
+      "stats": {
+        "packages": {
+          "loaded": 204,
+          "main": 2,
+          "initial": 18,
+          "depOnly": 186,
+          "xgo": 8,
+          "allowInstrument": 128,
+          "traversedMain": 2,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 127,
+          "modeExported": 0,
+          "modeAll": 3
+        },
+        "files": {
+          "scanned": 1911,
+          "parsed": 1911,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 540,
+          "withEdits": 73,
+          "rewritten": 73,
+          "edits": 1843,
+          "inserts": 1843,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 373610,
+          "rewrittenBytes": 845481,
+          "trapFuncs": 369,
+          "trapVars": 33,
+          "extraFiles": 20,
+          "extraFuncs": 40,
+          "extraInterfaces": 0
+        },
+        "overlay": {
+          "entries": 73,
+          "replacements": 73,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 20
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "echo",
+      "kind": "project",
+      "module": "github.com/labstack/echo/v5",
+      "dir": "projects/echo",
+      "package": "./...",
+      "project": {
+        "repo": "https://github.com/labstack/echo",
+        "ref": "207d69645f7c30977d507021d4cf68d604fdaca1"
+      },
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 3,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 4317,
+        "compile": null,
+        "run": null,
+        "exec": 4563,
+        "total": 8880
+      },
+      "stats": {
+        "packages": {
+          "loaded": 215,
+          "main": 3,
+          "initial": 19,
+          "depOnly": 196,
+          "xgo": 8,
+          "allowInstrument": 139,
+          "traversedMain": 3,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 140,
+          "modeExported": 0,
+          "modeAll": 4
+        },
+        "files": {
+          "scanned": 2083,
+          "parsed": 2083,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 615,
+          "withEdits": 127,
+          "rewritten": 127,
+          "edits": 7550,
+          "inserts": 7548,
+          "replaces": 2,
+          "deletes": 0,
+          "originalBytes": 1574483,
+          "rewrittenBytes": 3377210,
+          "trapFuncs": 1668,
+          "trapVars": 65,
+          "extraFiles": 20,
+          "extraFuncs": 40,
+          "extraInterfaces": 0
+        },
+        "overlay": {
+          "entries": 127,
+          "replacements": 127,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 20
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "cobra",
+      "kind": "project",
+      "module": "github.com/spf13/cobra",
+      "dir": "projects/cobra",
+      "package": "./...",
+      "project": {
+        "repo": "https://github.com/spf13/cobra",
+        "ref": "7e347144575b042e329f09a3d14110197f6d293a"
+      },
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 2,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 1836,
+        "compile": null,
+        "run": null,
+        "exec": 1193,
+        "total": 3029
+      },
+      "stats": {
+        "packages": {
+          "loaded": 204,
+          "main": 2,
+          "initial": 18,
+          "depOnly": 186,
+          "xgo": 8,
+          "allowInstrument": 132,
+          "traversedMain": 2,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 129,
+          "modeExported": 0,
+          "modeAll": 3
+        },
+        "files": {
+          "scanned": 1939,
+          "parsed": 1939,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 577,
+          "withEdits": 36,
+          "rewritten": 36,
+          "edits": 2558,
+          "inserts": 2558,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 512543,
+          "rewrittenBytes": 1112722,
+          "trapFuncs": 593,
+          "trapVars": 13,
+          "extraFiles": 20,
+          "extraFuncs": 40,
+          "extraInterfaces": 0
+        },
+        "overlay": {
+          "entries": 36,
+          "replacements": 36,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 20
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "internal/script/run-benchmark/testdata/bench",
+      "kind": "internal",
+      "module": "github.com/xhd2015/xgo/script/run-benchmark/testdata/bench",
+      "dir": "script/run-benchmark/testdata/bench",
+      "package": "github.com/xhd2015/xgo/script/run-benchmark/testdata/bench",
+      "phasesMs": {
+        "prepare": 437,
+        "compile": 197,
+        "run": 374,
+        "total": 1008
+      },
+      "benchmarks": [
+        {
+          "name": "BenchmarkAddOne",
+          "fullName": "BenchmarkAddOne-10",
+          "gomaxprocs": 10,
+          "sampleCount": 3,
+          "nsPerOp": 2.121,
+          "bytesPerOp": 0,
+          "allocsPerOp": 0,
+          "samples": [
+            {
+              "iterations": 56653772,
+              "nsPerOp": 2.147,
+              "bytesPerOp": 0,
+              "allocsPerOp": 0
+            },
+            {
+              "iterations": 51227211,
+              "nsPerOp": 2.121,
+              "bytesPerOp": 0,
+              "allocsPerOp": 0
+            },
+            {
+              "iterations": 57722278,
+              "nsPerOp": 2.093,
+              "bytesPerOp": 0,
+              "allocsPerOp": 0
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "packages": {
+          "loaded": 191,
+          "main": 1,
+          "initial": 17,
+          "depOnly": 174,
+          "xgo": 8,
+          "allowInstrument": 119,
+          "traversedMain": 1,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 117,
+          "modeExported": 0,
+          "modeAll": 2
+        },
+        "files": {
+          "scanned": 1736,
+          "parsed": 1736,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 502,
+          "withEdits": 2,
+          "rewritten": 2,
+          "edits": 14,
+          "inserts": 14,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 1215,
+          "rewrittenBytes": 6170,
+          "trapFuncs": 2,
+          "trapVars": 0,
+          "extraFiles": 20,
+          "extraFuncs": 40,
+          "extraInterfaces": 0
+        },
+        "overlay": {
+          "entries": 2,
+          "replacements": 2,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 20
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    }
+  ]
+}
