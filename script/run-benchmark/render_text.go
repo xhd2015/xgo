@@ -27,7 +27,11 @@ func renderText(report *Report) []byte {
 
 	for _, target := range report.Targets {
 		baseTarget := findBaselineTarget(report.Baseline, target)
-		fmt.Fprintf(&b, "\nTARGET %s (%s)\n", target.Dir, target.Package)
+		if target.Kind == "project" {
+			fmt.Fprintf(&b, "\nTARGET %s project (%s, %s)\n", target.Name, target.Dir, target.Package)
+		} else {
+			fmt.Fprintf(&b, "\nTARGET %s (%s)\n", target.Dir, target.Package)
+		}
 		fmt.Fprintf(&b, "status: %s\n", target.Status)
 		if target.Error != "" {
 			fmt.Fprintf(&b, "error: %s\n", target.Error)
@@ -39,19 +43,43 @@ func renderText(report *Report) []byte {
 			}
 		}
 
+		if target.Outcome != nil {
+			fmt.Fprintln(&b, "\nOUTCOME")
+			fmt.Fprintf(&b, "  current: status=%s exitCode=%d packagesOK=%d packagesFailed=%d\n",
+				target.Outcome.Status, target.Outcome.ExitCode, target.Outcome.PackagesOK, target.Outcome.PackagesFailed)
+			if baseTarget != nil && baseTarget.Outcome != nil {
+				fmt.Fprintf(&b, "  baseline: status=%s exitCode=%d packagesOK=%d packagesFailed=%d\n",
+					baseTarget.Outcome.Status, baseTarget.Outcome.ExitCode, baseTarget.Outcome.PackagesOK, baseTarget.Outcome.PackagesFailed)
+			}
+		}
+
 		fmt.Fprintln(&b, "\nPHASES")
 		w := tabwriter.NewWriter(&b, 0, 4, 2, ' ', 0)
 		if baseTarget != nil {
 			fmt.Fprintln(w, "  phase\tcurrent\tbaseline\tdelta")
 			writePhaseCompareRow(w, "prepare", target.PhasesMs.Prepare, baseTarget.PhasesMs.Prepare)
-			writePhaseCompareRow(w, "compile", target.PhasesMs.Compile, baseTarget.PhasesMs.Compile)
-			writePhaseCompareRow(w, "run", target.PhasesMs.Run, baseTarget.PhasesMs.Run)
+			if target.PhasesMs.Compile != nil || baseTarget.PhasesMs.Compile != nil {
+				writePhaseCompareRow(w, "compile", target.PhasesMs.Compile, baseTarget.PhasesMs.Compile)
+			}
+			if target.PhasesMs.Run != nil || baseTarget.PhasesMs.Run != nil {
+				writePhaseCompareRow(w, "run", target.PhasesMs.Run, baseTarget.PhasesMs.Run)
+			}
+			if target.PhasesMs.Exec != nil || baseTarget.PhasesMs.Exec != nil {
+				writePhaseCompareRow(w, "exec", target.PhasesMs.Exec, baseTarget.PhasesMs.Exec)
+			}
 			writePhaseCompareRow(w, "total", target.PhasesMs.Total, baseTarget.PhasesMs.Total)
 		} else {
 			fmt.Fprintln(w, "  phase\tduration")
 			fmt.Fprintf(w, "  prepare\t%s\n", formatMsPtr(target.PhasesMs.Prepare))
-			fmt.Fprintf(w, "  compile\t%s\n", formatMsPtr(target.PhasesMs.Compile))
-			fmt.Fprintf(w, "  run\t%s\n", formatMsPtr(target.PhasesMs.Run))
+			if target.PhasesMs.Compile != nil {
+				fmt.Fprintf(w, "  compile\t%s\n", formatMsPtr(target.PhasesMs.Compile))
+			}
+			if target.PhasesMs.Run != nil {
+				fmt.Fprintf(w, "  run\t%s\n", formatMsPtr(target.PhasesMs.Run))
+			}
+			if target.PhasesMs.Exec != nil {
+				fmt.Fprintf(w, "  exec\t%s\n", formatMsPtr(target.PhasesMs.Exec))
+			}
 			fmt.Fprintf(w, "  total\t%s\n", formatMsPtr(target.PhasesMs.Total))
 		}
 		w.Flush()

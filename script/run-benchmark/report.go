@@ -48,7 +48,15 @@ type PhasesMs struct {
 	Prepare *int64 `json:"prepare"`
 	Compile *int64 `json:"compile"`
 	Run     *int64 `json:"run"`
+	Exec    *int64 `json:"exec,omitempty"`
 	Total   *int64 `json:"total"`
+}
+
+type TestOutcome struct {
+	ExitCode       int    `json:"exitCode"`
+	Status         string `json:"status"`
+	PackagesOK     int    `json:"packagesOK"`
+	PackagesFailed int    `json:"packagesFailed"`
 }
 
 type BenchmarkSample struct {
@@ -71,6 +79,7 @@ type BenchmarkReport struct {
 }
 
 type TargetReport struct {
+	Name       string            `json:"name,omitempty"`
 	Module     string            `json:"module"`
 	Dir        string            `json:"dir"`
 	Package    string            `json:"package"`
@@ -79,6 +88,7 @@ type TargetReport struct {
 	Error      string            `json:"error,omitempty"`
 	PhasesMs   PhasesMs          `json:"phasesMs"`
 	XgoStats   *XgoRunStats      `json:"xgoStats"`
+	Outcome    *TestOutcome      `json:"outcome,omitempty"`
 	Benchmarks []BenchmarkReport `json:"benchmarks"`
 }
 
