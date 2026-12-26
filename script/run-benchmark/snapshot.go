@@ -53,6 +53,8 @@ type SnapshotTarget struct {
 	Package       string            `json:"package,omitempty"`
 	Mode          string            `json:"mode,omitempty"`
 	Status        string            `json:"status,omitempty"`
+	BuildOnly     bool              `json:"buildOnly,omitempty"`
+	Error         string            `json:"error,omitempty"`
 	Project       *SnapshotProject  `json:"project,omitempty"`
 	Outcome       *TestOutcome      `json:"outcome,omitempty"`
 	PhasesMs      PhasesMs          `json:"phasesMs"`
@@ -78,10 +80,16 @@ type PerfSnapshot struct {
 	ParentSnapshot string `json:"parentSnapshot,omitempty"`
 	ParentDirty    bool   `json:"parentDirty,omitempty"`
 
-	Env       SnapshotEnv      `json:"env"`
-	Runs      int              `json:"runs"`
-	Selection string           `json:"selection"`
-	Targets   []SnapshotTarget `json:"targets"`
+	Env       SnapshotEnv `json:"env"`
+	Runs      int         `json:"runs"`
+	Selection string      `json:"selection"`
+
+	Partial        bool           `json:"partial,omitempty"`
+	FailedTargets  []string       `json:"failedTargets,omitempty"`
+	SkippedTargets []string       `json:"skippedTargets,omitempty"`
+	Summary        *CorpusSummary `json:"summary,omitempty"`
+
+	Targets []SnapshotTarget `json:"targets"`
 }
 
 func snapshotStatsFromXgoStats(stats *XgoRunStats) *SnapshotStats {
@@ -170,6 +178,8 @@ func buildSnapshot(report *Report, meta snapshotMeta) *PerfSnapshot {
 			Kind:          target.Kind,
 			Mode:          target.Mode,
 			Status:        target.Status,
+			BuildOnly:     target.BuildOnly,
+			Error:         target.Error,
 			Module:        target.Module,
 			Dir:           target.Dir,
 			Package:       target.Package,
@@ -186,6 +196,16 @@ func buildSnapshot(report *Report, meta snapshotMeta) *PerfSnapshot {
 			st.Project = &SnapshotProject{Repo: project.Repo, Ref: project.Ref}
 		}
 		snapshot.Targets = append(snapshot.Targets, st)
+	}
+	if summary := buildCorpusSummary(report.Targets); summary != nil {
+		snapshot.Summary = summary
+		if summary.Failed > 0 {
+			snapshot.Partial = true
+			snapshot.FailedTargets = append([]string(nil), summary.FailedModules...)
+		}
+		if len(summary.SkippedModules) > 0 {
+			snapshot.SkippedTargets = append([]string(nil), summary.SkippedModules...)
+		}
 	}
 	return snapshot
 }
@@ -212,6 +232,8 @@ func (s *PerfSnapshot) baselineTargets() []TargetReport {
 			Kind:          st.Kind,
 			Mode:          st.Mode,
 			Status:        status,
+			BuildOnly:     st.BuildOnly,
+			Error:         st.Error,
 			PhasesMs:      st.PhasesMs,
 			BenchPhasesMs: st.BenchPhasesMs,
 			XgoStats:      st.Stats.toXgoStats(s.Env, s.Xgo),
