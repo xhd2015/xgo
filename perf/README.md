@@ -51,5 +51,13 @@ match CI. Modules that define `func Benchmark*` are also compiled and run with
 `runtime/test/trap/trap_bench` is the benchmark corpus module (restored from
 #405) covering unmocked calls, mocked calls and std time calls.
 
+Corpus reports and snapshots include a summary: module counts
+(total/ok/failed/skipped/plain/build-only), failure and skip lists, xgo/plain
+phase sums, deterministic stats sums over xgo modules, max/median module
+totals, and an intersection-only comparison with added/removed modules listed.
+Module rows are sorted by total delta (regressions first). Snapshots with
+failed targets are marked `partial: true` with `failedTargets` and per-target
+`error` preserved.
+
 `latest.json` tracks the previous snapshot through `parentCommit`; after
 `--finalize-latest`, the next record links to the archived baseline instead.

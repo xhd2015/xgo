@@ -37,6 +37,8 @@ func renderText(report *Report) []byte {
 	}
 	fmt.Fprintln(&b)
 
+	renderCorpusText(&b, report)
+
 	for _, target := range report.Targets {
 		baseTarget := findBaselineTarget(report.Baseline, target)
 		if target.Kind == "project" {

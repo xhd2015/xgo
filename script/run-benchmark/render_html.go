@@ -51,6 +51,7 @@ type htmlReportView struct {
 	BaselineCommit   string
 	ToolBuildCurrent string
 	ToolBuildBase    string
+	Corpus           *htmlCorpusView
 	Targets          []htmlTargetView
 }
 
@@ -68,6 +69,7 @@ func renderHTML(report *Report) ([]byte, error) {
 	if report.Baseline != nil {
 		view.BaselineCommit = report.Baseline.ResolvedCommit
 	}
+	view.Corpus = buildHTMLCorpusView(report)
 	for _, t := range report.Targets {
 		vt := htmlTargetView{
 			Name:     t.Name,
@@ -220,6 +222,48 @@ const benchmarkHTMLTemplateText = `<!doctype html>
     {{if .Snapshot}}<br>snapshot <code>{{.Snapshot.Path}}</code> version <code>{{.Snapshot.Version}}</code> commit <code>{{.Snapshot.Commit}}</code> dirty <code>{{.Snapshot.Dirty}}</code> parent <code>{{if .Snapshot.ParentCommit}}{{.Snapshot.ParentCommit}}{{else}}—{{end}}</code>{{end}}
   </p>
 
+  {{if .Corpus}}
+  <section class="section">
+    <div class="target-head">
+      <div><h2>runtime test corpus summary</h2><span class="hint">xgo modules phases/stats and module-level deltas; baseline totals include added/removed, sums use intersection</span></div>
+    </div>
+    <div class="grid">
+      <div class="stat"><span class="k">modules current</span><span class="v">{{.Corpus.Current.Total}} total · {{.Corpus.Current.OK}} ok · {{.Corpus.Current.Failed}} failed · {{.Corpus.Current.Skipped}} skipped</span></div>
+      {{if .Corpus.HasBaseline}}<div class="stat"><span class="k">modules baseline</span><span class="v">{{.Corpus.Baseline.Total}} total · {{.Corpus.Baseline.OK}} ok · {{.Corpus.Baseline.Failed}} failed · {{.Corpus.Baseline.Skipped}} skipped</span></div>{{end}}
+      <div class="stat"><span class="k">plain / build-only</span><span class="v">{{.Corpus.Current.Plain}} plain · {{.Corpus.Current.BuildOnly}} build-only</span></div>
+      {{if .Corpus.HasBaseline}}<div class="stat"><span class="k">intersection / added / removed</span><span class="v">{{.Corpus.Intersection}} / {{len .Corpus.Added}} / {{len .Corpus.Removed}}</span></div>{{end}}
+      <div class="stat"><span class="k">xgo module total max / median</span><span class="v">current {{.Corpus.Current.MaxTotal}} / {{.Corpus.Current.Median}}{{if .Corpus.HasBaseline}}<br>baseline {{.Corpus.Baseline.MaxTotal}} / {{.Corpus.Baseline.Median}}{{end}}</span></div>
+    </div>
+    {{if .Corpus.Added}}<p class="note">added modules: {{range .Corpus.Added}}<code>{{.}}</code> {{end}}</p>{{end}}
+    {{if .Corpus.Removed}}<p class="note">removed modules: {{range .Corpus.Removed}}<code>{{.}}</code> {{end}}</p>{{end}}
+    {{if .Corpus.FailedCurrent}}<p class="error">failed current: {{range .Corpus.FailedCurrent}}<code>{{.}}</code> {{end}}</p>{{end}}
+    {{if .Corpus.FailedBaseline}}<p class="error">failed baseline: {{range .Corpus.FailedBaseline}}<code>{{.}}</code> {{end}}</p>{{end}}
+    {{if .Corpus.SkippedCurrent}}<p class="note">skipped current: {{range .Corpus.SkippedCurrent}}<code>{{.}}</code> {{end}}</p>{{end}}
+    <h2 style="margin-top:16px">corpus phases (xgo intersection modules)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Phase</th><th class="num">Current</th><th class="num">Baseline</th><th class="num">Delta</th></tr></thead>
+        <tbody>{{range .Corpus.Phases}}<tr><td>{{.Name}}</td><td class="num">{{.Current}}</td><td class="num">{{.Baseline}}</td><td class="num">{{.Delta}}</td></tr>{{end}}</tbody>
+      </table>
+    </div>
+    {{if .Corpus.StatsRows}}
+    <h2 style="margin-top:16px">corpus xgo stats (xgo intersection modules)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Metric</th><th class="num">Current</th><th class="num">Baseline</th><th class="num">Delta</th></tr></thead>
+        <tbody>{{range .Corpus.StatsRows}}<tr><td class="name">{{.Label}}</td><td class="num">{{.Current}}</td><td class="num">{{.Baseline}}</td><td class="num">{{.Delta}}</td></tr>{{end}}</tbody>
+      </table>
+    </div>
+    {{end}}
+    <h2 style="margin-top:16px">modules sorted by total delta (regressions first)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Module</th><th>Mode</th><th>Status</th><th class="num">Prepare (cur / base)</th><th class="num">Exec</th><th class="num">Total</th><th class="num">Delta total</th><th class="num">Files scanned</th><th class="num">Edits</th><th class="num">Trap funcs</th><th>Error</th></tr></thead>
+        <tbody>{{range .Corpus.Modules}}<tr><td class="name">{{.Name}}</td><td>{{.Mode}}</td><td>{{.Status}}</td><td class="num">{{.Prepare}}</td><td class="num">{{.Exec}}</td><td class="num">{{.Total}}</td><td class="num">{{.DeltaTotal}}</td><td class="num">{{.FilesScanned}}</td><td class="num">{{.Edits}}</td><td class="num">{{.TrapFuncs}}</td><td>{{if .Error}}{{.Error}}{{else}}{{.BaselineError}}{{end}}</td></tr>{{end}}</tbody>
+      </table>
+    </div>
+  </section>
+  {{end}}
   {{range .Targets}}
   <section class="section">
     <div class="target-head">

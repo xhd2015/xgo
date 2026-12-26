@@ -382,6 +382,14 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 				baselineTargets[i] = target
 				continue
 			}
+			if target.Kind == "module" {
+				bt := target
+				moduleDir := filepath.Join(baselineWorktree, filepath.FromSlash(target.ModuleRel))
+				bt.ModuleDir = moduleDir
+				bt.PackageDir = moduleDir
+				baselineTargets[i] = bt
+				continue
+			}
 			bt, err := overlayTargetToBaseline(repoRoot, baselineWorktree, target)
 			if err != nil {
 				return err
@@ -431,6 +439,7 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 				Kind:          st.Kind,
 				Mode:          st.Mode,
 				Status:        status,
+				BuildOnly:     st.BuildOnly,
 				PhasesMs:      st.PhasesMs,
 				BenchPhasesMs: st.BenchPhasesMs,
 				XgoStats:      st.Stats.toXgoStats(baselineSnapshot.Env, baselineSnapshot.Xgo),
@@ -488,6 +497,8 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 		}
 		report.Baseline = baselineReport
 	}
+
+	populateCorpusSummary(report)
 
 	data, err := renderReport(format, report)
 	if err != nil {
