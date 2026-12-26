@@ -40,6 +40,9 @@ func renderText(report *Report) []byte {
 	renderCorpusText(&b, report)
 
 	for _, target := range report.Targets {
+		if target.Kind == "module" {
+			continue
+		}
 		baseTarget := findBaselineTarget(report.Baseline, target)
 		if target.Kind == "project" {
 			fmt.Fprintf(&b, "\nTARGET %s project (%s, %s)\n", target.Name, target.Dir, target.Package)
