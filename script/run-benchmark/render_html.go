@@ -258,6 +258,15 @@ const benchmarkHTMLTemplateText = `<!doctype html>
       </table>
     </div>
     {{end}}
+    {{if .Corpus.Benchmarks}}
+    <h2 style="margin-top:16px">corpus benchmarks (ns/op)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Benchmark</th><th class="num">Current ns/op</th><th class="num">Baseline ns/op</th><th class="num">Delta</th><th class="num">Current B/op</th><th class="num">Baseline B/op</th><th class="num">Current allocs/op</th><th class="num">Baseline allocs/op</th></tr></thead>
+        <tbody>{{range .Corpus.Benchmarks}}<tr><td class="name">{{.Name}}</td><td class="num">{{.CurrentNs}}</td><td class="num">{{.BaselineNs}}</td><td class="num">{{.DeltaNs}}</td><td class="num">{{.CurrentBytes}}</td><td class="num">{{.BaselineBytes}}</td><td class="num">{{.CurrentAllocs}}</td><td class="num">{{.BaselineAllocs}}</td></tr>{{end}}</tbody>
+      </table>
+    </div>
+    {{end}}
     <details>
       <summary>modules sorted by total delta (regressions first) · {{len .Corpus.Modules}} modules</summary>
       <div class="table-wrap">

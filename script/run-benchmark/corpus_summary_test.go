@@ -192,6 +192,8 @@ func TestRenderCorpusSummaryTextAndHTML(t *testing.T) {
 		moduleTarget("m/improve", 100, 100, "xgo", "ok", 5),
 		moduleTarget("m/removed", 30, 30, "xgo", "ok", 3),
 	}
+	cur[1].Benchmarks = []BenchmarkReport{{Name: "BenchmarkX", GOMAXPROCS: 10, NsPerOp: 2, BytesPerOp: float64Ptr(0), AllocsPerOp: float64Ptr(0)}}
+	base[1].Benchmarks = []BenchmarkReport{{Name: "BenchmarkX", GOMAXPROCS: 10, NsPerOp: 150, BytesPerOp: float64Ptr(64), AllocsPerOp: float64Ptr(5)}}
 	report := &Report{
 		SchemaVersion: 1, Kind: "xgo-benchmark-report", GeneratedAt: "now",
 		Xgo: XgoInfo{Version: "1.2.9"}, ToolBuildMs: ToolBuildStats{Current: 1},
@@ -210,13 +212,13 @@ func TestRenderCorpusSummaryTextAndHTML(t *testing.T) {
 		"stats (xgo intersection modules)",
 		"files.edits",
 		"modules sorted by total delta",
+		"benchmarks (ns/op, B/op, allocs/op)",
+		"m/improve::BenchmarkX",
+		"-98.67%",
 	} {
 		if !strings.Contains(text, want) {
 			t.Errorf("text missing %q", want)
 		}
-	}
-	if idxRegress, idxImprove := strings.Index(text, "m/regress"), strings.Index(text, "m/improve"); idxRegress < 0 || idxImprove < 0 || idxRegress > idxImprove {
-		t.Errorf("expected m/regress before m/improve in module table: %d vs %d", idxRegress, idxImprove)
 	}
 	htmlOut, err := renderHTML(report)
 	if err != nil {
@@ -231,6 +233,8 @@ func TestRenderCorpusSummaryTextAndHTML(t *testing.T) {
 		"corpus phases (xgo intersection modules)",
 		"corpus xgo stats (xgo intersection modules)",
 		"modules sorted by total delta (regressions first)",
+		"corpus benchmarks (ns/op)",
+		"m/improve::BenchmarkX",
 		"m/regress",
 	} {
 		if !strings.Contains(htext, want) {

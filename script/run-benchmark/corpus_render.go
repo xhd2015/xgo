@@ -100,6 +100,29 @@ func renderCorpusText(b *bytes.Buffer, report *Report) {
 		w.Flush()
 	}
 
+	if len(report.CorpusBenchmarks) > 0 {
+		fmt.Fprintln(b, "\n  benchmarks (ns/op, B/op, allocs/op)")
+		w = tabwriter.NewWriter(b, 0, 4, 2, ' ', 0)
+		fmt.Fprintln(w, "    benchmark\tcurrent ns/op\tbaseline ns/op\tdelta\tcurrent B/op\tbaseline B/op\tcurrent allocs/op\tbaseline allocs/op")
+		for _, row := range report.CorpusBenchmarks {
+			baseNs := "—"
+			delta := "—"
+			baseBytes := "—"
+			baseAllocs := "—"
+			if row.BaselineNsPerOp != nil {
+				baseNs = formatFloat(*row.BaselineNsPerOp)
+				delta = formatDeltaPercent(row.CurrentNsPerOp, *row.BaselineNsPerOp)
+				baseBytes = formatFloatPtr(row.BaselineBytesPerOp)
+				baseAllocs = formatFloatPtr(row.BaselineAllocsPerOp)
+			}
+			fmt.Fprintf(w, "    %s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n",
+				row.Name, formatFloat(row.CurrentNsPerOp), baseNs, delta,
+				formatFloatPtr(row.CurrentBytesPerOp), baseBytes,
+				formatFloatPtr(row.CurrentAllocsPerOp), baseAllocs)
+		}
+		w.Flush()
+	}
+
 	if cur := comp.Current.Xgo; cur.MedianTotalMs != nil || cur.MaxTotalMs != nil {
 		fmt.Fprintf(b, "\n  module total (xgo): current max=%s median=%s", formatMsPtr(cur.MaxTotalMs), formatMsPtr(cur.MedianTotalMs))
 		if comp.Baseline != nil {
@@ -176,6 +199,7 @@ type htmlCorpusView struct {
 	SkippedCurrent []string
 	Phases         []htmlPhaseRow
 	StatsRows      []statsComparisonRow
+	Benchmarks     []htmlBenchRow
 	Modules        []htmlCorpusModuleRow
 }
 
@@ -226,6 +250,25 @@ func buildHTMLCorpusView(report *Report) *htmlCorpusView {
 			htmlPhaseNoCompare("exec", int64Ptr(comp.PhasesMs.Exec.Current)),
 			htmlPhaseNoCompare("total", int64Ptr(comp.PhasesMs.Total.Current)),
 		}
+	}
+	for _, row := range report.CorpusBenchmarks {
+		hb := htmlBenchRow{
+			Name:           row.Name,
+			CurrentNs:      formatFloat(row.CurrentNsPerOp),
+			CurrentBytes:   formatFloatPtr(row.CurrentBytesPerOp),
+			CurrentAllocs:  formatFloatPtr(row.CurrentAllocsPerOp),
+			BaselineNs:     "—",
+			DeltaNs:        "—",
+			BaselineBytes:  "—",
+			BaselineAllocs: "—",
+		}
+		if row.BaselineNsPerOp != nil {
+			hb.BaselineNs = formatFloat(*row.BaselineNsPerOp)
+			hb.DeltaNs = formatDeltaPercent(row.CurrentNsPerOp, *row.BaselineNsPerOp)
+			hb.BaselineBytes = formatFloatPtr(row.BaselineBytesPerOp)
+			hb.BaselineAllocs = formatFloatPtr(row.BaselineAllocsPerOp)
+		}
+		view.Benchmarks = append(view.Benchmarks, hb)
 	}
 	for _, row := range report.CorpusModules {
 		view.Modules = append(view.Modules, htmlCorpusModuleRow{
