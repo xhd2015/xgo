@@ -18,6 +18,18 @@ func renderText(report *Report) []byte {
 		if report.Baseline != nil {
 			fmt.Fprintf(&b, "baseline: %s\n", report.Baseline.ResolvedCommit)
 		}
+		if report.Snapshot != nil {
+			parent := report.Snapshot.ParentCommit
+			if parent == "" {
+				parent = "—"
+			}
+			fmt.Fprintf(&b, "snapshot: %s version=%s commit=%s dirty=%t parent=%s",
+				report.Snapshot.Path, report.Snapshot.Version, report.Snapshot.Commit, report.Snapshot.Dirty, parent)
+			if report.Snapshot.ParentVersion != "" {
+				fmt.Fprintf(&b, " parentVersion=%s", report.Snapshot.ParentVersion)
+			}
+			fmt.Fprintln(&b)
+		}
 	}
 	fmt.Fprintf(&b, "toolBuildMs: current=%s", formatMsPtr(&report.ToolBuildMs.Current))
 	if report.ToolBuildMs.Baseline != nil {
