@@ -321,3 +321,17 @@ func TestParseCLIRuntimeTestFlags(t *testing.T) {
 		t.Fatal("expected error for --runtime-bench-include-race value")
 	}
 }
+
+func TestParseCLIProjectBench(t *testing.T) {
+	opts, err := parseCLI([]string{"--project", "gin"})
+	if err != nil || !opts.projectBench {
+		t.Fatalf("default projectBench off: %+v err=%v", opts, err)
+	}
+	opts, err = parseCLI([]string{"--project-bench=false"})
+	if err != nil || opts.projectBench {
+		t.Fatalf("--project-bench=false opts=%+v err=%v", opts, err)
+	}
+	if _, err := parseCLI([]string{"--project-bench=maybe"}); err == nil {
+		t.Fatal("expected invalid bool error")
+	}
+}
