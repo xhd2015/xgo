@@ -33,7 +33,23 @@ go run ./script/run-benchmark \
 
 # archive the rolling snapshot for a release tag
 go run ./script/run-benchmark --finalize-latest v1.2.9
+
+# measure all runtime/test integration modules (tests + Benchmark ns/op)
+go run ./script/run-benchmark --runtime-tests --benchtime 100ms --count 3 \
+  -o runtime-tests.html
+
+# record or compare against a recorded runtime-test corpus snapshot
+go run ./script/run-benchmark --runtime-tests --record-latest
+go run ./script/run-benchmark --runtime-tests \
+  --compare-baseline perf/baseline/pre401-runtime-tests.json -o corpus-report.html
 ```
+
+`--runtime-tests` discovery reuses `script/run-test list --json`, so per-module
+`test-config.txt` flags, args, env, skip, use-plain-go and build-only semantics
+match CI. Modules that define `func Benchmark*` are also compiled and run with
+`-test.bench`, producing ns/op/B/op/allocs/op rows alongside phases and stats.
+`runtime/test/trap/trap_bench` is the benchmark corpus module (restored from
+#405) covering unmocked calls, mocked calls and std time calls.
 
 `latest.json` tracks the previous snapshot through `parentCommit`; after
 `--finalize-latest`, the next record links to the archived baseline instead.

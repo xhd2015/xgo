@@ -120,24 +120,37 @@ func projectTargets(projects []Project) []Target {
 }
 
 func resolveTargetsWithProjects(repoRoot string, opts *cliOptions, warnf func(format string, args ...interface{})) ([]Target, error) {
-	if len(opts.projects) == 0 {
-		return discoverTargets(repoRoot, opts.targets)
+	var targets []Target
+	if len(opts.projects) > 0 {
+		catalog, err := loadProjectCatalog()
+		if err != nil {
+			return nil, err
+		}
+		selected, err := selectProjects(catalog, opts.projects, warnf)
+		if err != nil {
+			return nil, err
+		}
+		targets = append(targets, projectTargets(selected)...)
 	}
-	catalog, err := loadProjectCatalog()
-	if err != nil {
-		return nil, err
-	}
-	selected, err := selectProjects(catalog, opts.projects, warnf)
-	if err != nil {
-		return nil, err
-	}
-	targets := projectTargets(selected)
 	if len(opts.targets) > 0 {
 		internal, err := discoverTargets(repoRoot, opts.targets)
 		if err != nil {
 			return nil, err
 		}
 		targets = append(targets, internal...)
+	} else if len(opts.projects) == 0 && !opts.runtimeTests {
+		internal, err := discoverTargets(repoRoot, nil)
+		if err != nil {
+			return nil, err
+		}
+		targets = append(targets, internal...)
+	}
+	if opts.runtimeTests {
+		modules, err := runtimeTestTargets(repoRoot, opts.runtimeTestFilter, warnf)
+		if err != nil {
+			return nil, err
+		}
+		targets = append(targets, modules...)
 	}
 	return targets, nil
 }

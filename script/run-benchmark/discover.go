@@ -21,6 +21,12 @@ type Target struct {
 	PackageImport string
 	Kind          string
 	Project       *Project
+	Args          []string
+	Flags         []string
+	Env           []string
+	PlainGo       bool
+	BuildOnly     bool
+	Skip          string
 }
 
 var benchmarkFuncRE = regexp.MustCompile(`(?m)^func\s+Benchmark\w*\s*\(`)
