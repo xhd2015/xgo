@@ -200,7 +200,7 @@ func TestRenderCorpusSummaryTextAndHTML(t *testing.T) {
 	populateCorpusSummary(report)
 	text := string(renderText(report))
 	for _, want := range []string{
-		"RUNTIME TEST CORPUS SUMMARY",
+		"TARGET runtime/test/... (runtime test corpus)",
 		"modules current: total=3",
 		"modules baseline: total=3",
 		"intersection: 2 modules; added: 1; removed: 1",

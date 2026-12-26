@@ -50,7 +50,8 @@ func renderCorpusText(b *bytes.Buffer, report *Report) {
 	if comp == nil || comp.Current == nil {
 		return
 	}
-	fmt.Fprintln(b, "\nRUNTIME TEST CORPUS SUMMARY")
+	fmt.Fprintln(b, "\nTARGET runtime/test/... (runtime test corpus)")
+	fmt.Fprintln(b, "  modules aggregated under runtime/test/...; per-module rows below")
 	fmt.Fprintln(b, corpusCountsLine("modules current", comp.Current))
 	if comp.Baseline != nil {
 		fmt.Fprintln(b, corpusCountsLine("modules baseline", comp.Baseline))
