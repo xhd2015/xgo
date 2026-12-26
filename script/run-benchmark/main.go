@@ -27,6 +27,7 @@ type cliOptions struct {
 	runtimeBench            bool
 	runtimeBenchSet         bool
 	runtimeBenchIncludeRace bool
+	projectBench            bool
 	allowFailed             bool
 	projects                []string
 	targets                 []string
@@ -52,6 +53,7 @@ Flags:
   --runtime-tests         include all runtime/test integration modules
   --runtime-test-filter REGEX  only modules whose dir matches REGEX
   --runtime-bench[=BOOL]  run module Benchmark functions when present (default true)
+  --project-bench[=BOOL]  run project Benchmark functions when present (default true)
   --runtime-bench-include-race  also benchmark modules using -race
   --allow-failed          allow recording a snapshot when targets fail
   --project NAME          repeatable; predefined project: chi, cobra, echo, gin, pocketbase
@@ -73,7 +75,7 @@ func main() {
 }
 
 func parseCLI(args []string) (*cliOptions, error) {
-	opts := &cliOptions{bench: ".", benchtime: "1s", count: 3, runtimeBench: true}
+	opts := &cliOptions{bench: ".", benchtime: "1s", count: 3, runtimeBench: true, projectBench: true}
 	for i := 0; i < len(args); i++ {
 		arg := args[i]
 		if arg == "--" {
@@ -205,6 +207,17 @@ func parseCLI(args []string) (*cliOptions, error) {
 				opts.runtimeBench = true
 			}
 			opts.runtimeBenchSet = true
+		case "--project-bench", "--project-bench=true", "--project-bench=false":
+			if hasEq {
+				val := arg[len("--project-bench="):]
+				b, parseErr := strconv.ParseBool(val)
+				if parseErr != nil {
+					return nil, fmt.Errorf("--project-bench: invalid boolean %q", val)
+				}
+				opts.projectBench = b
+			} else {
+				opts.projectBench = true
+			}
 		case "--runtime-bench-include-race":
 			if hasEq {
 				return nil, fmt.Errorf("--runtime-bench-include-race does not take a value")
@@ -412,6 +425,7 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 			Count:                   opts.count,
 			RuntimeBench:            opts.runtimeBench,
 			RuntimeBenchIncludeRace: opts.runtimeBenchIncludeRace,
+			ProjectBench:            opts.projectBench,
 			Warn:                    warnf,
 		})
 		report.Targets = append(report.Targets, tr)
@@ -481,17 +495,20 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 		}
 		for i, target := range baselineTargets {
 			tr := executeTarget(targetRunOptions{
-				RepoRoot:          repoRoot,
-				TmpRoot:           tmpRoot,
-				RunLabel:          "baseline",
-				RunIndex:          i,
-				XgoBinary:         baselineBin,
-				XgoStatsSupported: baselineSupported,
-				Target:            target,
-				BenchPattern:      opts.bench,
-				BenchTime:         opts.benchtime,
-				Count:             opts.count,
-				Warn:              warnf,
+				RepoRoot:                repoRoot,
+				TmpRoot:                 tmpRoot,
+				RunLabel:                "baseline",
+				RunIndex:                i,
+				XgoBinary:               baselineBin,
+				XgoStatsSupported:       baselineSupported,
+				Target:                  target,
+				BenchPattern:            opts.bench,
+				BenchTime:               opts.benchtime,
+				Count:                   opts.count,
+				RuntimeBench:            opts.runtimeBench,
+				RuntimeBenchIncludeRace: opts.runtimeBenchIncludeRace,
+				ProjectBench:            opts.projectBench,
+				Warn:                    warnf,
 			})
 			baselineReport.Targets = append(baselineReport.Targets, tr)
 		}

@@ -9,6 +9,8 @@ Recorded with `script/run-benchmark` so every version carries its own perf data.
 - `perf/baseline/pre401.json` — before-state of #401 (trap gating): upstream `c5783ea` plus the
   perf tooling from this PR cherry-picked, measured warm on linux/arm64. Compare against it with
   `--compare-baseline perf/baseline/pre401.json`.
+- `perf/baseline/pre401-all.json` — same before-state covering the full runtime/test corpus plus
+  the 4 predefined projects (gin/chi/echo/cobra) and their Benchmark ns/op suites.
 
 Each snapshot stores:
 
@@ -41,7 +43,7 @@ go run ./script/run-benchmark --runtime-tests --benchtime 100ms --count 3 \
 # record or compare against a recorded runtime-test corpus snapshot
 go run ./script/run-benchmark --runtime-tests --record-latest
 go run ./script/run-benchmark --runtime-tests \
-  --compare-baseline perf/baseline/pre401-runtime-tests.json -o corpus-report.html
+  --compare-baseline perf/baseline/pre401-all.json -o corpus-report.html
 ```
 
 `--runtime-tests` discovery reuses `script/run-test list --json`, so per-module

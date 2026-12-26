@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "xgo-perf-baseline",
-  "version": "pre401-runtime-tests",
+  "version": "pre401-all",
   "xgo": {
     "version": "1.2.9",
     "revision": "9859e1a49c5ed329aaef0a3f09bf3a95ff5a379b+1",
@@ -10,7 +10,7 @@
   "commit": "c5783ea4f09bda534c349efcadeb223be582c699",
   "commitSubject": "fix: checkout fork PR head in check-merge and emit full go directive (#410)",
   "dirty": false,
-  "note": "pre-#401 corpus baseline: upstream c5783ea plus PR #417 tooling and trap_bench cherry-picked; all runtime/test modules via run-test list, measured warm on linux/arm64 (go1.25.14); partial=true because runtime/test/build/env/nocoverageredisign fails with unknown GOEXPERIMENT coverageredesign.",
+  "note": "pre-#401 baseline: upstream c5783ea plus PR #417 tooling and trap_bench cherry-picked; covers runtime/test corpus (92 modules) and the 4 predefined projects (gin/chi/echo/cobra) including their Benchmark ns/op suites; measured warm on linux/arm64 (go1.25.14); partial=true because runtime/test/build/env/nocoverageredisign fails with unknown GOEXPERIMENT coverageredesign.",
   "partial": true,
   "failedTargets": [
     "runtime/test/build/env/nocoverageredisign"
@@ -41,21 +41,21 @@
     ],
     "xgo": {
       "modules": 91,
-      "prepare": 59014,
-      "exec": 119709,
-      "total": 178723,
-      "maxPrepareMs": 18328,
-      "maxExecMs": 26457,
-      "maxTotalMs": 27252,
-      "medianPrepareMs": 427,
-      "medianExecMs": 440,
-      "medianTotalMs": 925
+      "prepare": 52052,
+      "exec": 129392,
+      "total": 181444,
+      "maxPrepareMs": 3429,
+      "maxExecMs": 29032,
+      "maxTotalMs": 29919,
+      "medianPrepareMs": 528,
+      "medianExecMs": 493,
+      "medianTotalMs": 1037
     },
     "plainMode": {
       "modules": 1,
-      "total": 24939,
-      "maxTotalMs": 24939,
-      "medianTotalMs": 24939
+      "total": 28148,
+      "maxTotalMs": 28148,
+      "medianTotalMs": 28148
     },
     "stats": {
       "packages": {
@@ -109,6 +109,2289 @@
   },
   "targets": [
     {
+      "name": "gin",
+      "kind": "project",
+      "module": "github.com/gin-gonic/gin",
+      "dir": "projects/gin",
+      "package": "./...",
+      "status": "ok",
+      "project": {
+        "repo": "https://github.com/gin-gonic/gin",
+        "ref": "8dd20118ba9a9dfa18ebba99e33d6a59b0090436"
+      },
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 7,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 29409,
+        "compile": null,
+        "run": null,
+        "exec": 19443,
+        "total": 48852
+      },
+      "benchPhasesMs": {
+        "prepare": 12384,
+        "compile": 4547,
+        "run": 5399,
+        "total": 22330
+      },
+      "benchmarks": [
+        {
+          "name": "Benchmark404",
+          "fullName": "Benchmark404-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 4506,
+          "bytesPerOp": 1224,
+          "allocsPerOp": 94,
+          "samples": [
+            {
+              "iterations": 26404,
+              "nsPerOp": 4506,
+              "bytesPerOp": 1224,
+              "allocsPerOp": 94
+            }
+          ]
+        },
+        {
+          "name": "Benchmark404Many",
+          "fullName": "Benchmark404Many-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 4474,
+          "bytesPerOp": 1224,
+          "allocsPerOp": 94,
+          "samples": [
+            {
+              "iterations": 27002,
+              "nsPerOp": 4474,
+              "bytesPerOp": 1224,
+              "allocsPerOp": 94
+            }
+          ]
+        },
+        {
+          "name": "Benchmark5Params",
+          "fullName": "Benchmark5Params-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 3064,
+          "bytesPerOp": 744,
+          "allocsPerOp": 60,
+          "samples": [
+            {
+              "iterations": 39958,
+              "nsPerOp": 3064,
+              "bytesPerOp": 744,
+              "allocsPerOp": 60
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkGetMapFromFormData/Empty_Key",
+          "fullName": "BenchmarkGetMapFromFormData/Empty_Key-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 262.4,
+          "bytesPerOp": 161,
+          "allocsPerOp": 9,
+          "samples": [
+            {
+              "iterations": 493098,
+              "nsPerOp": 262.4,
+              "bytesPerOp": 161,
+              "allocsPerOp": 9
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkGetMapFromFormData/Large_Bracket",
+          "fullName": "BenchmarkGetMapFromFormData/Large_Bracket-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 6863,
+          "bytesPerOp": 9481,
+          "allocsPerOp": 19,
+          "samples": [
+            {
+              "iterations": 17578,
+              "nsPerOp": 6863,
+              "bytesPerOp": 9481,
+              "allocsPerOp": 19
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkGetMapFromFormData/Large_Names",
+          "fullName": "BenchmarkGetMapFromFormData/Large_Names-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 3782,
+          "bytesPerOp": 4585,
+          "allocsPerOp": 17,
+          "samples": [
+            {
+              "iterations": 32480,
+              "nsPerOp": 3782,
+              "bytesPerOp": 4585,
+              "allocsPerOp": 17
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkGetMapFromFormData/Large_Other",
+          "fullName": "BenchmarkGetMapFromFormData/Large_Other-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 2384,
+          "bytesPerOp": 2249,
+          "allocsPerOp": 15,
+          "samples": [
+            {
+              "iterations": 51099,
+              "nsPerOp": 2384,
+              "bytesPerOp": 2249,
+              "allocsPerOp": 15
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkGetMapFromFormData/Medium_Bracket",
+          "fullName": "BenchmarkGetMapFromFormData/Medium_Bracket-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 506,
+          "bytesPerOp": 449,
+          "allocsPerOp": 10,
+          "samples": [
+            {
+              "iterations": 298074,
+              "nsPerOp": 506,
+              "bytesPerOp": 449,
+              "allocsPerOp": 10
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkGetMapFromFormData/Medium_Names",
+          "fullName": "BenchmarkGetMapFromFormData/Medium_Names-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 1762,
+          "bytesPerOp": 449,
+          "allocsPerOp": 10,
+          "samples": [
+            {
+              "iterations": 108565,
+              "nsPerOp": 1762,
+              "bytesPerOp": 449,
+              "allocsPerOp": 10
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkGetMapFromFormData/Medium_Other",
+          "fullName": "BenchmarkGetMapFromFormData/Medium_Other-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 484.9,
+          "bytesPerOp": 449,
+          "allocsPerOp": 10,
+          "samples": [
+            {
+              "iterations": 242900,
+              "nsPerOp": 484.9,
+              "bytesPerOp": 449,
+              "allocsPerOp": 10
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkGetMapFromFormData/ShortKeys_Bracket",
+          "fullName": "BenchmarkGetMapFromFormData/ShortKeys_Bracket-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 362.1,
+          "bytesPerOp": 449,
+          "allocsPerOp": 10,
+          "samples": [
+            {
+              "iterations": 381278,
+              "nsPerOp": 362.1,
+              "bytesPerOp": 449,
+              "allocsPerOp": 10
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkGetMapFromFormData/Small_Bracket",
+          "fullName": "BenchmarkGetMapFromFormData/Small_Bracket-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 366.3,
+          "bytesPerOp": 449,
+          "allocsPerOp": 10,
+          "samples": [
+            {
+              "iterations": 299142,
+              "nsPerOp": 366.3,
+              "bytesPerOp": 449,
+              "allocsPerOp": 10
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkGetMapFromFormData/Small_Names",
+          "fullName": "BenchmarkGetMapFromFormData/Small_Names-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 345.8,
+          "bytesPerOp": 449,
+          "allocsPerOp": 10,
+          "samples": [
+            {
+              "iterations": 363850,
+              "nsPerOp": 345.8,
+              "bytesPerOp": 449,
+              "allocsPerOp": 10
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkGetMapFromFormData/WorstCase_Bracket",
+          "fullName": "BenchmarkGetMapFromFormData/WorstCase_Bracket-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 1053,
+          "bytesPerOp": 449,
+          "allocsPerOp": 10,
+          "samples": [
+            {
+              "iterations": 126277,
+              "nsPerOp": 1053,
+              "bytesPerOp": 449,
+              "allocsPerOp": 10
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkGithub",
+          "fullName": "BenchmarkGithub-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 7271,
+          "bytesPerOp": 2652,
+          "allocsPerOp": 154,
+          "samples": [
+            {
+              "iterations": 16492,
+              "nsPerOp": 7271,
+              "bytesPerOp": 2652,
+              "allocsPerOp": 154
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkLoggerMiddleware",
+          "fullName": "BenchmarkLoggerMiddleware-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 17701,
+          "bytesPerOp": 5995,
+          "allocsPerOp": 374,
+          "samples": [
+            {
+              "iterations": 6488,
+              "nsPerOp": 17701,
+              "bytesPerOp": 5995,
+              "allocsPerOp": 374
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkManyHandlers",
+          "fullName": "BenchmarkManyHandlers-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 18899,
+          "bytesPerOp": 6287,
+          "allocsPerOp": 397,
+          "samples": [
+            {
+              "iterations": 6901,
+              "nsPerOp": 18899,
+              "bytesPerOp": 6287,
+              "allocsPerOp": 397
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkManyRoutesFirst",
+          "fullName": "BenchmarkManyRoutesFirst-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 2867,
+          "bytesPerOp": 680,
+          "allocsPerOp": 55,
+          "samples": [
+            {
+              "iterations": 43778,
+              "nsPerOp": 2867,
+              "bytesPerOp": 680,
+              "allocsPerOp": 55
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkManyRoutesLast",
+          "fullName": "BenchmarkManyRoutesLast-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 2825,
+          "bytesPerOp": 680,
+          "allocsPerOp": 55,
+          "samples": [
+            {
+              "iterations": 41653,
+              "nsPerOp": 2825,
+              "bytesPerOp": 680,
+              "allocsPerOp": 55
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkOneRoute",
+          "fullName": "BenchmarkOneRoute-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 2785,
+          "bytesPerOp": 680,
+          "allocsPerOp": 55,
+          "samples": [
+            {
+              "iterations": 42886,
+              "nsPerOp": 2785,
+              "bytesPerOp": 680,
+              "allocsPerOp": 55
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkOneRouteHTML",
+          "fullName": "BenchmarkOneRouteHTML-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 8945,
+          "bytesPerOp": 2804,
+          "allocsPerOp": 194,
+          "samples": [
+            {
+              "iterations": 13356,
+              "nsPerOp": 8945,
+              "bytesPerOp": 2804,
+              "allocsPerOp": 194
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkOneRouteJSON",
+          "fullName": "BenchmarkOneRouteJSON-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 6513,
+          "bytesPerOp": 1866,
+          "allocsPerOp": 142,
+          "samples": [
+            {
+              "iterations": 18394,
+              "nsPerOp": 6513,
+              "bytesPerOp": 1866,
+              "allocsPerOp": 142
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkOneRouteSet",
+          "fullName": "BenchmarkOneRouteSet-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 3187,
+          "bytesPerOp": 1104,
+          "allocsPerOp": 63,
+          "samples": [
+            {
+              "iterations": 37557,
+              "nsPerOp": 3187,
+              "bytesPerOp": 1104,
+              "allocsPerOp": 63
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkOneRouteString",
+          "fullName": "BenchmarkOneRouteString-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 6552,
+          "bytesPerOp": 1929,
+          "allocsPerOp": 140,
+          "samples": [
+            {
+              "iterations": 18361,
+              "nsPerOp": 6552,
+              "bytesPerOp": 1929,
+              "allocsPerOp": 140
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkParallelGithub",
+          "fullName": "BenchmarkParallelGithub-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 2175,
+          "bytesPerOp": 3288,
+          "allocsPerOp": 145,
+          "samples": [
+            {
+              "iterations": 52904,
+              "nsPerOp": 2175,
+              "bytesPerOp": 3288,
+              "allocsPerOp": 145
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkParallelGithubDefault",
+          "fullName": "BenchmarkParallelGithubDefault-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 2221,
+          "bytesPerOp": 3287,
+          "allocsPerOp": 145,
+          "samples": [
+            {
+              "iterations": 55302,
+              "nsPerOp": 2221,
+              "bytesPerOp": 3287,
+              "allocsPerOp": 145
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkParseAccept",
+          "fullName": "BenchmarkParseAccept-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 272.4,
+          "bytesPerOp": 216,
+          "allocsPerOp": 8,
+          "samples": [
+            {
+              "iterations": 497974,
+              "nsPerOp": 272.4,
+              "bytesPerOp": 216,
+              "allocsPerOp": 8
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkPathClean",
+          "fullName": "BenchmarkPathClean-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 43492,
+          "bytesPerOp": 31360,
+          "allocsPerOp": 1448,
+          "samples": [
+            {
+              "iterations": 2437,
+              "nsPerOp": 43492,
+              "bytesPerOp": 31360,
+              "allocsPerOp": 1448
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkPathCleanLong",
+          "fullName": "BenchmarkPathCleanLong-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 514122940,
+          "bytesPerOp": 370416664,
+          "allocsPerOp": 18346887,
+          "samples": [
+            {
+              "iterations": 1,
+              "nsPerOp": 514122940,
+              "bytesPerOp": 370416664,
+              "allocsPerOp": 18346887
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkRecoveryMiddleware",
+          "fullName": "BenchmarkRecoveryMiddleware-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 3422,
+          "bytesPerOp": 832,
+          "allocsPerOp": 68,
+          "samples": [
+            {
+              "iterations": 34804,
+              "nsPerOp": 3422,
+              "bytesPerOp": 832,
+              "allocsPerOp": 68
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkStack",
+          "fullName": "BenchmarkStack-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 52372,
+          "bytesPerOp": 17654,
+          "allocsPerOp": 533,
+          "samples": [
+            {
+              "iterations": 1989,
+              "nsPerOp": 52372,
+              "bytesPerOp": 17654,
+              "allocsPerOp": 533
+            }
+          ]
+        },
+        {
+          "name": "binding::BenchmarkMapFormFull",
+          "fullName": "binding::BenchmarkMapFormFull-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 41007,
+          "bytesPerOp": 23216,
+          "allocsPerOp": 968,
+          "samples": [
+            {
+              "iterations": 3081,
+              "nsPerOp": 41007,
+              "bytesPerOp": 23216,
+              "allocsPerOp": 968
+            }
+          ]
+        },
+        {
+          "name": "binding::BenchmarkMapFormName",
+          "fullName": "binding::BenchmarkMapFormName-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 6367,
+          "bytesPerOp": 3907,
+          "allocsPerOp": 157,
+          "samples": [
+            {
+              "iterations": 18716,
+              "nsPerOp": 6367,
+              "bytesPerOp": 3907,
+              "allocsPerOp": 157
+            }
+          ]
+        },
+        {
+          "name": "binding::BenchmarkSliceValidationError",
+          "fullName": "binding::BenchmarkSliceValidationError-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 1719,
+          "bytesPerOp": 1984,
+          "allocsPerOp": 13,
+          "samples": [
+            {
+              "iterations": 66704,
+              "nsPerOp": 1719,
+              "bytesPerOp": 1984,
+              "allocsPerOp": 13
+            }
+          ]
+        },
+        {
+          "name": "internal/bytesconv::BenchmarkBytesConvBytesToStr",
+          "fullName": "internal/bytesconv::BenchmarkBytesConvBytesToStr-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 200.9,
+          "bytesPerOp": 112,
+          "allocsPerOp": 7,
+          "samples": [
+            {
+              "iterations": 630678,
+              "nsPerOp": 200.9,
+              "bytesPerOp": 112,
+              "allocsPerOp": 7
+            }
+          ]
+        },
+        {
+          "name": "internal/bytesconv::BenchmarkBytesConvBytesToStrRaw",
+          "fullName": "internal/bytesconv::BenchmarkBytesConvBytesToStrRaw-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 214.9,
+          "bytesPerOp": 208,
+          "allocsPerOp": 8,
+          "samples": [
+            {
+              "iterations": 559014,
+              "nsPerOp": 214.9,
+              "bytesPerOp": 208,
+              "allocsPerOp": 8
+            }
+          ]
+        },
+        {
+          "name": "internal/bytesconv::BenchmarkBytesConvStrToBytes",
+          "fullName": "internal/bytesconv::BenchmarkBytesConvStrToBytes-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 198.9,
+          "bytesPerOp": 104,
+          "allocsPerOp": 7,
+          "samples": [
+            {
+              "iterations": 628256,
+              "nsPerOp": 198.9,
+              "bytesPerOp": 104,
+              "allocsPerOp": 7
+            }
+          ]
+        },
+        {
+          "name": "internal/bytesconv::BenchmarkBytesConvStrToBytesRaw",
+          "fullName": "internal/bytesconv::BenchmarkBytesConvStrToBytesRaw-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 224.9,
+          "bytesPerOp": 200,
+          "allocsPerOp": 8,
+          "samples": [
+            {
+              "iterations": 568504,
+              "nsPerOp": 224.9,
+              "bytesPerOp": 200,
+              "allocsPerOp": 8
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "packages": {
+          "loaded": 316,
+          "main": 7,
+          "initial": 23,
+          "depOnly": 293,
+          "xgo": 8,
+          "allowInstrument": 243,
+          "traversedMain": 7,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 234,
+          "modeExported": 0,
+          "modeAll": 15
+        },
+        "files": {
+          "scanned": 3203,
+          "parsed": 3203,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 1118,
+          "withEdits": 92,
+          "rewritten": 92,
+          "edits": 3073,
+          "inserts": 3063,
+          "replaces": 1,
+          "deletes": 9,
+          "originalBytes": 675831,
+          "rewrittenBytes": 1476242,
+          "trapFuncs": 1267,
+          "trapVars": 56,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 92,
+          "replacements": 92,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "chi",
+      "kind": "project",
+      "module": "github.com/go-chi/chi/v5",
+      "dir": "projects/chi",
+      "package": "./...",
+      "status": "ok",
+      "project": {
+        "repo": "https://github.com/go-chi/chi",
+        "ref": "7a71d40988a63728d8a700c0667325ed29fd3933"
+      },
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 2,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 2533,
+        "compile": null,
+        "run": null,
+        "exec": 28369,
+        "total": 30902
+      },
+      "benchPhasesMs": {
+        "prepare": 4093,
+        "compile": 2256,
+        "run": 2590,
+        "total": 8939
+      },
+      "benchmarks": [
+        {
+          "name": "BenchmarkMux/route:/",
+          "fullName": "BenchmarkMux/route:/-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 4649,
+          "bytesPerOp": 1624,
+          "allocsPerOp": 103,
+          "samples": [
+            {
+              "iterations": 25910,
+              "nsPerOp": 4649,
+              "bytesPerOp": 1624,
+              "allocsPerOp": 103
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkMux/route:/hi",
+          "fullName": "BenchmarkMux/route:/hi-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 5327,
+          "bytesPerOp": 1840,
+          "allocsPerOp": 119,
+          "samples": [
+            {
+              "iterations": 21962,
+              "nsPerOp": 5327,
+              "bytesPerOp": 1840,
+              "allocsPerOp": 119
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkMux/route:/hi-post",
+          "fullName": "BenchmarkMux/route:/hi-post-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 6404,
+          "bytesPerOp": 2413,
+          "allocsPerOp": 154,
+          "samples": [
+            {
+              "iterations": 18512,
+              "nsPerOp": 6404,
+              "bytesPerOp": 2413,
+              "allocsPerOp": 154
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkMux/route:/sharing/z/aBc",
+          "fullName": "BenchmarkMux/route:/sharing/z/aBc-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 13428,
+          "bytesPerOp": 4818,
+          "allocsPerOp": 323,
+          "samples": [
+            {
+              "iterations": 9214,
+              "nsPerOp": 13428,
+              "bytesPerOp": 4818,
+              "allocsPerOp": 323
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkMux/route:/sharing/z/aBc/direct",
+          "fullName": "BenchmarkMux/route:/sharing/z/aBc/direct-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 21879,
+          "bytesPerOp": 7579,
+          "allocsPerOp": 532,
+          "samples": [
+            {
+              "iterations": 5428,
+              "nsPerOp": 21879,
+              "bytesPerOp": 7579,
+              "allocsPerOp": 532
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkMux/route:/sharing/z/aBc/direct/download",
+          "fullName": "BenchmarkMux/route:/sharing/z/aBc/direct/download-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 24581,
+          "bytesPerOp": 8540,
+          "allocsPerOp": 600,
+          "samples": [
+            {
+              "iterations": 5052,
+              "nsPerOp": 24581,
+              "bytesPerOp": 8540,
+              "allocsPerOp": 600
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkMux/route:/sharing/z/aBc/twitter",
+          "fullName": "BenchmarkMux/route:/sharing/z/aBc/twitter-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 15963,
+          "bytesPerOp": 5762,
+          "allocsPerOp": 392,
+          "samples": [
+            {
+              "iterations": 7994,
+              "nsPerOp": 15963,
+              "bytesPerOp": 5762,
+              "allocsPerOp": 392
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkMux/route:/sup/123/and/this",
+          "fullName": "BenchmarkMux/route:/sup/123/and/this-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 8552,
+          "bytesPerOp": 3425,
+          "allocsPerOp": 213,
+          "samples": [
+            {
+              "iterations": 14024,
+              "nsPerOp": 8552,
+              "bytesPerOp": 3425,
+              "allocsPerOp": 213
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkMux/route:/sup/123/foo/this",
+          "fullName": "BenchmarkMux/route:/sup/123/foo/this-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 9774,
+          "bytesPerOp": 3811,
+          "allocsPerOp": 242,
+          "samples": [
+            {
+              "iterations": 12259,
+              "nsPerOp": 9774,
+              "bytesPerOp": 3811,
+              "allocsPerOp": 242
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkTreeGet",
+          "fullName": "BenchmarkTreeGet-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 3580,
+          "bytesPerOp": 1456,
+          "allocsPerOp": 108,
+          "samples": [
+            {
+              "iterations": 33802,
+              "nsPerOp": 3580,
+              "bytesPerOp": 1456,
+              "allocsPerOp": 108
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkThrottle",
+          "fullName": "middleware::BenchmarkThrottle-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 824.7,
+          "bytesPerOp": 472,
+          "allocsPerOp": 26,
+          "samples": [
+            {
+              "iterations": 139993,
+              "nsPerOp": 824.7,
+              "bytesPerOp": 472,
+              "allocsPerOp": 26
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkWalkXFF/n=1",
+          "fullName": "middleware::BenchmarkWalkXFF/n=1-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 173,
+          "bytesPerOp": 80,
+          "allocsPerOp": 5,
+          "samples": [
+            {
+              "iterations": 621920,
+              "nsPerOp": 173,
+              "bytesPerOp": 80,
+              "allocsPerOp": 5
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkWalkXFF/n=10",
+          "fullName": "middleware::BenchmarkWalkXFF/n=10-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 226.8,
+          "bytesPerOp": 80,
+          "allocsPerOp": 5,
+          "samples": [
+            {
+              "iterations": 563886,
+              "nsPerOp": 226.8,
+              "bytesPerOp": 80,
+              "allocsPerOp": 5
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkWalkXFF/n=100",
+          "fullName": "middleware::BenchmarkWalkXFF/n=100-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 708.3,
+          "bytesPerOp": 80,
+          "allocsPerOp": 5,
+          "samples": [
+            {
+              "iterations": 178777,
+              "nsPerOp": 708.3,
+              "bytesPerOp": 80,
+              "allocsPerOp": 5
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkWalkXFF/n=1000",
+          "fullName": "middleware::BenchmarkWalkXFF/n=1000-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 5450,
+          "bytesPerOp": 80,
+          "allocsPerOp": 5,
+          "samples": [
+            {
+              "iterations": 22033,
+              "nsPerOp": 5450,
+              "bytesPerOp": 80,
+              "allocsPerOp": 5
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkWalkXFF/n=10000",
+          "fullName": "middleware::BenchmarkWalkXFF/n=10000-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 52428,
+          "bytesPerOp": 80,
+          "allocsPerOp": 5,
+          "samples": [
+            {
+              "iterations": 2380,
+              "nsPerOp": 52428,
+              "bytesPerOp": 80,
+              "allocsPerOp": 5
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkWalkXFF_RightmostStop/n=1",
+          "fullName": "middleware::BenchmarkWalkXFF_RightmostStop/n=1-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 172.6,
+          "bytesPerOp": 80,
+          "allocsPerOp": 5,
+          "samples": [
+            {
+              "iterations": 634400,
+              "nsPerOp": 172.6,
+              "bytesPerOp": 80,
+              "allocsPerOp": 5
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkWalkXFF_RightmostStop/n=10",
+          "fullName": "middleware::BenchmarkWalkXFF_RightmostStop/n=10-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 172,
+          "bytesPerOp": 80,
+          "allocsPerOp": 5,
+          "samples": [
+            {
+              "iterations": 737268,
+              "nsPerOp": 172,
+              "bytesPerOp": 80,
+              "allocsPerOp": 5
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkWalkXFF_RightmostStop/n=100",
+          "fullName": "middleware::BenchmarkWalkXFF_RightmostStop/n=100-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 177.8,
+          "bytesPerOp": 80,
+          "allocsPerOp": 5,
+          "samples": [
+            {
+              "iterations": 699315,
+              "nsPerOp": 177.8,
+              "bytesPerOp": 80,
+              "allocsPerOp": 5
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkWalkXFF_RightmostStop/n=1000",
+          "fullName": "middleware::BenchmarkWalkXFF_RightmostStop/n=1000-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 174.7,
+          "bytesPerOp": 80,
+          "allocsPerOp": 5,
+          "samples": [
+            {
+              "iterations": 725877,
+              "nsPerOp": 174.7,
+              "bytesPerOp": 80,
+              "allocsPerOp": 5
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkWalkXFF_RightmostStop/n=10000",
+          "fullName": "middleware::BenchmarkWalkXFF_RightmostStop/n=10000-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 172.9,
+          "bytesPerOp": 80,
+          "allocsPerOp": 5,
+          "samples": [
+            {
+              "iterations": 714957,
+              "nsPerOp": 172.9,
+              "bytesPerOp": 80,
+              "allocsPerOp": 5
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "packages": {
+          "loaded": 204,
+          "main": 2,
+          "initial": 18,
+          "depOnly": 186,
+          "xgo": 8,
+          "allowInstrument": 128,
+          "traversedMain": 2,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 120,
+          "modeExported": 0,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1911,
+          "parsed": 1911,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 540,
+          "withEdits": 73,
+          "rewritten": 73,
+          "edits": 1107,
+          "inserts": 1107,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 373610,
+          "rewrittenBytes": 674985,
+          "trapFuncs": 369,
+          "trapVars": 33,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 73,
+          "replacements": 73,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "echo",
+      "kind": "project",
+      "module": "github.com/labstack/echo/v5",
+      "dir": "projects/echo",
+      "package": "./...",
+      "status": "ok",
+      "project": {
+        "repo": "https://github.com/labstack/echo",
+        "ref": "207d69645f7c30977d507021d4cf68d604fdaca1"
+      },
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 3,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 4357,
+        "compile": null,
+        "run": null,
+        "exec": 7318,
+        "total": 11675
+      },
+      "benchPhasesMs": {
+        "prepare": 6297,
+        "compile": 5326,
+        "run": 8543,
+        "total": 20166
+      },
+      "benchmarks": [
+        {
+          "name": "BenchmarkAllocJSON",
+          "fullName": "BenchmarkAllocJSON-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 3749,
+          "bytesPerOp": 1032,
+          "allocsPerOp": 71,
+          "samples": [
+            {
+              "iterations": 37614,
+              "nsPerOp": 3749,
+              "bytesPerOp": 1032,
+              "allocsPerOp": 71
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkAllocJSONP",
+          "fullName": "BenchmarkAllocJSONP-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 8577,
+          "bytesPerOp": 2988,
+          "allocsPerOp": 199,
+          "samples": [
+            {
+              "iterations": 14329,
+              "nsPerOp": 8577,
+              "bytesPerOp": 2988,
+              "allocsPerOp": 199
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkAllocXML",
+          "fullName": "BenchmarkAllocXML-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 4844,
+          "bytesPerOp": 6040,
+          "allocsPerOp": 103,
+          "samples": [
+            {
+              "iterations": 23797,
+              "nsPerOp": 4844,
+              "bytesPerOp": 6040,
+              "allocsPerOp": 103
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkBind_JSON",
+          "fullName": "BenchmarkBind_JSON-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 8693,
+          "bytesPerOp": 2660,
+          "allocsPerOp": 187,
+          "samples": [
+            {
+              "iterations": 13140,
+              "nsPerOp": 8693,
+              "bytesPerOp": 2660,
+              "allocsPerOp": 187
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkBind_Query",
+          "fullName": "BenchmarkBind_Query-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 17359,
+          "bytesPerOp": 7116,
+          "allocsPerOp": 396,
+          "samples": [
+            {
+              "iterations": 7251,
+              "nsPerOp": 17359,
+              "bytesPerOp": 7116,
+              "allocsPerOp": 396
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkBindbindDataWithTags",
+          "fullName": "BenchmarkBindbindDataWithTags-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 92957,
+          "bytesPerOp": 38603,
+          "allocsPerOp": 2097,
+          "samples": [
+            {
+              "iterations": 1200,
+              "nsPerOp": 92957,
+              "bytesPerOp": 38603,
+              "allocsPerOp": 2097
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkContext_GetSet",
+          "fullName": "BenchmarkContext_GetSet-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 389.3,
+          "bytesPerOp": 183,
+          "allocsPerOp": 13,
+          "samples": [
+            {
+              "iterations": 286822,
+              "nsPerOp": 389.3,
+              "bytesPerOp": 183,
+              "allocsPerOp": 13
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkContext_Store",
+          "fullName": "BenchmarkContext_Store-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 393.3,
+          "bytesPerOp": 176,
+          "allocsPerOp": 13,
+          "samples": [
+            {
+              "iterations": 319845,
+              "nsPerOp": 393.3,
+              "bytesPerOp": 176,
+              "allocsPerOp": 13
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkDefaultBinder_BindInt64_10_fields",
+          "fullName": "BenchmarkDefaultBinder_BindInt64_10_fields-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 24430,
+          "bytesPerOp": 10896,
+          "allocsPerOp": 576,
+          "samples": [
+            {
+              "iterations": 5246,
+              "nsPerOp": 24430,
+              "bytesPerOp": 10896,
+              "allocsPerOp": 576
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkDefaultBinder_BindInt64_single",
+          "fullName": "BenchmarkDefaultBinder_BindInt64_single-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 5744,
+          "bytesPerOp": 2144,
+          "allocsPerOp": 132,
+          "samples": [
+            {
+              "iterations": 21687,
+              "nsPerOp": 5744,
+              "bytesPerOp": 2144,
+              "allocsPerOp": 132
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkEchoGitHubAPI",
+          "fullName": "BenchmarkEchoGitHubAPI-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 1181303,
+          "bytesPerOp": 313518,
+          "allocsPerOp": 29090,
+          "samples": [
+            {
+              "iterations": 96,
+              "nsPerOp": 1181303,
+              "bytesPerOp": 313518,
+              "allocsPerOp": 29090
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkEchoGitHubAPIMisses",
+          "fullName": "BenchmarkEchoGitHubAPIMisses-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 1189898,
+          "bytesPerOp": 313541,
+          "allocsPerOp": 29091,
+          "samples": [
+            {
+              "iterations": 100,
+              "nsPerOp": 1189898,
+              "bytesPerOp": 313541,
+              "allocsPerOp": 29091
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkEchoParseAPI",
+          "fullName": "BenchmarkEchoParseAPI-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 102197,
+          "bytesPerOp": 26144,
+          "allocsPerOp": 2301,
+          "samples": [
+            {
+              "iterations": 1161,
+              "nsPerOp": 102197,
+              "bytesPerOp": 26144,
+              "allocsPerOp": 2301
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkEchoStaticRoutes",
+          "fullName": "BenchmarkEchoStaticRoutes-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 690252,
+          "bytesPerOp": 178161,
+          "allocsPerOp": 16076,
+          "samples": [
+            {
+              "iterations": 165,
+              "nsPerOp": 690252,
+              "bytesPerOp": 178161,
+              "allocsPerOp": 16076
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkEchoStaticRoutesMisses",
+          "fullName": "BenchmarkEchoStaticRoutesMisses-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 719481,
+          "bytesPerOp": 178154,
+          "allocsPerOp": 16075,
+          "samples": [
+            {
+              "iterations": 166,
+              "nsPerOp": 719481,
+              "bytesPerOp": 178154,
+              "allocsPerOp": 16075
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkJSONDeserialize",
+          "fullName": "BenchmarkJSONDeserialize-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 1525,
+          "bytesPerOp": 720,
+          "allocsPerOp": 37,
+          "samples": [
+            {
+              "iterations": 77445,
+              "nsPerOp": 1525,
+              "bytesPerOp": 720,
+              "allocsPerOp": 37
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkJSONSerialize",
+          "fullName": "BenchmarkJSONSerialize-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 1074,
+          "bytesPerOp": 480,
+          "allocsPerOp": 30,
+          "samples": [
+            {
+              "iterations": 98876,
+              "nsPerOp": 1074,
+              "bytesPerOp": 480,
+              "allocsPerOp": 30
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkQueryParam_EscapedKeySemicolon",
+          "fullName": "BenchmarkQueryParam_EscapedKeySemicolon-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 219.2,
+          "bytesPerOp": 112,
+          "allocsPerOp": 7,
+          "samples": [
+            {
+              "iterations": 555811,
+              "nsPerOp": 219.2,
+              "bytesPerOp": 112,
+              "allocsPerOp": 7
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkQueryParam_FastPath",
+          "fullName": "BenchmarkQueryParam_FastPath-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 217.4,
+          "bytesPerOp": 112,
+          "allocsPerOp": 7,
+          "samples": [
+            {
+              "iterations": 542647,
+              "nsPerOp": 217.4,
+              "bytesPerOp": 112,
+              "allocsPerOp": 7
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkQueryParam_Map",
+          "fullName": "BenchmarkQueryParam_Map-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 167.3,
+          "bytesPerOp": 64,
+          "allocsPerOp": 4,
+          "samples": [
+            {
+              "iterations": 728300,
+              "nsPerOp": 167.3,
+              "bytesPerOp": 64,
+              "allocsPerOp": 4
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkRawFunc_Int64_single",
+          "fullName": "BenchmarkRawFunc_Int64_single-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 407.6,
+          "bytesPerOp": 200,
+          "allocsPerOp": 14,
+          "samples": [
+            {
+              "iterations": 289958,
+              "nsPerOp": 407.6,
+              "bytesPerOp": 200,
+              "allocsPerOp": 14
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkRealIPForHeaderXForwardFor",
+          "fullName": "BenchmarkRealIPForHeaderXForwardFor-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 1658,
+          "bytesPerOp": 633,
+          "allocsPerOp": 41,
+          "samples": [
+            {
+              "iterations": 62407,
+              "nsPerOp": 1658,
+              "bytesPerOp": 633,
+              "allocsPerOp": 41
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkRouterGitHubAPI",
+          "fullName": "BenchmarkRouterGitHubAPI-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 844514,
+          "bytesPerOp": 232274,
+          "allocsPerOp": 22246,
+          "samples": [
+            {
+              "iterations": 141,
+              "nsPerOp": 844514,
+              "bytesPerOp": 232274,
+              "allocsPerOp": 22246
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkRouterGitHubAPIMisses",
+          "fullName": "BenchmarkRouterGitHubAPIMisses-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 26618,
+          "bytesPerOp": 7460,
+          "allocsPerOp": 704,
+          "samples": [
+            {
+              "iterations": 4090,
+              "nsPerOp": 26618,
+              "bytesPerOp": 7460,
+              "allocsPerOp": 704
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkRouterGooglePlusAPI",
+          "fullName": "BenchmarkRouterGooglePlusAPI-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 35958,
+          "bytesPerOp": 9865,
+          "allocsPerOp": 910,
+          "samples": [
+            {
+              "iterations": 3484,
+              "nsPerOp": 35958,
+              "bytesPerOp": 9865,
+              "allocsPerOp": 910
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkRouterGooglePlusAPIMisses",
+          "fullName": "BenchmarkRouterGooglePlusAPIMisses-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 21655,
+          "bytesPerOp": 6419,
+          "allocsPerOp": 592,
+          "samples": [
+            {
+              "iterations": 5704,
+              "nsPerOp": 21655,
+              "bytesPerOp": 6419,
+              "allocsPerOp": 592
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkRouterParamsAndAnyAPI",
+          "fullName": "BenchmarkRouterParamsAndAnyAPI-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 76674,
+          "bytesPerOp": 21587,
+          "allocsPerOp": 2044,
+          "samples": [
+            {
+              "iterations": 1633,
+              "nsPerOp": 76674,
+              "bytesPerOp": 21587,
+              "allocsPerOp": 2044
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkRouterParseAPI",
+          "fullName": "BenchmarkRouterParseAPI-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 63372,
+          "bytesPerOp": 17195,
+          "allocsPerOp": 1547,
+          "samples": [
+            {
+              "iterations": 1989,
+              "nsPerOp": 63372,
+              "bytesPerOp": 17195,
+              "allocsPerOp": 1547
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkRouterParseAPIMisses",
+          "fullName": "BenchmarkRouterParseAPIMisses-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 17320,
+          "bytesPerOp": 5378,
+          "allocsPerOp": 480,
+          "samples": [
+            {
+              "iterations": 7377,
+              "nsPerOp": 17320,
+              "bytesPerOp": 5378,
+              "allocsPerOp": 480
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkRouterStaticRoutes",
+          "fullName": "BenchmarkRouterStaticRoutes-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 485622,
+          "bytesPerOp": 124103,
+          "allocsPerOp": 11522,
+          "samples": [
+            {
+              "iterations": 258,
+              "nsPerOp": 485622,
+              "bytesPerOp": 124103,
+              "allocsPerOp": 11522
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkRouterStaticRoutesMisses",
+          "fullName": "BenchmarkRouterStaticRoutesMisses-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 22767,
+          "bytesPerOp": 6419,
+          "allocsPerOp": 592,
+          "samples": [
+            {
+              "iterations": 5671,
+              "nsPerOp": 22767,
+              "bytesPerOp": 6419,
+              "allocsPerOp": 592
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkServeHTTP_JSON",
+          "fullName": "BenchmarkServeHTTP_JSON-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 7937,
+          "bytesPerOp": 2610,
+          "allocsPerOp": 173,
+          "samples": [
+            {
+              "iterations": 14256,
+              "nsPerOp": 7937,
+              "bytesPerOp": 2610,
+              "allocsPerOp": 173
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkServeHTTP_Middleware",
+          "fullName": "BenchmarkServeHTTP_Middleware-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 4571,
+          "bytesPerOp": 1152,
+          "allocsPerOp": 100,
+          "samples": [
+            {
+              "iterations": 26028,
+              "nsPerOp": 4571,
+              "bytesPerOp": 1152,
+              "allocsPerOp": 100
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkServeHTTP_Param",
+          "fullName": "BenchmarkServeHTTP_Param-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 5038,
+          "bytesPerOp": 1280,
+          "allocsPerOp": 114,
+          "samples": [
+            {
+              "iterations": 23709,
+              "nsPerOp": 5038,
+              "bytesPerOp": 1280,
+              "allocsPerOp": 114
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkServeHTTP_Static",
+          "fullName": "BenchmarkServeHTTP_Static-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 4266,
+          "bytesPerOp": 1088,
+          "allocsPerOp": 93,
+          "samples": [
+            {
+              "iterations": 27676,
+              "nsPerOp": 4266,
+              "bytesPerOp": 1088,
+              "allocsPerOp": 93
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkServeHTTP_Store",
+          "fullName": "BenchmarkServeHTTP_Store-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 4590,
+          "bytesPerOp": 1176,
+          "allocsPerOp": 99,
+          "samples": [
+            {
+              "iterations": 25868,
+              "nsPerOp": 4590,
+              "bytesPerOp": 1176,
+              "allocsPerOp": 99
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkServeHTTP_String",
+          "fullName": "BenchmarkServeHTTP_String-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 7194,
+          "bytesPerOp": 2393,
+          "allocsPerOp": 158,
+          "samples": [
+            {
+              "iterations": 17067,
+              "nsPerOp": 7194,
+              "bytesPerOp": 2393,
+              "allocsPerOp": 158
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkValueBinder_BindInt64_10_fields",
+          "fullName": "BenchmarkValueBinder_BindInt64_10_fields-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 10807,
+          "bytesPerOp": 4640,
+          "allocsPerOp": 306,
+          "samples": [
+            {
+              "iterations": 10000,
+              "nsPerOp": 10807,
+              "bytesPerOp": 4640,
+              "allocsPerOp": 306
+            }
+          ]
+        },
+        {
+          "name": "BenchmarkValueBinder_BindInt64_single",
+          "fullName": "BenchmarkValueBinder_BindInt64_single-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 1542,
+          "bytesPerOp": 696,
+          "allocsPerOp": 47,
+          "samples": [
+            {
+              "iterations": 75678,
+              "nsPerOp": 1542,
+              "bytesPerOp": 696,
+              "allocsPerOp": 47
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkBodyDump_BufferPooling",
+          "fullName": "middleware::BenchmarkBodyDump_BufferPooling-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 19749,
+          "bytesPerOp": 15980,
+          "allocsPerOp": 424,
+          "samples": [
+            {
+              "iterations": 6057,
+              "nsPerOp": 19749,
+              "bytesPerOp": 15980,
+              "allocsPerOp": 424
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkBodyDump_WithLimit",
+          "fullName": "middleware::BenchmarkBodyDump_WithLimit-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 20357,
+          "bytesPerOp": 16941,
+          "allocsPerOp": 424,
+          "samples": [
+            {
+              "iterations": 5082,
+              "nsPerOp": 20357,
+              "bytesPerOp": 16941,
+              "allocsPerOp": 424
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkDecompress",
+          "fullName": "middleware::BenchmarkDecompress-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 13277,
+          "bytesPerOp": 13898,
+          "allocsPerOp": 270,
+          "samples": [
+            {
+              "iterations": 9616,
+              "nsPerOp": 13277,
+              "bytesPerOp": 13898,
+              "allocsPerOp": 270
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkDecompress_WithLimit",
+          "fullName": "middleware::BenchmarkDecompress_WithLimit-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 36083,
+          "bytesPerOp": 121018,
+          "allocsPerOp": 411,
+          "samples": [
+            {
+              "iterations": 2814,
+              "nsPerOp": 36083,
+              "bytesPerOp": 121018,
+              "allocsPerOp": 411
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkGzip",
+          "fullName": "middleware::BenchmarkGzip-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 35601,
+          "bytesPerOp": 11675,
+          "allocsPerOp": 645,
+          "samples": [
+            {
+              "iterations": 3487,
+              "nsPerOp": 35601,
+              "bytesPerOp": 11675,
+              "allocsPerOp": 645
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkRandomString_Pooled",
+          "fullName": "middleware::BenchmarkRandomString_Pooled-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 998.9,
+          "bytesPerOp": 552,
+          "allocsPerOp": 32,
+          "samples": [
+            {
+              "iterations": 110707,
+              "nsPerOp": 998.9,
+              "bytesPerOp": 552,
+              "allocsPerOp": 32
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkRandomString_Unpooled",
+          "fullName": "middleware::BenchmarkRandomString_Unpooled-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 987.6,
+          "bytesPerOp": 583,
+          "allocsPerOp": 31,
+          "samples": [
+            {
+              "iterations": 122853,
+              "nsPerOp": 987.6,
+              "bytesPerOp": 583,
+              "allocsPerOp": 31
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkRateLimiterMemoryStore_1000",
+          "fullName": "middleware::BenchmarkRateLimiterMemoryStore_1000-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 39322,
+          "bytesPerOp": 11035,
+          "allocsPerOp": 778,
+          "samples": [
+            {
+              "iterations": 2912,
+              "nsPerOp": 39322,
+              "bytesPerOp": 11035,
+              "allocsPerOp": 778
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkRateLimiterMemoryStore_10000",
+          "fullName": "middleware::BenchmarkRateLimiterMemoryStore_10000-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 67482,
+          "bytesPerOp": 19601,
+          "allocsPerOp": 1362,
+          "samples": [
+            {
+              "iterations": 1506,
+              "nsPerOp": 67482,
+              "bytesPerOp": 19601,
+              "allocsPerOp": 1362
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkRateLimiterMemoryStore_100000",
+          "fullName": "middleware::BenchmarkRateLimiterMemoryStore_100000-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 12540641,
+          "bytesPerOp": 7314706,
+          "allocsPerOp": 427747,
+          "samples": [
+            {
+              "iterations": 8,
+              "nsPerOp": 12540641,
+              "bytesPerOp": 7314706,
+              "allocsPerOp": 427747
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkRateLimiterMemoryStore_conc100_10000",
+          "fullName": "middleware::BenchmarkRateLimiterMemoryStore_conc100_10000-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 636848,
+          "bytesPerOp": 185753,
+          "allocsPerOp": 12962,
+          "samples": [
+            {
+              "iterations": 176,
+              "nsPerOp": 636848,
+              "bytesPerOp": 185753,
+              "allocsPerOp": 12962
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkRequestLogger_withMapFields",
+          "fullName": "middleware::BenchmarkRequestLogger_withMapFields-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 12977,
+          "bytesPerOp": 6288,
+          "allocsPerOp": 276,
+          "samples": [
+            {
+              "iterations": 8930,
+              "nsPerOp": 12977,
+              "bytesPerOp": 6288,
+              "allocsPerOp": 276
+            }
+          ]
+        },
+        {
+          "name": "middleware::BenchmarkRequestLogger_withoutMapFields",
+          "fullName": "middleware::BenchmarkRequestLogger_withoutMapFields-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 10394,
+          "bytesPerOp": 4392,
+          "allocsPerOp": 243,
+          "samples": [
+            {
+              "iterations": 10000,
+              "nsPerOp": 10394,
+              "bytesPerOp": 4392,
+              "allocsPerOp": 243
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "packages": {
+          "loaded": 215,
+          "main": 3,
+          "initial": 19,
+          "depOnly": 196,
+          "xgo": 8,
+          "allowInstrument": 139,
+          "traversedMain": 3,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 133,
+          "modeExported": 0,
+          "modeAll": 11
+        },
+        "files": {
+          "scanned": 2083,
+          "parsed": 2083,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 615,
+          "withEdits": 127,
+          "rewritten": 127,
+          "edits": 4235,
+          "inserts": 4233,
+          "replaces": 2,
+          "deletes": 0,
+          "originalBytes": 1574483,
+          "rewrittenBytes": 2666688,
+          "trapFuncs": 1668,
+          "trapVars": 65,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 127,
+          "replacements": 127,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
+      "name": "cobra",
+      "kind": "project",
+      "module": "github.com/spf13/cobra",
+      "dir": "projects/cobra",
+      "package": "./...",
+      "status": "ok",
+      "project": {
+        "repo": "https://github.com/spf13/cobra",
+        "ref": "7e347144575b042e329f09a3d14110197f6d293a"
+      },
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 2,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 1787,
+        "compile": null,
+        "run": null,
+        "exec": 5102,
+        "total": 6889
+      },
+      "benchPhasesMs": {
+        "prepare": 1346,
+        "compile": 866,
+        "run": 510,
+        "total": 2722
+      },
+      "benchmarks": [
+        {
+          "name": "doc::BenchmarkGenManToFile",
+          "fullName": "doc::BenchmarkGenManToFile-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 106209,
+          "bytesPerOp": 180199,
+          "allocsPerOp": 1883,
+          "samples": [
+            {
+              "iterations": 956,
+              "nsPerOp": 106209,
+              "bytesPerOp": 180199,
+              "allocsPerOp": 1883
+            }
+          ]
+        },
+        {
+          "name": "doc::BenchmarkGenMarkdownToFile",
+          "fullName": "doc::BenchmarkGenMarkdownToFile-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 57821,
+          "bytesPerOp": 14697,
+          "allocsPerOp": 1138,
+          "samples": [
+            {
+              "iterations": 2121,
+              "nsPerOp": 57821,
+              "bytesPerOp": 14697,
+              "allocsPerOp": 1138
+            }
+          ]
+        },
+        {
+          "name": "doc::BenchmarkGenReSTToFile",
+          "fullName": "doc::BenchmarkGenReSTToFile-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 56729,
+          "bytesPerOp": 14730,
+          "allocsPerOp": 1146,
+          "samples": [
+            {
+              "iterations": 2176,
+              "nsPerOp": 56729,
+              "bytesPerOp": 14730,
+              "allocsPerOp": 1146
+            }
+          ]
+        },
+        {
+          "name": "doc::BenchmarkGenYamlToFile",
+          "fullName": "doc::BenchmarkGenYamlToFile-10",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 64396,
+          "bytesPerOp": 49480,
+          "allocsPerOp": 1162,
+          "samples": [
+            {
+              "iterations": 1765,
+              "nsPerOp": 64396,
+              "bytesPerOp": 49480,
+              "allocsPerOp": 1162
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "packages": {
+          "loaded": 204,
+          "main": 2,
+          "initial": 18,
+          "depOnly": 186,
+          "xgo": 8,
+          "allowInstrument": 132,
+          "traversedMain": 2,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 0,
+          "modeNone": 122,
+          "modeExported": 0,
+          "modeAll": 10
+        },
+        "files": {
+          "scanned": 1939,
+          "parsed": 1939,
+          "parseErrors": 0,
+          "tooLarge": 0,
+          "testFilesSkipped": 577,
+          "withEdits": 36,
+          "rewritten": 36,
+          "edits": 1375,
+          "inserts": 1375,
+          "replaces": 0,
+          "deletes": 0,
+          "originalBytes": 512543,
+          "rewrittenBytes": 871024,
+          "trapFuncs": 593,
+          "trapVars": 13,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 36,
+          "replacements": 36,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    },
+    {
       "name": "runtime/test",
       "kind": "module",
       "module": "github.com/xhd2015/xgo/runtime/test",
@@ -123,11 +2406,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 18328,
+        "prepare": 3429,
         "compile": null,
         "run": null,
-        "exec": 8199,
-        "total": 26527
+        "exec": 6257,
+        "total": 9686
       },
       "stats": {
         "packages": {
@@ -194,11 +2477,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 480,
+        "prepare": 534,
         "compile": null,
         "run": null,
-        "exec": 805,
-        "total": 1285
+        "exec": 500,
+        "total": 1034
       },
       "stats": {
         "packages": {
@@ -265,11 +2548,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 369,
+        "prepare": 405,
         "compile": null,
         "run": null,
-        "exec": 393,
-        "total": 762
+        "exec": 416,
+        "total": 821
       },
       "stats": {
         "packages": {
@@ -336,11 +2619,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 394,
+        "prepare": 442,
         "compile": null,
         "run": null,
-        "exec": 406,
-        "total": 800
+        "exec": 421,
+        "total": 863
       },
       "stats": {
         "packages": {
@@ -402,11 +2685,11 @@
       "status": "ok",
       "buildOnly": true,
       "phasesMs": {
-        "prepare": 381,
+        "prepare": 426,
         "compile": null,
         "run": null,
-        "exec": 2525,
-        "total": 2906
+        "exec": 2650,
+        "total": 3076
       },
       "stats": {
         "packages": {
@@ -468,11 +2751,11 @@
       "status": "ok",
       "buildOnly": true,
       "phasesMs": {
-        "prepare": 389,
+        "prepare": 458,
         "compile": null,
         "run": null,
-        "exec": 459,
-        "total": 848
+        "exec": 517,
+        "total": 975
       },
       "stats": {
         "packages": {
@@ -534,11 +2817,11 @@
       "status": "ok",
       "buildOnly": true,
       "phasesMs": {
-        "prepare": 385,
+        "prepare": 438,
         "compile": null,
         "run": null,
-        "exec": 455,
-        "total": 840
+        "exec": 483,
+        "total": 921
       },
       "stats": {
         "packages": {
@@ -672,11 +2955,11 @@
       "status": "ok",
       "buildOnly": true,
       "phasesMs": {
-        "prepare": 374,
+        "prepare": 440,
         "compile": null,
         "run": null,
-        "exec": 2583,
-        "total": 2957
+        "exec": 2846,
+        "total": 3286
       },
       "stats": {
         "packages": {
@@ -743,11 +3026,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 403,
+        "prepare": 429,
         "compile": null,
         "run": null,
-        "exec": 430,
-        "total": 833
+        "exec": 383,
+        "total": 812
       },
       "stats": {
         "packages": {
@@ -814,11 +3097,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 472,
+        "prepare": 502,
         "compile": null,
         "run": null,
-        "exec": 421,
-        "total": 893
+        "exec": 445,
+        "total": 947
       },
       "stats": {
         "packages": {
@@ -885,11 +3168,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 447,
+        "prepare": 477,
         "compile": null,
         "run": null,
-        "exec": 424,
-        "total": 871
+        "exec": 439,
+        "total": 916
       },
       "stats": {
         "packages": {
@@ -956,11 +3239,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 476,
+        "prepare": 513,
         "compile": null,
         "run": null,
-        "exec": 453,
-        "total": 929
+        "exec": 464,
+        "total": 977
       },
       "stats": {
         "packages": {
@@ -1027,11 +3310,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 414,
+        "prepare": 770,
         "compile": null,
         "run": null,
-        "exec": 8635,
-        "total": 9049
+        "exec": 9400,
+        "total": 10170
       },
       "stats": {
         "packages": {
@@ -1098,11 +3381,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 491,
+        "prepare": 763,
         "compile": null,
         "run": null,
-        "exec": 437,
-        "total": 928
+        "exec": 510,
+        "total": 1273
       },
       "stats": {
         "packages": {
@@ -1169,11 +3452,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 560,
+        "prepare": 596,
         "compile": null,
         "run": null,
-        "exec": 422,
-        "total": 982
+        "exec": 476,
+        "total": 1072
       },
       "stats": {
         "packages": {
@@ -1240,11 +3523,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 502,
+        "prepare": 565,
         "compile": null,
         "run": null,
-        "exec": 439,
-        "total": 941
+        "exec": 465,
+        "total": 1030
       },
       "stats": {
         "packages": {
@@ -1311,11 +3594,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 364,
+        "prepare": 388,
         "compile": null,
         "run": null,
-        "exec": 392,
-        "total": 756
+        "exec": 404,
+        "total": 792
       },
       "stats": {
         "packages": {
@@ -1382,11 +3665,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 383,
+        "prepare": 436,
         "compile": null,
         "run": null,
-        "exec": 4578,
-        "total": 4961
+        "exec": 5054,
+        "total": 5490
       },
       "stats": {
         "packages": {
@@ -1453,11 +3736,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 472,
+        "prepare": 555,
         "compile": null,
         "run": null,
-        "exec": 817,
-        "total": 1289
+        "exec": 958,
+        "total": 1513
       },
       "stats": {
         "packages": {
@@ -1524,11 +3807,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 421,
+        "prepare": 471,
         "compile": null,
         "run": null,
-        "exec": 415,
-        "total": 836
+        "exec": 453,
+        "total": 924
       },
       "stats": {
         "packages": {
@@ -1595,11 +3878,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 403,
+        "prepare": 449,
         "compile": null,
         "run": null,
-        "exec": 433,
-        "total": 836
+        "exec": 449,
+        "total": 898
       },
       "stats": {
         "packages": {
@@ -1666,11 +3949,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 513,
+        "prepare": 552,
         "compile": null,
         "run": null,
-        "exec": 419,
-        "total": 932
+        "exec": 443,
+        "total": 995
       },
       "stats": {
         "packages": {
@@ -1737,11 +4020,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 562,
+        "prepare": 609,
         "compile": null,
         "run": null,
-        "exec": 417,
-        "total": 979
+        "exec": 445,
+        "total": 1054
       },
       "stats": {
         "packages": {
@@ -1808,11 +4091,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 550,
+        "prepare": 621,
         "compile": null,
         "run": null,
-        "exec": 420,
-        "total": 970
+        "exec": 449,
+        "total": 1070
       },
       "stats": {
         "packages": {
@@ -1879,11 +4162,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 505,
+        "prepare": 571,
         "compile": null,
         "run": null,
-        "exec": 418,
-        "total": 923
+        "exec": 469,
+        "total": 1040
       },
       "stats": {
         "packages": {
@@ -1950,11 +4233,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 474,
+        "prepare": 578,
         "compile": null,
         "run": null,
-        "exec": 450,
-        "total": 924
+        "exec": 512,
+        "total": 1090
       },
       "stats": {
         "packages": {
@@ -2021,11 +4304,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 395,
+        "prepare": 430,
         "compile": null,
         "run": null,
-        "exec": 356,
-        "total": 751
+        "exec": 497,
+        "total": 927
       },
       "stats": {
         "packages": {
@@ -2092,11 +4375,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 382,
+        "prepare": 460,
         "compile": null,
         "run": null,
-        "exec": 385,
-        "total": 767
+        "exec": 411,
+        "total": 871
       },
       "stats": {
         "packages": {
@@ -2163,11 +4446,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 482,
+        "prepare": 538,
         "compile": null,
         "run": null,
-        "exec": 454,
-        "total": 936
+        "exec": 500,
+        "total": 1038
       },
       "stats": {
         "packages": {
@@ -2234,11 +4517,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 394,
+        "prepare": 436,
         "compile": null,
         "run": null,
-        "exec": 380,
-        "total": 774
+        "exec": 369,
+        "total": 805
       },
       "stats": {
         "packages": {
@@ -2305,11 +4588,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 372,
+        "prepare": 429,
         "compile": null,
         "run": null,
-        "exec": 376,
-        "total": 748
+        "exec": 385,
+        "total": 814
       },
       "stats": {
         "packages": {
@@ -2376,11 +4659,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 382,
+        "prepare": 413,
         "compile": null,
         "run": null,
-        "exec": 2102,
-        "total": 2484
+        "exec": 2670,
+        "total": 3083
       },
       "stats": {
         "packages": {
@@ -2450,7 +4733,7 @@
         "prepare": null,
         "compile": null,
         "run": null,
-        "total": 24939
+        "total": 28148
       }
     },
     {
@@ -2468,11 +4751,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 795,
+        "prepare": 887,
         "compile": null,
         "run": null,
-        "exec": 26457,
-        "total": 27252
+        "exec": 29032,
+        "total": 29919
       },
       "stats": {
         "packages": {
@@ -2539,11 +4822,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 693,
+        "prepare": 854,
         "compile": null,
         "run": null,
-        "exec": 4136,
-        "total": 4829
+        "exec": 3637,
+        "total": 4491
       },
       "stats": {
         "packages": {
@@ -2610,11 +4893,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 422,
+        "prepare": 596,
         "compile": null,
         "run": null,
-        "exec": 447,
-        "total": 869
+        "exec": 485,
+        "total": 1081
       },
       "stats": {
         "packages": {
@@ -2681,11 +4964,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 435,
+        "prepare": 511,
         "compile": null,
         "run": null,
-        "exec": 493,
-        "total": 928
+        "exec": 523,
+        "total": 1034
       },
       "stats": {
         "packages": {
@@ -2768,11 +5051,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 399,
+        "prepare": 467,
         "compile": null,
         "run": null,
-        "exec": 368,
-        "total": 767
+        "exec": 406,
+        "total": 873
       },
       "stats": {
         "packages": {
@@ -2839,11 +5122,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 415,
+        "prepare": 544,
         "compile": null,
         "run": null,
-        "exec": 416,
-        "total": 831
+        "exec": 473,
+        "total": 1017
       },
       "stats": {
         "packages": {
@@ -2910,11 +5193,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 418,
+        "prepare": 472,
         "compile": null,
         "run": null,
-        "exec": 413,
-        "total": 831
+        "exec": 423,
+        "total": 895
       },
       "stats": {
         "packages": {
@@ -2981,11 +5264,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 408,
+        "prepare": 460,
         "compile": null,
         "run": null,
-        "exec": 424,
-        "total": 832
+        "exec": 434,
+        "total": 894
       },
       "stats": {
         "packages": {
@@ -3052,11 +5335,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 403,
+        "prepare": 450,
         "compile": null,
         "run": null,
-        "exec": 412,
-        "total": 815
+        "exec": 440,
+        "total": 890
       },
       "stats": {
         "packages": {
@@ -3123,11 +5406,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 400,
+        "prepare": 456,
         "compile": null,
         "run": null,
-        "exec": 395,
-        "total": 795
+        "exec": 432,
+        "total": 888
       },
       "stats": {
         "packages": {
@@ -3194,11 +5477,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 393,
+        "prepare": 428,
         "compile": null,
         "run": null,
-        "exec": 378,
-        "total": 771
+        "exec": 409,
+        "total": 837
       },
       "stats": {
         "packages": {
@@ -3265,11 +5548,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 498,
+        "prepare": 643,
         "compile": null,
         "run": null,
-        "exec": 456,
-        "total": 954
+        "exec": 534,
+        "total": 1177
       },
       "stats": {
         "packages": {
@@ -3336,11 +5619,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 377,
+        "prepare": 467,
         "compile": null,
         "run": null,
-        "exec": 401,
-        "total": 778
+        "exec": 446,
+        "total": 913
       },
       "stats": {
         "packages": {
@@ -3407,11 +5690,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 383,
+        "prepare": 449,
         "compile": null,
         "run": null,
-        "exec": 389,
-        "total": 772
+        "exec": 379,
+        "total": 828
       },
       "stats": {
         "packages": {
@@ -3478,11 +5761,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 487,
+        "prepare": 542,
         "compile": null,
         "run": null,
-        "exec": 471,
-        "total": 958
+        "exec": 515,
+        "total": 1057
       },
       "stats": {
         "packages": {
@@ -3549,11 +5832,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 501,
+        "prepare": 607,
         "compile": null,
         "run": null,
-        "exec": 455,
-        "total": 956
+        "exec": 568,
+        "total": 1175
       },
       "stats": {
         "packages": {
@@ -3620,11 +5903,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 530,
+        "prepare": 676,
         "compile": null,
         "run": null,
-        "exec": 463,
-        "total": 993
+        "exec": 560,
+        "total": 1236
       },
       "stats": {
         "packages": {
@@ -3691,11 +5974,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 474,
+        "prepare": 541,
         "compile": null,
         "run": null,
-        "exec": 452,
-        "total": 926
+        "exec": 496,
+        "total": 1037
       },
       "stats": {
         "packages": {
@@ -3762,11 +6045,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 557,
+        "prepare": 593,
         "compile": null,
         "run": null,
-        "exec": 507,
-        "total": 1064
+        "exec": 538,
+        "total": 1131
       },
       "stats": {
         "packages": {
@@ -3833,11 +6116,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 392,
+        "prepare": 460,
         "compile": null,
         "run": null,
-        "exec": 395,
-        "total": 787
+        "exec": 524,
+        "total": 984
       },
       "stats": {
         "packages": {
@@ -3904,11 +6187,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 488,
+        "prepare": 567,
         "compile": null,
         "run": null,
-        "exec": 2940,
-        "total": 3428
+        "exec": 3534,
+        "total": 4101
       },
       "stats": {
         "packages": {
@@ -3975,11 +6258,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 694,
+        "prepare": 825,
         "compile": null,
         "run": null,
-        "exec": 491,
-        "total": 1185
+        "exec": 780,
+        "total": 1605
       },
       "stats": {
         "packages": {
@@ -4046,11 +6329,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 672,
+        "prepare": 901,
         "compile": null,
         "run": null,
-        "exec": 536,
-        "total": 1208
+        "exec": 749,
+        "total": 1650
       },
       "stats": {
         "packages": {
@@ -4117,11 +6400,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 422,
+        "prepare": 514,
         "compile": null,
         "run": null,
-        "exec": 419,
-        "total": 841
+        "exec": 480,
+        "total": 994
       },
       "stats": {
         "packages": {
@@ -4188,11 +6471,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 389,
+        "prepare": 471,
         "compile": null,
         "run": null,
-        "exec": 374,
-        "total": 763
+        "exec": 417,
+        "total": 888
       },
       "stats": {
         "packages": {
@@ -4259,11 +6542,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 516,
+        "prepare": 592,
         "compile": null,
         "run": null,
-        "exec": 468,
-        "total": 984
+        "exec": 515,
+        "total": 1107
       },
       "stats": {
         "packages": {
@@ -4330,11 +6613,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 459,
+        "prepare": 543,
         "compile": null,
         "run": null,
-        "exec": 376,
-        "total": 835
+        "exec": 475,
+        "total": 1018
       },
       "stats": {
         "packages": {
@@ -4401,11 +6684,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 568,
+        "prepare": 760,
         "compile": null,
         "run": null,
-        "exec": 449,
-        "total": 1017
+        "exec": 599,
+        "total": 1359
       },
       "stats": {
         "packages": {
@@ -4472,11 +6755,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 486,
+        "prepare": 572,
         "compile": null,
         "run": null,
-        "exec": 441,
-        "total": 927
+        "exec": 484,
+        "total": 1056
       },
       "stats": {
         "packages": {
@@ -4543,11 +6826,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 427,
+        "prepare": 505,
         "compile": null,
         "run": null,
-        "exec": 424,
-        "total": 851
+        "exec": 519,
+        "total": 1024
       },
       "stats": {
         "packages": {
@@ -4614,11 +6897,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 441,
+        "prepare": 533,
         "compile": null,
         "run": null,
-        "exec": 458,
-        "total": 899
+        "exec": 493,
+        "total": 1026
       },
       "stats": {
         "packages": {
@@ -4685,11 +6968,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 1318,
+        "prepare": 1352,
         "compile": null,
         "run": null,
-        "exec": 10865,
-        "total": 12183
+        "exec": 12924,
+        "total": 14276
       },
       "stats": {
         "packages": {
@@ -4756,11 +7039,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 383,
+        "prepare": 676,
         "compile": null,
         "run": null,
-        "exec": 395,
-        "total": 778
+        "exec": 566,
+        "total": 1242
       },
       "stats": {
         "packages": {
@@ -4827,11 +7110,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 449,
+        "prepare": 524,
         "compile": null,
         "run": null,
-        "exec": 1527,
-        "total": 1976
+        "exec": 1604,
+        "total": 2128
       },
       "stats": {
         "packages": {
@@ -4898,11 +7181,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 430,
+        "prepare": 504,
         "compile": null,
         "run": null,
-        "exec": 1511,
-        "total": 1941
+        "exec": 1578,
+        "total": 2082
       },
       "stats": {
         "packages": {
@@ -4969,11 +7252,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 456,
+        "prepare": 547,
         "compile": null,
         "run": null,
-        "exec": 1513,
-        "total": 1969
+        "exec": 1571,
+        "total": 2118
       },
       "stats": {
         "packages": {
@@ -5040,11 +7323,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 419,
+        "prepare": 490,
         "compile": null,
         "run": null,
-        "exec": 1577,
-        "total": 1996
+        "exec": 1614,
+        "total": 2104
       },
       "stats": {
         "packages": {
@@ -5111,11 +7394,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 409,
+        "prepare": 557,
         "compile": null,
         "run": null,
-        "exec": 1577,
-        "total": 1986
+        "exec": 1646,
+        "total": 2203
       },
       "stats": {
         "packages": {
@@ -5182,11 +7465,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 415,
+        "prepare": 539,
         "compile": null,
         "run": null,
-        "exec": 1574,
-        "total": 1989
+        "exec": 1643,
+        "total": 2182
       },
       "stats": {
         "packages": {
@@ -5253,11 +7536,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 426,
+        "prepare": 771,
         "compile": null,
         "run": null,
-        "exec": 1558,
-        "total": 1984
+        "exec": 1714,
+        "total": 2485
       },
       "stats": {
         "packages": {
@@ -5324,11 +7607,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 444,
+        "prepare": 476,
         "compile": null,
         "run": null,
-        "exec": 1545,
-        "total": 1989
+        "exec": 1590,
+        "total": 2066
       },
       "stats": {
         "packages": {
@@ -5395,11 +7678,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 425,
+        "prepare": 561,
         "compile": null,
         "run": null,
-        "exec": 1555,
-        "total": 1980
+        "exec": 1684,
+        "total": 2245
       },
       "stats": {
         "packages": {
@@ -5466,11 +7749,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 410,
+        "prepare": 613,
         "compile": null,
         "run": null,
-        "exec": 1549,
-        "total": 1959
+        "exec": 1736,
+        "total": 2349
       },
       "stats": {
         "packages": {
@@ -5537,11 +7820,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 412,
+        "prepare": 499,
         "compile": null,
         "run": null,
-        "exec": 393,
-        "total": 805
+        "exec": 491,
+        "total": 990
       },
       "stats": {
         "packages": {
@@ -5608,11 +7891,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 418,
+        "prepare": 485,
         "compile": null,
         "run": null,
-        "exec": 418,
-        "total": 836
+        "exec": 446,
+        "total": 931
       },
       "stats": {
         "packages": {
@@ -5679,11 +7962,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 355,
+        "prepare": 426,
         "compile": null,
         "run": null,
-        "exec": 390,
-        "total": 745
+        "exec": 444,
+        "total": 870
       },
       "stats": {
         "packages": {
@@ -5750,11 +8033,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 512,
+        "prepare": 591,
         "compile": null,
         "run": null,
-        "exec": 404,
-        "total": 916
+        "exec": 443,
+        "total": 1034
       },
       "stats": {
         "packages": {
@@ -5821,11 +8104,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 514,
+        "prepare": 688,
         "compile": null,
         "run": null,
-        "exec": 415,
-        "total": 929
+        "exec": 493,
+        "total": 1181
       },
       "stats": {
         "packages": {
@@ -5892,11 +8175,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 379,
+        "prepare": 492,
         "compile": null,
         "run": null,
-        "exec": 372,
-        "total": 751
+        "exec": 443,
+        "total": 935
       },
       "stats": {
         "packages": {
@@ -5963,11 +8246,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 479,
+        "prepare": 571,
         "compile": null,
         "run": null,
-        "exec": 398,
-        "total": 877
+        "exec": 471,
+        "total": 1042
       },
       "stats": {
         "packages": {
@@ -6034,11 +8317,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 476,
+        "prepare": 569,
         "compile": null,
         "run": null,
-        "exec": 442,
-        "total": 918
+        "exec": 516,
+        "total": 1085
       },
       "stats": {
         "packages": {
@@ -6105,11 +8388,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 427,
+        "prepare": 501,
         "compile": null,
         "run": null,
-        "exec": 409,
-        "total": 836
+        "exec": 451,
+        "total": 952
       },
       "stats": {
         "packages": {
@@ -6176,11 +8459,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 467,
+        "prepare": 507,
         "compile": null,
         "run": null,
-        "exec": 397,
-        "total": 864
+        "exec": 484,
+        "total": 991
       },
       "stats": {
         "packages": {
@@ -6247,11 +8530,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 436,
+        "prepare": 539,
         "compile": null,
         "run": null,
-        "exec": 408,
-        "total": 844
+        "exec": 453,
+        "total": 992
       },
       "stats": {
         "packages": {
@@ -6318,11 +8601,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 395,
+        "prepare": 499,
         "compile": null,
         "run": null,
-        "exec": 1571,
-        "total": 1966
+        "exec": 1896,
+        "total": 2395
       },
       "stats": {
         "packages": {
@@ -6389,17 +8672,17 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 403,
+        "prepare": 514,
         "compile": null,
         "run": null,
-        "exec": 463,
-        "total": 866
+        "exec": 476,
+        "total": 990
       },
       "benchPhasesMs": {
-        "prepare": 544,
-        "compile": 333,
-        "run": 610,
-        "total": 1487
+        "prepare": 542,
+        "compile": 332,
+        "run": 918,
+        "total": 1792
       },
       "benchmarks": [
         {
@@ -6407,13 +8690,13 @@
           "fullName": "BenchmarkMockedFunctionCall-10",
           "gomaxprocs": 10,
           "sampleCount": 1,
-          "nsPerOp": 385.8,
+          "nsPerOp": 417.1,
           "bytesPerOp": 168,
           "allocsPerOp": 9,
           "samples": [
             {
-              "iterations": 301222,
-              "nsPerOp": 385.8,
+              "iterations": 303352,
+              "nsPerOp": 417.1,
               "bytesPerOp": 168,
               "allocsPerOp": 9
             }
@@ -6424,13 +8707,13 @@
           "fullName": "BenchmarkOtherFunctionWhileOneMocked-10",
           "gomaxprocs": 10,
           "sampleCount": 1,
-          "nsPerOp": 226.6,
+          "nsPerOp": 237.7,
           "bytesPerOp": 96,
           "allocsPerOp": 6,
           "samples": [
             {
-              "iterations": 528632,
-              "nsPerOp": 226.6,
+              "iterations": 443095,
+              "nsPerOp": 237.7,
               "bytesPerOp": 96,
               "allocsPerOp": 6
             }
@@ -6441,13 +8724,13 @@
           "fullName": "BenchmarkUnmockedFunctionCall-10",
           "gomaxprocs": 10,
           "sampleCount": 1,
-          "nsPerOp": 155.9,
+          "nsPerOp": 157.7,
           "bytesPerOp": 64,
           "allocsPerOp": 5,
           "samples": [
             {
-              "iterations": 679659,
-              "nsPerOp": 155.9,
+              "iterations": 757194,
+              "nsPerOp": 157.7,
               "bytesPerOp": 64,
               "allocsPerOp": 5
             }
@@ -6458,13 +8741,13 @@
           "fullName": "BenchmarkUnmockedMethodCall-10",
           "gomaxprocs": 10,
           "sampleCount": 1,
-          "nsPerOp": 160.3,
+          "nsPerOp": 163.2,
           "bytesPerOp": 72,
           "allocsPerOp": 6,
           "samples": [
             {
-              "iterations": 755467,
-              "nsPerOp": 160.3,
+              "iterations": 714968,
+              "nsPerOp": 163.2,
               "bytesPerOp": 72,
               "allocsPerOp": 6
             }
@@ -6475,13 +8758,13 @@
           "fullName": "BenchmarkUnmockedStdTimeCalls-10",
           "gomaxprocs": 10,
           "sampleCount": 1,
-          "nsPerOp": 1058,
+          "nsPerOp": 1121,
           "bytesPerOp": 496,
           "allocsPerOp": 35,
           "samples": [
             {
-              "iterations": 102496,
-              "nsPerOp": 1058,
+              "iterations": 106053,
+              "nsPerOp": 1121,
               "bytesPerOp": 496,
               "allocsPerOp": 35
             }
@@ -6553,11 +8836,11 @@
         "packagesFailed": 0
       },
       "phasesMs": {
-        "prepare": 496,
+        "prepare": 552,
         "compile": null,
         "run": null,
-        "exec": 481,
-        "total": 977
+        "exec": 576,
+        "total": 1128
       },
       "stats": {
         "packages": {
