@@ -1,8 +1,10 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -45,8 +47,23 @@ func buildBenchmarkRunArgs(pattern string, benchTime string, count int) []string
 	}
 }
 
+func commandExitCode(err error) int {
+	if err == nil {
+		return 0
+	}
+	var exitErr *exec.ExitError
+	if errors.As(err, &exitErr) {
+		return exitErr.ExitCode()
+	}
+	return 1
+}
+
 func executeTarget(opts targetRunOptions) TargetReport {
+	if opts.Target.Kind == "project" {
+		return executeProjectTarget(opts)
+	}
 	report := TargetReport{
+		Name:       opts.Target.Name,
 		Module:     opts.Target.Module,
 		Dir:        opts.Target.ModuleRel,
 		Package:    opts.Target.PackageImport,
@@ -115,6 +132,74 @@ func executeTarget(opts targetRunOptions) TargetReport {
 	}
 	report.Benchmarks = aggregateBenchmarks(samples)
 	report.PhasesMs.Total = totalPhaseMs(report.PhasesMs, compileWallMs)
+	return report
+}
+
+func executeProjectTarget(opts targetRunOptions) TargetReport {
+	p := opts.Target.Project
+	report := TargetReport{
+		Name:       opts.Target.Name,
+		Module:     opts.Target.Module,
+		Dir:        "projects/" + opts.Target.Name,
+		Package:    strings.Join(p.Args, " "),
+		Kind:       "project",
+		Status:     "ok",
+		Benchmarks: []BenchmarkReport{},
+	}
+	runDir := filepath.Join(opts.TmpRoot, "runs", opts.RunLabel, fmt.Sprintf("%04d", opts.RunIndex+1))
+	if err := os.MkdirAll(runDir, 0755); err != nil {
+		report.Status = "error"
+		report.Error = fmt.Sprintf("create run dir: %v", err)
+		return report
+	}
+	worktreeDir, err := ensureProjectWorktree(opts.TmpRoot, opts.RunLabel, *p)
+	if err != nil {
+		report.Status = "error"
+		report.Error = fmt.Sprintf("prepare project: %v", err)
+		return report
+	}
+	if modulePath, err := readModulePath(worktreeDir); err == nil && modulePath != "" {
+		report.Module = modulePath
+	}
+	statsPath := filepath.Join(runDir, "xgo-stats.json")
+	xgoStatsArg := ""
+	if opts.XgoStatsSupported {
+		xgoStatsArg = statsPath
+	}
+	args := projectTestArgs(xgoStatsArg, worktreeDir, *p)
+	out, errOut, wallMs, runErr := runCommand(opts.RepoRoot, opts.XgoBinary, args...)
+	exitCode := commandExitCode(runErr)
+	outcome := parseTestOutcome(string(out), exitCode)
+	if runErr != nil && outcome.Status != "fail" {
+		outcome.Status = "fail"
+	}
+	report.Outcome = &outcome
+
+	if xgoStatsArg != "" {
+		if stats, err := readXgoStats(statsPath); err != nil {
+			if opts.Warn != nil {
+				opts.Warn("read xgo stats for project %s: %v", p.Name, err)
+			}
+		} else {
+			report.XgoStats = stats
+			report.PhasesMs.Prepare = int64Ptr(stats.PhasesMs.Prepare)
+			report.PhasesMs.Exec = int64Ptr(stats.PhasesMs.GoExec)
+			total := stats.PhasesMs.Prepare + stats.PhasesMs.GoExec
+			report.PhasesMs.Total = int64Ptr(total)
+		}
+	}
+	if report.PhasesMs.Total == nil {
+		report.PhasesMs.Total = int64Ptr(wallMs)
+	}
+	if runErr != nil {
+		report.Status = "error"
+		report.Error = commandError("test", runErr, errOut, out)
+		return report
+	}
+	if outcome.Status != "ok" {
+		report.Status = "error"
+		report.Error = fmt.Sprintf("test failed: %d package(s) failed", outcome.PackagesFailed)
+	}
 	return report
 }
 

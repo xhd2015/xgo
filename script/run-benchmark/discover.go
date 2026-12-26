@@ -11,6 +11,7 @@ import (
 )
 
 type Target struct {
+	Name          string
 	Module        string
 	ModuleDir     string
 	ModuleRel     string
@@ -19,6 +20,7 @@ type Target struct {
 	PackageArg    string
 	PackageImport string
 	Kind          string
+	Project       *Project
 }
 
 var benchmarkFuncRE = regexp.MustCompile(`(?m)^func\s+Benchmark\w*\s*\(`)

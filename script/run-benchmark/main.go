@@ -19,6 +19,7 @@ type cliOptions struct {
 	benchtime   string
 	count       int
 	compareWith string
+	projects    []string
 	targets     []string
 	help        bool
 }
@@ -36,6 +37,7 @@ Flags:
   --benchtime DURATION    go test -benchtime (default 1s)
   --count N               benchmark repetitions, median (default 3)
   --compare-with REF      compare with baseline tag, commit id, or PR (#401)
+  --project NAME          repeatable; predefined project: chi, cobra, echo, gin, pocketbase
   -h, --help              show this help
 
 Baseline worktrees are cached under tmp/benchmark/baseline/<sha>
@@ -127,6 +129,15 @@ func parseCLI(args []string) (*cliOptions, error) {
 				return nil, fmt.Errorf("--compare-with: requires a non-empty ref")
 			}
 			opts.compareWith = v
+		case "--project":
+			v, err := nextValue()
+			if err != nil {
+				return nil, err
+			}
+			if strings.TrimSpace(v) == "" {
+				return nil, fmt.Errorf("--project: requires a non-empty project name")
+			}
+			opts.projects = append(opts.projects, v)
 		default:
 			return nil, fmt.Errorf("unknown flag: %s", arg)
 		}
@@ -164,17 +175,16 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 		return fmt.Errorf("run-benchmark requires executing from xgo project root, current: %s", repoRoot)
 	}
 
-	targets, err := discoverTargets(repoRoot, opts.targets)
-	if err != nil {
-		return err
-	}
-
 	tmpRoot := filepath.Join(repoRoot, "tmp", "benchmark")
 	if err := os.MkdirAll(tmpRoot, 0755); err != nil {
 		return err
 	}
 	warnf := func(format string, args ...interface{}) {
 		fmt.Fprintf(stderr, "warning: "+format+"\n", args...)
+	}
+	targets, err := resolveTargetsWithProjects(repoRoot, opts, warnf)
+	if err != nil {
+		return err
 	}
 
 	currentBin := filepath.Join(tmpRoot, "bin", "xgo-current")
@@ -217,6 +227,10 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 		}
 		baselineTargets = make([]Target, len(targets))
 		for i, target := range targets {
+			if target.Kind == "project" {
+				baselineTargets[i] = target
+				continue
+			}
 			bt, err := overlayTargetToBaseline(repoRoot, baselineWorktree, target)
 			if err != nil {
 				return err

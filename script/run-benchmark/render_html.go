@@ -25,18 +25,22 @@ type htmlBenchRow struct {
 }
 
 type htmlTargetView struct {
-	Dir            string
-	Package        string
-	Status         string
-	Error          string
-	Compare        bool
-	BaselineStatus string
-	BaselineError  string
-	Phases         []htmlPhaseRow
-	Benchmarks     []htmlBenchRow
-	XgoStats       *XgoRunStats
-	CacheRows      []XgoCacheStats
-	StatsRows      []statsComparisonRow
+	Name            string
+	Kind            string
+	Dir             string
+	Package         string
+	Status          string
+	Error           string
+	Compare         bool
+	BaselineStatus  string
+	BaselineError   string
+	OutcomeCurrent  string
+	OutcomeBaseline string
+	Phases          []htmlPhaseRow
+	Benchmarks      []htmlBenchRow
+	XgoStats        *XgoRunStats
+	CacheRows       []XgoCacheStats
+	StatsRows       []statsComparisonRow
 }
 
 type htmlReportView struct {
@@ -64,11 +68,16 @@ func renderHTML(report *Report) ([]byte, error) {
 	}
 	for _, t := range report.Targets {
 		vt := htmlTargetView{
+			Name:     t.Name,
+			Kind:     t.Kind,
 			Dir:      t.Dir,
 			Package:  t.Package,
 			Status:   t.Status,
 			Error:    t.Error,
 			XgoStats: t.XgoStats,
+		}
+		if t.Outcome != nil {
+			vt.OutcomeCurrent = formatOutcome(t.Outcome)
 		}
 		if t.XgoStats != nil {
 			vt.CacheRows = t.XgoStats.Caches
@@ -79,12 +88,22 @@ func renderHTML(report *Report) ([]byte, error) {
 			vt.BaselineStatus = bt.Status
 			vt.BaselineError = bt.Error
 			vt.StatsRows = buildStatsComparison(t.XgoStats, bt.XgoStats)
+			if bt.Outcome != nil {
+				vt.OutcomeBaseline = formatOutcome(bt.Outcome)
+			}
 			vt.Phases = []htmlPhaseRow{
 				htmlPhase("prepare", t.PhasesMs.Prepare, bt.PhasesMs.Prepare),
-				htmlPhase("compile", t.PhasesMs.Compile, bt.PhasesMs.Compile),
-				htmlPhase("run", t.PhasesMs.Run, bt.PhasesMs.Run),
-				htmlPhase("total", t.PhasesMs.Total, bt.PhasesMs.Total),
 			}
+			if t.PhasesMs.Compile != nil || bt.PhasesMs.Compile != nil {
+				vt.Phases = append(vt.Phases, htmlPhase("compile", t.PhasesMs.Compile, bt.PhasesMs.Compile))
+			}
+			if t.PhasesMs.Run != nil || bt.PhasesMs.Run != nil {
+				vt.Phases = append(vt.Phases, htmlPhase("run", t.PhasesMs.Run, bt.PhasesMs.Run))
+			}
+			if t.PhasesMs.Exec != nil || bt.PhasesMs.Exec != nil {
+				vt.Phases = append(vt.Phases, htmlPhase("exec", t.PhasesMs.Exec, bt.PhasesMs.Exec))
+			}
+			vt.Phases = append(vt.Phases, htmlPhase("total", t.PhasesMs.Total, bt.PhasesMs.Total))
 			for _, b := range t.Benchmarks {
 				bb := findBaselineBenchmark(bt, b)
 				row := htmlBenchRow{
@@ -123,10 +142,17 @@ func renderHTML(report *Report) ([]byte, error) {
 		} else {
 			vt.Phases = []htmlPhaseRow{
 				htmlPhaseNoCompare("prepare", t.PhasesMs.Prepare),
-				htmlPhaseNoCompare("compile", t.PhasesMs.Compile),
-				htmlPhaseNoCompare("run", t.PhasesMs.Run),
-				htmlPhaseNoCompare("total", t.PhasesMs.Total),
 			}
+			if t.PhasesMs.Compile != nil {
+				vt.Phases = append(vt.Phases, htmlPhaseNoCompare("compile", t.PhasesMs.Compile))
+			}
+			if t.PhasesMs.Run != nil {
+				vt.Phases = append(vt.Phases, htmlPhaseNoCompare("run", t.PhasesMs.Run))
+			}
+			if t.PhasesMs.Exec != nil {
+				vt.Phases = append(vt.Phases, htmlPhaseNoCompare("exec", t.PhasesMs.Exec))
+			}
+			vt.Phases = append(vt.Phases, htmlPhaseNoCompare("total", t.PhasesMs.Total))
 			for _, b := range t.Benchmarks {
 				vt.Benchmarks = append(vt.Benchmarks, htmlBenchRow{
 					Name:          fmt.Sprintf("%s (%d samples)", b.Name, b.SampleCount),
@@ -151,6 +177,10 @@ func renderHTML(report *Report) ([]byte, error) {
 		return nil, err
 	}
 	return b.Bytes(), nil
+}
+
+func formatOutcome(outcome *TestOutcome) string {
+	return fmt.Sprintf("status=%s exitCode=%d packagesOK=%d packagesFailed=%d", outcome.Status, outcome.ExitCode, outcome.PackagesOK, outcome.PackagesFailed)
 }
 
 func htmlPhase(name string, cur, base *int64) htmlPhaseRow {
@@ -190,10 +220,16 @@ const benchmarkHTMLTemplateText = `<!doctype html>
   {{range .Targets}}
   <section class="section">
     <div class="target-head">
-      <div><h2>{{.Dir}}</h2><span class="hint">{{.Package}}</span></div>
+      <div><h2>{{if .Name}}{{.Name}} · {{end}}{{.Dir}}</h2><span class="hint">{{.Kind}} · {{.Package}}</span></div>
       <div><span class="badge {{if eq .Status "ok"}}good{{else}}bad{{end}}">{{.Status}}</span>{{if .Compare}} <span class="hint">baseline: {{.BaselineStatus}}{{if .BaselineError}} — {{.BaselineError}}{{end}}</span>{{end}}</div>
     </div>
     {{if .Error}}<p class="error">error: {{.Error}}</p>{{end}}
+    {{if .OutcomeCurrent}}
+    <div class="grid">
+      <div class="stat"><span class="k">outcome current</span><span class="v">{{.OutcomeCurrent}}</span></div>
+      {{if .OutcomeBaseline}}<div class="stat"><span class="k">outcome baseline</span><span class="v">{{.OutcomeBaseline}}</span></div>{{end}}
+    </div>
+    {{end}}
     <div class="table-wrap">
       <table>
         <thead><tr><th>Phase</th><th class="num">Current</th><th class="num">Baseline</th><th class="num">Delta</th></tr></thead>
