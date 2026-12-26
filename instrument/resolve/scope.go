@@ -66,6 +66,26 @@ type PkgRecorder struct {
 	NumVars int
 }
 
+// HasRefs reports whether the package has any recorded mock/var reference
+// that requires its AST to pick target functions or variables.
+func (c *PkgRecorder) HasRefs() bool {
+	if c == nil {
+		return false
+	}
+	if c.NumVars > 0 {
+		return true
+	}
+	for _, rec := range c.Names {
+		if rec == nil {
+			continue
+		}
+		if rec.HasMockRef || rec.HasVarTrap || len(rec.NamesHavingMock) > 0 {
+			return true
+		}
+	}
+	return false
+}
+
 func (c *PkgRecorder) GetOrInit(name string) *NameRecorder {
 	if c.Names == nil {
 		c.Names = make(map[string]*NameRecorder, 1)

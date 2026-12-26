@@ -388,6 +388,21 @@ func instrumentUserCode(goroot string, projectDir string, projectRoot string, go
 	}
 
 	logDebug("start instrumentVarTrap: len(mainPkgs)=%d", len(mainPkgs))
+	// Packages referenced by a mock or var trap must be parsed before
+	// TrapVariables looks for their target functions and variables.
+	var refDeferredPaths []string
+	for pkgPath, rec := range recorder.Pkgs {
+		if rec == nil || !rec.HasRefs() {
+			continue
+		}
+		if _, allow := config.CheckInstrument(pkgPath); !allow {
+			continue
+		}
+		refDeferredPaths = append(refDeferredPaths, pkgPath)
+	}
+	if len(refDeferredPaths) > 0 {
+		pkgs.ParseDeferredPaths(refDeferredPaths)
+	}
 	varsStart := time.Now()
 	err = instrument_var.TrapVariables(pkgs, &recorder)
 	if st != nil {
