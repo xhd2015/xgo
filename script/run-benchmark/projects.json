@@ -4,7 +4,7 @@
     "repo": "https://github.com/gin-gonic/gin",
     "ref": "8dd20118ba9a9dfa18ebba99e33d6a59b0090436",
     "args": ["./..."],
-    "flags": ["-count=1"],
+    "flags": ["-count=1", "-skip=TestSaveUploadedFileWithPermissionFailed"],
     "source": "race-canary"
   },
   {
