@@ -138,7 +138,7 @@ func resolveTargetsWithProjects(repoRoot string, opts *cliOptions, warnf func(fo
 			return nil, err
 		}
 		targets = append(targets, internal...)
-	} else if len(opts.projects) == 0 && !opts.runtimeTests {
+	} else if len(opts.projects) == 0 && !opts.runtimeTests && len(opts.privateProjectDirs) == 0 {
 		internal, err := discoverTargets(repoRoot, nil)
 		if err != nil {
 			return nil, err

@@ -237,6 +237,29 @@ func ensurePrivateReportPath(repoRoot string, outFile string) error {
 	return fmt.Errorf("report path %s is not gitignored; private project reports must be written under perf/local/ or outside the repository", rel)
 }
 
+func sanitizePrivateStats(stats *XgoRunStats, moduleDir string) {
+	if stats == nil {
+		return
+	}
+	stats.ProjectDir = ""
+	stats.MainModule = ""
+	stats.GOROOT = ""
+	stats.Args = nil
+	if moduleDir != "" {
+		clean := moduleDir + string(filepath.Separator)
+		for i := range stats.Caches {
+			if strings.Contains(stats.Caches[i].Path, moduleDir) || strings.Contains(stats.Caches[i].Path, clean) {
+				stats.Caches[i].Path = ""
+			}
+		}
+	}
+	for i := range stats.Caches {
+		if stats.Caches[i].Name == "project-xgo-gen" {
+			stats.Caches[i].Path = ""
+		}
+	}
+}
+
 func redactPrivateBenchmarks(benchmarks []BenchmarkReport) {
 	for i := range benchmarks {
 		orig := benchmarks[i].FullName
@@ -292,6 +315,7 @@ func executePrivateTarget(opts targetRunOptions) TargetReport {
 	report.Outcome = &outcome
 	if opts.XgoStatsSupported {
 		if stats, err := readXgoStats(statsPath); err == nil {
+			sanitizePrivateStats(stats, target.ModuleDir)
 			report.XgoStats = stats
 			report.PhasesMs.Prepare = int64Ptr(stats.PhasesMs.Prepare)
 			report.PhasesMs.Exec = int64Ptr(stats.PhasesMs.GoExec)
