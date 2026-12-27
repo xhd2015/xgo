@@ -46,6 +46,8 @@ func renderText(report *Report) []byte {
 		baseTarget := findBaselineTarget(report.Baseline, target)
 		if target.Kind == "project" {
 			fmt.Fprintf(&b, "\nTARGET %s project (%s, %s)\n", target.Name, target.Dir, target.Package)
+		} else if target.Kind == "private" {
+			fmt.Fprintf(&b, "\nTARGET %s private (%s)\n", target.Name, target.Package)
 		} else {
 			fmt.Fprintf(&b, "\nTARGET %s (%s)\n", target.Dir, target.Package)
 		}

@@ -171,6 +171,70 @@ func findBenchmarkPackages(moduleDir string) ([]string, error) {
 	return dirs, nil
 }
 
+func findBenchmarkPackagesScoped(moduleDir string, args []string) ([]string, error) {
+	if len(args) == 0 {
+		return findBenchmarkPackages(moduleDir)
+	}
+	found := map[string]bool{}
+	for _, arg := range args {
+		arg = strings.TrimSpace(arg)
+		if arg == "" || strings.HasPrefix(arg, "-") {
+			continue
+		}
+		pattern := strings.TrimPrefix(filepath.ToSlash(arg), "./")
+		if pattern == "." || pattern == "" {
+			ok, err := dirHasBenchmark(moduleDir)
+			if err != nil {
+				return nil, err
+			}
+			if ok {
+				found["."] = true
+			}
+			continue
+		}
+		if strings.HasSuffix(pattern, "/...") || pattern == "..." {
+			rootRel := strings.TrimSuffix(pattern, "/...")
+			if rootRel == "..." {
+				rootRel = ""
+			}
+			rootDir := filepath.Join(moduleDir, filepath.FromSlash(rootRel))
+			sub, err := findBenchmarkPackages(rootDir)
+			if err != nil {
+				return nil, err
+			}
+			for _, rel := range sub {
+				joined := rel
+				if rootRel != "" {
+					if rel == "." {
+						joined = rootRel
+					} else {
+						joined = rootRel + "/" + rel
+					}
+				}
+				found[joined] = true
+			}
+			continue
+		}
+		dir := filepath.Join(moduleDir, filepath.FromSlash(pattern))
+		ok, err := dirHasBenchmark(dir)
+		if err != nil {
+			return nil, err
+		}
+		if ok {
+			found[pattern] = true
+		}
+	}
+	if len(found) == 0 {
+		return nil, nil
+	}
+	dirs := make([]string, 0, len(found))
+	for dir := range found {
+		dirs = append(dirs, dir)
+	}
+	sort.Strings(dirs)
+	return dirs, nil
+}
+
 func executeModuleTarget(opts targetRunOptions) TargetReport {
 	target := opts.Target
 	report := TargetReport{
@@ -281,11 +345,11 @@ func hasTimeoutFlag(flags []string) bool {
 }
 
 func runModuleBenchmarks(opts targetRunOptions, target Target, runDir string, env []string, report *TargetReport) error {
-	return runBenchmarkPackages(opts, target.ModuleDir, target.Flags, env, runDir, report)
+	return runBenchmarkPackages(opts, target.ModuleDir, target.Args, target.Flags, env, runDir, report)
 }
 
-func runBenchmarkPackages(opts targetRunOptions, moduleDir string, flags []string, env []string, runDir string, report *TargetReport) error {
-	pkgs, err := findBenchmarkPackages(moduleDir)
+func runBenchmarkPackages(opts targetRunOptions, moduleDir string, args []string, flags []string, env []string, runDir string, report *TargetReport) error {
+	pkgs, err := findBenchmarkPackagesScoped(moduleDir, args)
 	if err != nil {
 		return fmt.Errorf("find benchmark packages: %w", err)
 	}

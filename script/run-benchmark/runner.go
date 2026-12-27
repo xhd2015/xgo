@@ -24,6 +24,7 @@ type targetRunOptions struct {
 	RuntimeBench            bool
 	RuntimeBenchIncludeRace bool
 	ProjectBench            bool
+	PrivateDetails          bool
 	Warn                    func(format string, args ...interface{})
 }
 
@@ -67,6 +68,9 @@ func executeTarget(opts targetRunOptions) TargetReport {
 	}
 	if opts.Target.Kind == "module" {
 		return executeModuleTarget(opts)
+	}
+	if opts.Target.Kind == "private" {
+		return executePrivateTarget(opts)
 	}
 	report := TargetReport{
 		Name:       opts.Target.Name,
@@ -209,7 +213,7 @@ func executeProjectTarget(opts targetRunOptions) TargetReport {
 		return report
 	}
 	if opts.ProjectBench && (!flagsContainRace(p.Flags) || opts.RuntimeBenchIncludeRace) {
-		if err := runBenchmarkPackages(opts, worktreeDir, p.Flags, os.Environ(), runDir, &report); err != nil {
+		if err := runBenchmarkPackages(opts, worktreeDir, p.Args, p.Flags, os.Environ(), runDir, &report); err != nil {
 			report.Status = "error"
 			report.Error = err.Error()
 		}
