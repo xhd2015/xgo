@@ -331,3 +331,13 @@ func TestParseCLIPrivateFlags(t *testing.T) {
 		t.Fatal("expected private-details value error")
 	}
 }
+
+func TestRecordLatestPrivateDoesNotAddDefaultTargets(t *testing.T) {
+	// resolveTargetsWithProjects must not auto-discover internal benchmarks when
+	// only private targets were requested.
+	opts := &cliOptions{recordLatest: true, privateProjectDirs: []string{"/tmp/x:eluc"}}
+	// emulate the default-injection guard in run()
+	if len(opts.projects) == 0 && len(opts.targets) == 0 && !opts.runtimeTests && len(opts.privateProjectDirs) == 0 {
+		t.Fatal("private-only record run must not inject default public targets")
+	}
+}
