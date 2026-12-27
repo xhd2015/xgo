@@ -332,7 +332,7 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 
 	resolveOpts := *opts
 	if opts.recordLatest {
-		if len(resolveOpts.projects) == 0 && len(resolveOpts.targets) == 0 && !resolveOpts.runtimeTests {
+		if len(resolveOpts.projects) == 0 && len(resolveOpts.targets) == 0 && !resolveOpts.runtimeTests && len(resolveOpts.privateProjectDirs) == 0 {
 			resolveOpts.projects = append([]string(nil), defaultRecordProjects...)
 			resolveOpts.targets = []string{defaultRecordInternalTarget}
 		}
