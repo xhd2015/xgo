@@ -11,6 +11,10 @@ Recorded with `script/run-benchmark` so every version carries its own perf data.
   `--compare-baseline perf/baseline/pre401.json`.
 - `perf/baseline/pre401-all.json` — same before-state covering the full runtime/test corpus plus
   the 4 predefined projects (gin/chi/echo/cobra) and their Benchmark ns/op suites.
+- `perf/baseline/pre401-private-bb7089.json` — redacted before-state of a large private local
+  project (origin-derived alias `private-bb7089`; no path/module/origin/benchmark names). Compare
+  it locally with `--private-project-dir /path/to/repo` (default alias must resolve to
+  `private-bb7089`) and `--compare-baseline perf/baseline/pre401-private-bb7089.json`.
 
 Each snapshot stores:
 

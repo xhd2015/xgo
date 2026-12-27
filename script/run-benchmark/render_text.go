@@ -198,6 +198,13 @@ func findBaselineTarget(baseline *BaselineReport, target TargetReport) *TargetRe
 	}
 	for i := range baseline.Targets {
 		bt := &baseline.Targets[i]
+		if bt.Name != "" && target.Name != "" && bt.Name == target.Name &&
+			(bt.Kind == "" || target.Kind == "" || bt.Kind == target.Kind) {
+			return bt
+		}
+	}
+	for i := range baseline.Targets {
+		bt := &baseline.Targets[i]
 		if bt.Package == target.Package && bt.Dir == target.Dir {
 			return bt
 		}
