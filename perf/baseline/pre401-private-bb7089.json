@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "kind": "xgo-perf-baseline",
+  "version": "pre401-private-bb7089",
+  "xgo": {
+    "version": "1.2.9",
+    "revision": "9859e1a49c5ed329aaef0a3f09bf3a95ff5a379b+1",
+    "number": 676
+  },
+  "commit": "c5783ea4f09bda534c349efcadeb223be582c699",
+  "commitSubject": "fix: checkout fork PR head in check-merge and emit full go directive (#410)",
+  "dirty": false,
+  "note": "pre-#401 baseline for a private local project (args scoped to one package, tests skipped with -run=^$, benchmarks only); upstream c5783ea plus PR #417 tooling; origin-derived alias private-bb7089; measured warm on linux/arm64.",
+  "env": {
+    "goVersion": "go1.25.14",
+    "goos": "linux",
+    "goarch": "arm64",
+    "cpus": 10
+  },
+  "runs": 1,
+  "selection": "median",
+  "targets": [
+    {
+      "name": "private/private-bb7089",
+      "kind": "private",
+      "dir": "private/private-bb7089",
+      "package": "",
+      "mode": "xgo",
+      "status": "ok",
+      "private": true,
+      "outcome": {
+        "exitCode": 0,
+        "status": "ok",
+        "packagesOK": 1,
+        "packagesFailed": 0
+      },
+      "phasesMs": {
+        "prepare": 25340,
+        "compile": null,
+        "run": null,
+        "exec": 11420,
+        "total": 36760
+      },
+      "benchPhasesMs": {
+        "prepare": 24987,
+        "compile": 10918,
+        "run": 2206,
+        "total": 38111
+      },
+      "benchmarks": [
+        {
+          "name": "bench-12be9c0d",
+          "fullName": "bench-12be9c0d",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 23085057,
+          "bytesPerOp": 7301608,
+          "allocsPerOp": 440073,
+          "samples": [
+            {
+              "iterations": 5,
+              "nsPerOp": 23085057,
+              "bytesPerOp": 7301608,
+              "allocsPerOp": 440073
+            }
+          ]
+        },
+        {
+          "name": "bench-623d0e15",
+          "fullName": "bench-623d0e15",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 5158399,
+          "bytesPerOp": 1822585,
+          "allocsPerOp": 105295,
+          "samples": [
+            {
+              "iterations": 20,
+              "nsPerOp": 5158399,
+              "bytesPerOp": 1822585,
+              "allocsPerOp": 105295
+            }
+          ]
+        },
+        {
+          "name": "bench-77421427",
+          "fullName": "bench-77421427",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 143201823,
+          "bytesPerOp": 34563760,
+          "allocsPerOp": 2106651,
+          "samples": [
+            {
+              "iterations": 1,
+              "nsPerOp": 143201823,
+              "bytesPerOp": 34563760,
+              "allocsPerOp": 2106651
+            }
+          ]
+        },
+        {
+          "name": "bench-7fdb2b6c",
+          "fullName": "bench-7fdb2b6c",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 47811,
+          "bytesPerOp": 13960,
+          "allocsPerOp": 704,
+          "samples": [
+            {
+              "iterations": 2538,
+              "nsPerOp": 47811,
+              "bytesPerOp": 13960,
+              "allocsPerOp": 704
+            }
+          ]
+        },
+        {
+          "name": "bench-b8cb63e3",
+          "fullName": "bench-b8cb63e3",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 822020,
+          "bytesPerOp": 384782,
+          "allocsPerOp": 18524,
+          "samples": [
+            {
+              "iterations": 128,
+              "nsPerOp": 822020,
+              "bytesPerOp": 384782,
+              "allocsPerOp": 18524
+            }
+          ]
+        },
+        {
+          "name": "bench-babd0e77",
+          "fullName": "bench-babd0e77",
+          "gomaxprocs": 10,
+          "sampleCount": 1,
+          "nsPerOp": 50035236,
+          "bytesPerOp": 17093924,
+          "allocsPerOp": 1072016,
+          "samples": [
+            {
+              "iterations": 2,
+              "nsPerOp": 50035236,
+              "bytesPerOp": 17093924,
+              "allocsPerOp": 1072016
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "packages": {
+          "loaded": 637,
+          "main": 118,
+          "initial": 134,
+          "depOnly": 503,
+          "xgo": 13,
+          "allowInstrument": 554,
+          "traversedMain": 118,
+          "extraMain": 0,
+          "extraPkgs": 7,
+          "recordedPkgs": 2,
+          "modeNone": 430,
+          "modeExported": 0,
+          "modeAll": 126
+        },
+        "files": {
+          "scanned": 6532,
+          "parsed": 6529,
+          "parseErrors": 0,
+          "tooLarge": 3,
+          "testFilesSkipped": 1736,
+          "withEdits": 1553,
+          "rewritten": 1553,
+          "edits": 43647,
+          "inserts": 43480,
+          "replaces": 112,
+          "deletes": 55,
+          "originalBytes": 14870509,
+          "rewrittenBytes": 25137855,
+          "trapFuncs": 14954,
+          "trapVars": 566,
+          "extraFiles": 144,
+          "extraFuncs": 2298,
+          "extraInterfaces": 64
+        },
+        "overlay": {
+          "entries": 1553,
+          "replacements": 1553,
+          "compilerExtraPkgs": 7,
+          "compilerExtraFiles": 144
+        },
+        "runtime": {
+          "runtimeLinked": true,
+          "runtimePackages": 8,
+          "hasTrapInterceptorRef": false,
+          "needTrapAll": false
+        }
+      }
+    }
+  ]
+}
