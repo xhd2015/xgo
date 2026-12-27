@@ -8,7 +8,10 @@ name: Check Merge
 
 on:
   pull_request:
-    branches: [ "master" ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
 
 jobs:
 
@@ -60,5 +63,6 @@ jobs:
           fi
       
     - name: Check If Can Merge Into Master Without Intermediate Commit
+      if: github.base_ref == 'master'
       run: go run ./script/github-actions check-merge
       continue-on-error: true
