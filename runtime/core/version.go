@@ -10,8 +10,8 @@ import (
 // from when running
 // `go run ./script/generate runtime/core/version.go`
 const VERSION = "1.2.2"
-const REVISION = "9859e1a49c5ed329aaef0a3f09bf3a95ff5a379b+1"
-const NUMBER = 676
+const REVISION = "2f63fd5eb7a7434710512cb98012e7d176c07ff1+1"
+const NUMBER = 677
 
 // these fields will be filled by compiler when xgo builds with xgo/runtime
 // see CORE_VERSION in cmd/xgo/version.go
