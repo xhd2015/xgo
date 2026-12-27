@@ -28,6 +28,10 @@ type cliOptions struct {
 	runtimeBenchSet         bool
 	runtimeBenchIncludeRace bool
 	projectBench            bool
+	privateProjectDirs      []string
+	privateProjectArgs      string
+	privateProjectFlags     string
+	privateDetails          bool
 	allowFailed             bool
 	projects                []string
 	targets                 []string
@@ -54,6 +58,10 @@ Flags:
   --runtime-test-filter REGEX  only modules whose dir matches REGEX
   --runtime-bench[=BOOL]  run module Benchmark functions when present (default true)
   --project-bench[=BOOL]  run project Benchmark functions when present (default true)
+  --private-project-dir DIR[:NAME]  repeatable; private local project (path never disclosed)
+  --private-project-args ARGS       test args for private targets (default ./...)
+  --private-project-flags FLAGS     extra xgo test flags for private targets
+  --private-details       keep private benchmark names/module (local report only)
   --runtime-bench-include-race  also benchmark modules using -race
   --allow-failed          allow recording a snapshot when targets fail
   --project NAME          repeatable; predefined project: chi, cobra, echo, gin, pocketbase
@@ -223,6 +231,32 @@ func parseCLI(args []string) (*cliOptions, error) {
 				return nil, fmt.Errorf("--runtime-bench-include-race does not take a value")
 			}
 			opts.runtimeBenchIncludeRace = true
+		case "--private-project-dir":
+			v, err := nextValue()
+			if err != nil {
+				return nil, err
+			}
+			if strings.TrimSpace(v) == "" {
+				return nil, fmt.Errorf("--private-project-dir: requires DIR[:NAME]")
+			}
+			opts.privateProjectDirs = append(opts.privateProjectDirs, v)
+		case "--private-project-args":
+			v, err := nextValue()
+			if err != nil {
+				return nil, err
+			}
+			opts.privateProjectArgs = v
+		case "--private-project-flags":
+			v, err := nextValue()
+			if err != nil {
+				return nil, err
+			}
+			opts.privateProjectFlags = v
+		case "--private-details":
+			if hasEq {
+				return nil, fmt.Errorf("--private-details does not take a value")
+			}
+			opts.privateDetails = true
 		case "--allow-failed":
 			if hasEq {
 				return nil, fmt.Errorf("--allow-failed does not take a value")
@@ -298,7 +332,7 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 
 	resolveOpts := *opts
 	if opts.recordLatest {
-		if len(resolveOpts.projects) == 0 && len(resolveOpts.targets) == 0 && !resolveOpts.runtimeTests {
+		if len(resolveOpts.projects) == 0 && len(resolveOpts.targets) == 0 && !resolveOpts.runtimeTests && len(resolveOpts.privateProjectDirs) == 0 {
 			resolveOpts.projects = append([]string(nil), defaultRecordProjects...)
 			resolveOpts.targets = []string{defaultRecordInternalTarget}
 		}
@@ -307,11 +341,23 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 	if err != nil {
 		return err
 	}
+	if hasPrivateTarget(targets) && opts.outSet {
+		if err := ensurePrivateReportPath(repoRoot, opts.outFile); err != nil {
+			return err
+		}
+	}
 
 	var baselineSnapshot *PerfSnapshot
 	var baselineSnapshotPath string
 	if opts.compareBaseline != "" {
-		baselineSnapshotPath, err = resolveBaselineSnapshotPath(repoRoot, opts.compareBaseline)
+		baselineRef := opts.compareBaseline
+		if baselineRef == snapshotVersionLatest && hasPrivateTarget(targets) {
+			localLatest := filepath.Join(repoRoot, filepath.FromSlash(privateLatestRelPath))
+			if fileExists(localLatest) {
+				baselineRef = localLatest
+			}
+		}
+		baselineSnapshotPath, err = resolveBaselineSnapshotPath(repoRoot, baselineRef)
 		if err != nil {
 			return err
 		}
@@ -426,6 +472,7 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 			RuntimeBench:            opts.runtimeBench,
 			RuntimeBenchIncludeRace: opts.runtimeBenchIncludeRace,
 			ProjectBench:            opts.projectBench,
+			PrivateDetails:          opts.privateDetails,
 			Warn:                    warnf,
 		})
 		report.Targets = append(report.Targets, tr)
@@ -508,6 +555,7 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 				RuntimeBench:            opts.runtimeBench,
 				RuntimeBenchIncludeRace: opts.runtimeBenchIncludeRace,
 				ProjectBench:            opts.projectBench,
+				PrivateDetails:          opts.privateDetails,
 				Warn:                    warnf,
 			})
 			baselineReport.Targets = append(baselineReport.Targets, tr)

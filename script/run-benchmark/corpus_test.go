@@ -335,3 +335,17 @@ func TestParseCLIProjectBench(t *testing.T) {
 		t.Fatal("expected invalid bool error")
 	}
 }
+
+func TestFilterBenchmarkNoiseLines(t *testing.T) {
+	in := "BenchmarkCodeCheckoutHeads/git-10 \tInitialized empty Git repository in /tmp/x\n" +
+		"BenchmarkCodeCheckoutHeads/git-10 100 1234.5 ns/op\n" +
+		"PASS\n"
+	out := filterBenchmarkNoiseLines(in)
+	if strings.Contains(out, "Initialized empty") {
+		t.Fatalf("noise kept: %q", out)
+	}
+	samples, err := parseBenchmarkOutput(out)
+	if err != nil || len(samples) != 1 || samples[0].Name != "BenchmarkCodeCheckoutHeads/git" {
+		t.Fatalf("samples=%+v err=%v", samples, err)
+	}
+}

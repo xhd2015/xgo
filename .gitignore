@@ -50,3 +50,6 @@ cover.out
 /*.md
 *.gz
 *.log
+
+# local/private perf snapshots and reports (never commit)
+/perf/local/

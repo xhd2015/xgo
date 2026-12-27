@@ -88,6 +88,7 @@ type TargetReport struct {
 	Mode          string            `json:"mode,omitempty"`
 	Status        string            `json:"status"`
 	BuildOnly     bool              `json:"buildOnly,omitempty"`
+	Private       bool              `json:"private,omitempty"`
 	Error         string            `json:"error,omitempty"`
 	PhasesMs      PhasesMs          `json:"phasesMs"`
 	BenchPhasesMs *PhasesMs         `json:"benchPhasesMs,omitempty"`
