@@ -1,7 +1,6 @@
 package main
 
 import (
-	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -115,42 +114,12 @@ func TestExecuteModuleTargetWithBenchmark(t *testing.T) {
 	mustWrite(t, filepath.Join(modDir, "svc.go"), "package trap_bench\n")
 	mustWrite(t, filepath.Join(modDir, "bench_test.go"), "package trap_bench\n\nfunc BenchmarkFake(b *testing.B) {}\n")
 
-	fakeXgo := filepath.Join(repo, "fake-xgo")
-	mustWrite(t, fakeXgo, `#!/bin/sh
-stats=""
-out=""
-prev=""
-for arg in "$@"; do
-  if [ "$prev" = "--xgo-stats" ]; then stats="$arg"; fi
-  if [ "$prev" = "-o" ]; then out="$arg"; fi
-  prev="$arg"
-done
-write_stats() {
-cat > "$stats" <<'JSON'
-{"schemaVersion":1,"kind":"xgo-run-stats","status":"ok","phasesMs":{"prepare":40,"goExec":60},"packages":{"loaded":5},"files":{"scanned":7,"rewritten":1,"edits":2,"trapFuncs":1},"overlay":{"entries":1},"caches":[]}
-JSON
-}
-compile=0
-for arg in "$@"; do
-  if [ "$arg" = "-c" ]; then compile=1; fi
-done
-if [ "$compile" = "1" ]; then
-  write_stats
-  cat > "$out" <<'SH'
-#!/bin/sh
-echo "BenchmarkFake-10 100 120.5 ns/op"
-echo "BenchmarkFake-10 100 118.5 ns/op"
-SH
-  chmod +x "$out"
-  exit 0
-fi
-write_stats
-echo "ok  	example.com/trap_bench	0.01s"
-exit 0
-`)
-	if err := os.Chmod(fakeXgo, 0755); err != nil {
-		t.Fatal(err)
-	}
+	useFakeXgo(t, fakeXgoOptions{
+		StatsFile:   `{"schemaVersion":1,"kind":"xgo-run-stats","status":"ok","phasesMs":{"prepare":40,"goExec":60},"packages":{"loaded":5},"files":{"scanned":7,"rewritten":1,"edits":2,"trapFuncs":1},"overlay":{"entries":1},"caches":[]}`,
+		Stdout:      "ok  \texample.com/trap_bench\t0.01s\n",
+		BenchStdout: "BenchmarkFake-10 100 120.5 ns/op\nBenchmarkFake-10 100 118.5 ns/op\n",
+	})
+	fakeXgo := writeFakeCommand(t, repo, "fake-xgo")
 	target := Target{
 		Name:      "runtime/test/trap/trap_bench",
 		Module:    "example.com/trap_bench",
@@ -224,24 +193,10 @@ func TestExecuteModuleTargetSkipPlainBuildOnly(t *testing.T) {
 	}
 
 	// build-only module uses -c -o <dir>
-	fakeXgo := filepath.Join(repo, "fake-xgo")
-	mustWrite(t, fakeXgo, `#!/bin/sh
-stats=""
-out=""
-prev=""
-for arg in "$@"; do
-  if [ "$prev" = "--xgo-stats" ]; then stats="$arg"; fi
-  if [ "$prev" = "-o" ]; then out="$arg"; fi
-  prev="$arg"
-done
-cat > "$stats" <<'JSON'
-{"schemaVersion":1,"kind":"xgo-run-stats","status":"ok","phasesMs":{"prepare":10,"goExec":20},"packages":{"loaded":1},"files":{"scanned":1},"overlay":{},"caches":[]}
-JSON
-exit 0
-`)
-	if err := os.Chmod(fakeXgo, 0755); err != nil {
-		t.Fatal(err)
-	}
+	useFakeXgo(t, fakeXgoOptions{
+		StatsFile: `{"schemaVersion":1,"kind":"xgo-run-stats","status":"ok","phasesMs":{"prepare":10,"goExec":20},"packages":{"loaded":1},"files":{"scanned":1},"overlay":{},"caches":[]}`,
+	})
+	fakeXgo := writeFakeCommand(t, repo, "fake-xgo")
 	buildTarget := Target{Name: "runtime/test/build", ModuleDir: modDir, ModuleRel: "runtime/test/build", Kind: "module", Args: []string{"./..."}, BuildOnly: true, Env: []string{"GOOS=windows"}}
 	built := executeTarget(targetRunOptions{RepoRoot: repo, TmpRoot: t.TempDir(), RunLabel: "current", XgoBinary: fakeXgo, XgoStatsSupported: true, Target: buildTarget})
 	if built.Status != "ok" || built.Outcome != nil {

@@ -15,11 +15,8 @@ func TestRunCompareWithPRResolutionFakeGh(t *testing.T) {
 	_ = shaA
 	// point origin/HEAD PR ref at HEAD so git fallback could resolve; but fake gh wins.
 	fakeBin := t.TempDir()
-	gh := filepath.Join(fakeBin, "gh")
-	mustWrite(t, gh, "#!/bin/sh\nprintf '{\"mergeCommit\":null,\"headRefOid\":\""+shaB+"\"}'\n")
-	if err := os.Chmod(gh, 0755); err != nil {
-		t.Fatal(err)
-	}
+	useFakeGH(t, `{"mergeCommit":null,"headRefOid":"`+shaB+`"}`, 0)
+	_ = writeFakeCommand(t, fakeBin, "gh")
 	oldPath := os.Getenv("PATH")
 	t.Setenv("PATH", fakeBin+string(os.PathListSeparator)+oldPath)
 	old, _ := os.Getwd()
@@ -189,11 +186,8 @@ func TestRunTrustedZeroTargetDoesNotBuildOrWriteStdout(t *testing.T) {
 
 func TestExecuteTargetCompileFailureStillReturnsReport(t *testing.T) {
 	repo := initTestRepo(t)
-	fakeXgo := filepath.Join(repo, "fake-xgo.sh")
-	mustWrite(t, fakeXgo, "#!/bin/sh\necho compile failed >&2\nexit 2\n")
-	if err := os.Chmod(fakeXgo, 0755); err != nil {
-		t.Fatal(err)
-	}
+	useFakeXgo(t, fakeXgoOptions{Stderr: "compile failed\n", Exit: 2})
+	fakeXgo := writeFakeCommand(t, repo, "fake-xgo")
 	targetDir := filepath.Join(repo, "runtime", "test", "bench")
 	mustMkdir(t, targetDir)
 	mustWrite(t, filepath.Join(targetDir, "go.mod"), "module example.com/bench\n")

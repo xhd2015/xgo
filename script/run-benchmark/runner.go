@@ -88,7 +88,7 @@ func executeTarget(opts targetRunOptions) TargetReport {
 		return report
 	}
 	statsPath := filepath.Join(runDir, "xgo-stats.json")
-	binPath := filepath.Join(runDir, "bench.test")
+	binPath := filepath.Join(runDir, executableName("bench.test"))
 	xgoStatsArg := ""
 	if opts.XgoStatsSupported {
 		xgoStatsArg = statsPath
