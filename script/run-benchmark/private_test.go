@@ -341,3 +341,13 @@ func TestRecordLatestPrivateDoesNotAddDefaultTargets(t *testing.T) {
 		t.Fatal("private-only record run must not inject default public targets")
 	}
 }
+
+func TestFindBaselineTargetMatchesPrivateByName(t *testing.T) {
+	base := &BaselineReport{Targets: []TargetReport{{
+		Name: "private/private-bb7089", Kind: "private", Dir: "private/private-bb7089", Package: "",
+	}}}
+	cur := TargetReport{Name: "private/private-bb7089", Kind: "private", Dir: "private/private-bb7089", Package: "./server"}
+	if got := findBaselineTarget(base, cur); got == nil {
+		t.Fatal("baseline target not matched by name when package field is redacted")
+	}
+}
