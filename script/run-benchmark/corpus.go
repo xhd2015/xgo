@@ -372,7 +372,7 @@ func runBenchmarkPackages(opts targetRunOptions, moduleDir string, args []string
 			return err
 		}
 		statsPath := filepath.Join(pkgWork, "xgo-stats.json")
-		binPath := filepath.Join(pkgWork, "bench.test")
+		binPath := filepath.Join(pkgWork, executableName("bench.test"))
 		compileArgs := []string{"test", "--xgo-stats", statsPath, "--project-dir", moduleDir}
 		compileArgs = append(compileArgs, flags...)
 		compileArgs = append(compileArgs, "-c", "-o", binPath, pkgArg)
