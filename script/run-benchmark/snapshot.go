@@ -54,6 +54,7 @@ type SnapshotTarget struct {
 	Mode          string            `json:"mode,omitempty"`
 	Status        string            `json:"status,omitempty"`
 	BuildOnly     bool              `json:"buildOnly,omitempty"`
+	Private       bool              `json:"private,omitempty"`
 	Error         string            `json:"error,omitempty"`
 	Project       *SnapshotProject  `json:"project,omitempty"`
 	Outcome       *TestOutcome      `json:"outcome,omitempty"`
@@ -179,6 +180,7 @@ func buildSnapshot(report *Report, meta snapshotMeta) *PerfSnapshot {
 			Mode:          target.Mode,
 			Status:        target.Status,
 			BuildOnly:     target.BuildOnly,
+			Private:       target.Private,
 			Error:         target.Error,
 			Module:        target.Module,
 			Dir:           target.Dir,
@@ -233,6 +235,7 @@ func (s *PerfSnapshot) baselineTargets() []TargetReport {
 			Mode:          st.Mode,
 			Status:        status,
 			BuildOnly:     st.BuildOnly,
+			Private:       st.Private,
 			Error:         st.Error,
 			PhasesMs:      st.PhasesMs,
 			BenchPhasesMs: st.BenchPhasesMs,
@@ -359,9 +362,14 @@ func gitSnapshotMeta(repoRoot string) (commit string, subject string, dirty bool
 // previous latest.json exists it becomes the parent of the new snapshot.
 func recordLatestSnapshot(repoRoot string, report *Report) (path string, parent *PerfSnapshot, err error) {
 	latestPath := snapshotLatestPath(repoRoot)
+	archiveDir := filepath.Join(repoRoot, filepath.FromSlash(snapshotBaselineDirRel))
+	if hasPrivateTargetReports(report.Targets) {
+		latestPath = filepath.Join(repoRoot, filepath.FromSlash(privateLatestRelPath))
+		archiveDir = filepath.Join(repoRoot, filepath.FromSlash(privateBaselineDirRel))
+	}
 	if existing, readErr := readSnapshot(latestPath); readErr == nil {
 		parent = existing
-	} else if archived, _, archiveErr := latestArchivedSnapshot(repoRoot); archiveErr == nil {
+	} else if archived, _, archiveErr := latestArchivedSnapshotIn(archiveDir); archiveErr == nil {
 		parent = archived
 	}
 	commit, subject, dirty := gitSnapshotMeta(repoRoot)
@@ -390,7 +398,10 @@ func recordLatestSnapshot(repoRoot string, report *Report) (path string, parent 
 
 // latestArchivedSnapshot returns the newest archived baseline snapshot, if any.
 func latestArchivedSnapshot(repoRoot string) (*PerfSnapshot, string, error) {
-	dir := filepath.Join(repoRoot, filepath.FromSlash(snapshotBaselineDirRel))
+	return latestArchivedSnapshotIn(filepath.Join(repoRoot, filepath.FromSlash(snapshotBaselineDirRel)))
+}
+
+func latestArchivedSnapshotIn(dir string) (*PerfSnapshot, string, error) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return nil, "", err
@@ -403,11 +414,11 @@ func latestArchivedSnapshot(repoRoot string) (*PerfSnapshot, string, error) {
 		names = append(names, strings.TrimSuffix(entry.Name(), ".json"))
 	}
 	if len(names) == 0 {
-		return nil, "", fmt.Errorf("no archived baseline snapshots under %s", snapshotBaselineDirRel)
+		return nil, "", fmt.Errorf("no archived baseline snapshots under %s", dir)
 	}
 	sortVersionNamesDesc(names)
 	for _, name := range names {
-		path := snapshotBaselinePath(repoRoot, name)
+		path := filepath.Join(dir, name+".json")
 		snapshot, err := readSnapshot(path)
 		if err != nil {
 			continue
@@ -417,7 +428,7 @@ func latestArchivedSnapshot(repoRoot string) (*PerfSnapshot, string, error) {
 		}
 		return snapshot, path, nil
 	}
-	return nil, "", fmt.Errorf("no readable baseline snapshots under %s", snapshotBaselineDirRel)
+	return nil, "", fmt.Errorf("no readable baseline snapshots under %s", dir)
 }
 
 // sortVersionNamesDesc sorts version-like names descending: v1.10.0 before v1.9.0.
@@ -457,11 +468,22 @@ func finalizeLatest(repoRoot string, version string) (string, error) {
 		return "", fmt.Errorf("--finalize-latest: invalid version %q", version)
 	}
 	latestPath := snapshotLatestPath(repoRoot)
+	destDir := filepath.Dir(snapshotBaselinePath(repoRoot, version))
+	if _, statErr := os.Stat(latestPath); os.IsNotExist(statErr) {
+		localLatest := filepath.Join(repoRoot, filepath.FromSlash(privateLatestRelPath))
+		if _, localErr := os.Stat(localLatest); localErr == nil {
+			latestPath = localLatest
+			destDir = filepath.Join(repoRoot, filepath.FromSlash(privateBaselineDirRel))
+		}
+	}
 	snapshot, err := readSnapshot(latestPath)
 	if err != nil {
 		return "", err
 	}
 	dest := snapshotBaselinePath(repoRoot, version)
+	if destDir != filepath.Dir(dest) {
+		dest = filepath.Join(destDir, version+".json")
+	}
 	if _, statErr := os.Stat(dest); statErr == nil {
 		return "", fmt.Errorf("baseline snapshot %s already exists", filepath.ToSlash(filepath.Join(snapshotBaselineDirRel, version+".json")))
 	}

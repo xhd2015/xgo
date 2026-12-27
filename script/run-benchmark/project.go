@@ -152,6 +152,13 @@ func resolveTargetsWithProjects(repoRoot string, opts *cliOptions, warnf func(fo
 		}
 		targets = append(targets, modules...)
 	}
+	if len(opts.privateProjectDirs) > 0 {
+		privateTargets, err := resolvePrivateTargets(repoRoot, opts, warnf)
+		if err != nil {
+			return nil, err
+		}
+		targets = append(targets, privateTargets...)
+	}
 	return targets, nil
 }
 

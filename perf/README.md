@@ -63,3 +63,31 @@ failed targets are marked `partial: true` with `failedTargets` and per-target
 
 `latest.json` tracks the previous snapshot through `parentCommit`; after
 `--finalize-latest`, the next record links to the archived baseline instead.
+
+## Private local projects
+
+`--private-project-dir DIR[:NAME]` adds a local-only project target (never
+committed, never published):
+
+- `DIR` may be any local Go module; nothing is cloned or fetched.
+- `NAME` is the display alias; when omitted it is derived from the local git
+  origin as `private-<sha256(normalizedOrigin)[:6]>` (normalized to
+  `host/owner/repo`, lowercased). Repos without origin fall back to `private`
+  (`private`, `private-2`, ...) with a warning.
+- Target names are `private/<NAME>`. Reports and snapshots never contain the
+  path, origin URL, module path, commit/ref or original benchmark names;
+  benchmarks are hashed to `bench-<hash8>` unless `--private-details` is passed.
+- `--private-project-args` / `--private-project-flags` scope and configure the
+  run (e.g. `./server/...` and `--trap-stdlib`); defaults are `./...`.
+- Any snapshot containing private targets is written to `perf/local/latest.json`
+  (gitignored); `--finalize-latest NAME` then archives under
+  `perf/local/baseline/NAME.json`. Reports with private targets must be written
+  outside the repository or under a gitignored path (e.g. `perf/local/reports/`),
+  otherwise run-benchmark exits with an error.
+
+```bash
+# measure a private repo, deriving the display name from its git origin
+go run ./script/run-benchmark --private-project-dir $X/eluc \
+  --private-project-args='./server/...' --private-project-flags='--trap-stdlib' \
+  --benchtime 100ms --count 1 -o perf/local/reports/eluc.html
+```
