@@ -170,39 +170,12 @@ func TestExecutePrivateTargetRedaction(t *testing.T) {
 	mustWrite(t, filepath.Join(modDir, "svc.go"), "package secretmod\n")
 	mustWrite(t, filepath.Join(modDir, "bench_test.go"), "package secretmod\n\nfunc BenchmarkSecretFeature(b *testing.B) {}\n")
 
-	fakeXgo := filepath.Join(repo, "fake-xgo")
-	mustWrite(t, fakeXgo, `#!/bin/sh
-stats=""
-out=""
-prev=""
-for arg in "$@"; do
-  if [ "$prev" = "--xgo-stats" ]; then stats="$arg"; fi
-  if [ "$prev" = "-o" ]; then out="$arg"; fi
-  prev="$arg"
-done
-write_stats() {
-cat > "$stats" <<'JSON'
-{"schemaVersion":1,"kind":"xgo-run-stats","status":"ok","projectDir":"/secret/private-source-secret","mainModule":"example.com/secretmod","goroot":"/goroot/secret","args":["--project-dir","/secret/private-source-secret"],"phasesMs":{"prepare":40,"goExec":60},"packages":{"loaded":5},"files":{"scanned":7,"rewritten":1,"edits":2,"trapFuncs":1},"overlay":{"entries":1},"caches":[{"name":"project-xgo-gen","path":"/secret/private-source-secret/.xgo/gen"},{"name":"ambient-gocache","path":"/root/.cache/go-build"}]}
-JSON
-}
-compile=0
-for arg in "$@"; do if [ "$arg" = "-c" ]; then compile=1; fi; done
-if [ "$compile" = "1" ]; then
-  write_stats
-  cat > "$out" <<'SH'
-#!/bin/sh
-echo "BenchmarkSecretFeature-10 100 120.5 ns/op"
-SH
-  chmod +x "$out"
-  exit 0
-fi
-write_stats
-echo "ok  	example.com/secretmod	0.01s"
-exit 0
-`)
-	if err := os.Chmod(fakeXgo, 0755); err != nil {
-		t.Fatal(err)
-	}
+	useFakeXgo(t, fakeXgoOptions{
+		StatsFile:   `{"schemaVersion":1,"kind":"xgo-run-stats","status":"ok","projectDir":"/secret/private-source-secret","mainModule":"example.com/secretmod","goroot":"/goroot/secret","args":["--project-dir","/secret/private-source-secret"],"phasesMs":{"prepare":40,"goExec":60},"packages":{"loaded":5},"files":{"scanned":7,"rewritten":1,"edits":2,"trapFuncs":1},"overlay":{"entries":1},"caches":[{"name":"project-xgo-gen","path":"/secret/private-source-secret/.xgo/gen"},{"name":"ambient-gocache","path":"/root/.cache/go-build"}]}`,
+		Stdout:      "ok  \texample.com/secretmod\t0.01s\n",
+		BenchStdout: "BenchmarkSecretFeature-10 100 120.5 ns/op\n",
+	})
+	fakeXgo := writeFakeCommand(t, repo, "fake-xgo")
 	target := Target{
 		Name: "private/private-abc123", ModuleDir: modDir, ModuleRel: "private/private-abc123",
 		Kind: "private", Args: []string{"./..."},

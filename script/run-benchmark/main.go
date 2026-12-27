@@ -376,7 +376,7 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 		}
 	}
 
-	currentBin := filepath.Join(tmpRoot, "bin", "xgo-current")
+	currentBin := filepath.Join(tmpRoot, "bin", executableName("xgo-current"))
 	currentBuildMs, err := buildXgoBinary(repoRoot, currentBin)
 	if err != nil {
 		return err
@@ -425,7 +425,7 @@ func run(args []string, stdout io.Writer, stderr io.Writer) error {
 		if err != nil {
 			return err
 		}
-		baselineBin = filepath.Join(tmpRoot, "bin", "xgo-"+shortSHA(cw.ResolvedCommit))
+		baselineBin = filepath.Join(tmpRoot, "bin", executableName("xgo-"+shortSHA(cw.ResolvedCommit)))
 		baseBuildMs, err := buildXgoBinary(baselineWorktree, baselineBin)
 		if err != nil {
 			return err
