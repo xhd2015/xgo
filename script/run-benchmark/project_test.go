@@ -2,7 +2,6 @@ package main
 
 import (
 	"encoding/json"
-	"os"
 	"path/filepath"
 	"reflect"
 	"strings"
@@ -137,26 +136,11 @@ func TestEnsureProjectWorktree(t *testing.T) {
 func TestExecuteProjectTarget(t *testing.T) {
 	repo := initTestRepo(t)
 	sha := commitFile(t, repo, "go.mod", "module example.com/proj\n\ngo 1.18\n", "init")
-	fakeXgo := filepath.Join(t.TempDir(), "fake-xgo")
-	mustWrite(t, fakeXgo, `#!/bin/sh
-stats=""
-prev=""
-for arg in "$@"; do
-  if [ "$prev" = "--xgo-stats" ]; then stats="$arg"; fi
-  prev="$arg"
-done
-if [ -n "$stats" ]; then
-cat > "$stats" <<'JSON'
-{"schemaVersion":1,"kind":"xgo-run-stats","status":"ok","phasesMs":{"setup":10,"instrument":20,"finish":5,"prepare":35,"goExec":100,"total":135,"statsOverhead":1},"packages":{"loaded":3},"files":{"scanned":4,"rewritten":2,"edits":5,"trapFuncs":2},"overlay":{"entries":2},"caches":[]}
-JSON
-fi
-echo "ok  example.com/proj 0.1s"
-echo "?   example.com/proj/none [no test files]"
-exit 0
-`)
-	if err := os.Chmod(fakeXgo, 0755); err != nil {
-		t.Fatal(err)
-	}
+	useFakeXgo(t, fakeXgoOptions{
+		StatsFile: `{"schemaVersion":1,"kind":"xgo-run-stats","status":"ok","phasesMs":{"setup":10,"instrument":20,"finish":5,"prepare":35,"goExec":100,"total":135,"statsOverhead":1},"packages":{"loaded":3},"files":{"scanned":4,"rewritten":2,"edits":5,"trapFuncs":2},"overlay":{"entries":2},"caches":[]}`,
+		Stdout:    "ok  example.com/proj 0.1s\n?   example.com/proj/none [no test files]\n",
+	})
+	fakeXgo := writeFakeCommand(t, t.TempDir(), "fake-xgo")
 	p := Project{Name: "proj", Repo: repo, Ref: sha, Args: []string{"./..."}, Flags: []string{"-count=1"}}
 	target := projectTargets([]Project{p})[0]
 	report := executeTarget(targetRunOptions{
@@ -191,14 +175,11 @@ exit 0
 func TestExecuteProjectTargetFailure(t *testing.T) {
 	repo := initTestRepo(t)
 	sha := commitFile(t, repo, "go.mod", "module example.com/proj\n\ngo 1.18\n", "init")
-	fakeXgo := filepath.Join(t.TempDir(), "fake-xgo")
-	mustWrite(t, fakeXgo, `#!/bin/sh
-echo "FAIL	example.com/proj [build failed]"
-exit 1
-`)
-	if err := os.Chmod(fakeXgo, 0755); err != nil {
-		t.Fatal(err)
-	}
+	useFakeXgo(t, fakeXgoOptions{
+		Stdout: "FAIL\texample.com/proj [build failed]\n",
+		Exit:   1,
+	})
+	fakeXgo := writeFakeCommand(t, t.TempDir(), "fake-xgo")
 	p := Project{Name: "proj", Repo: repo, Ref: sha, Args: []string{"./..."}}
 	target := projectTargets([]Project{p})[0]
 	report := executeTarget(targetRunOptions{
