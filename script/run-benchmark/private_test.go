@@ -182,7 +182,7 @@ for arg in "$@"; do
 done
 write_stats() {
 cat > "$stats" <<'JSON'
-{"schemaVersion":1,"kind":"xgo-run-stats","status":"ok","phasesMs":{"prepare":40,"goExec":60},"packages":{"loaded":5},"files":{"scanned":7,"rewritten":1,"edits":2,"trapFuncs":1},"overlay":{"entries":1},"caches":[]}
+{"schemaVersion":1,"kind":"xgo-run-stats","status":"ok","projectDir":"/secret/private-source-secret","mainModule":"example.com/secretmod","goroot":"/goroot/secret","args":["--project-dir","/secret/private-source-secret"],"phasesMs":{"prepare":40,"goExec":60},"packages":{"loaded":5},"files":{"scanned":7,"rewritten":1,"edits":2,"trapFuncs":1},"overlay":{"entries":1},"caches":[{"name":"project-xgo-gen","path":"/secret/private-source-secret/.xgo/gen"},{"name":"ambient-gocache","path":"/root/.cache/go-build"}]}
 JSON
 }
 compile=0
@@ -217,6 +217,14 @@ exit 0
 	}
 	if !report.Private || report.Kind != "private" || report.Module != "" {
 		t.Fatalf("report = %+v", report)
+	}
+	if report.XgoStats == nil || report.XgoStats.ProjectDir != "" || report.XgoStats.MainModule != "" || len(report.XgoStats.Args) != 0 {
+		t.Fatalf("private stats not sanitized: %+v", report.XgoStats)
+	}
+	for _, c := range report.XgoStats.Caches {
+		if strings.Contains(c.Path, "private-source-secret") || c.Name == "project-xgo-gen" && c.Path != "" {
+			t.Fatalf("private cache path leaked: %+v", c)
+		}
 	}
 	if len(report.Benchmarks) != 1 {
 		t.Fatalf("benchmarks = %+v", report.Benchmarks)

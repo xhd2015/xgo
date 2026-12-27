@@ -393,7 +393,7 @@ func runBenchmarkPackages(opts targetRunOptions, moduleDir string, args []string
 			return fmt.Errorf("bench run %s: %s", pkgArg, commandError("benchmark", bErr, bErrOut, bOut))
 		}
 		totals.Run = sumInt64Ptr(totals.Run, bWall)
-		raw, parseErr := parseBenchmarkOutput(string(bOut))
+		raw, parseErr := parseBenchmarkOutput(filterBenchmarkNoiseLines(string(bOut)))
 		if parseErr != nil {
 			return fmt.Errorf("parse benchmark output for %s: %w", pkgArg, parseErr)
 		}
@@ -416,6 +416,22 @@ func runBenchmarkPackages(opts targetRunOptions, moduleDir string, args []string
 	totals.Total = int64Ptr(total)
 	report.BenchPhasesMs = &totals
 	return nil
+}
+
+// filterBenchmarkNoiseLines drops benchmark-name lines that have no ns/op
+// metric, e.g. subprocess stdout written between the benchmark name and its
+// result line. Valid result lines always contain "ns/op".
+func filterBenchmarkNoiseLines(output string) string {
+	lines := strings.Split(output, "\n")
+	kept := make([]string, 0, len(lines))
+	for _, line := range lines {
+		trimmed := strings.TrimSpace(line)
+		if strings.HasPrefix(trimmed, "Benchmark") && !strings.Contains(trimmed, "ns/op") {
+			continue
+		}
+		kept = append(kept, line)
+	}
+	return strings.Join(kept, "\n")
 }
 
 func sumInt64Ptr(dst *int64, v int64) *int64 {
