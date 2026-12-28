@@ -74,3 +74,35 @@ func TestParseDeferredWithoutFset(t *testing.T) {
 		t.Fatalf("not parsed: %+v", pkg)
 	}
 }
+
+func TestParseDeferredPaths(t *testing.T) {
+	dir := t.TempDir()
+	fset := token.NewFileSet()
+	c := &Packages{Fset: fset}
+	a := writeDeferredTestPkg(t, dir, "a")
+	b := writeDeferredTestPkg(t, dir, "b")
+	d := writeDeferredTestPkg(t, dir, "d")
+	c.Add(&load.Packages{Fset: fset, Packages: []*load.Package{a, b, d}})
+
+	// only the referenced deferred packages are parsed; unknown paths are ignored
+	c.ParseDeferredPaths([]string{"example.com/d", "example.com/missing", "example.com/a"})
+	if len(c.Packages) != 2 {
+		t.Fatalf("packages = %d, want 2", len(c.Packages))
+	}
+	if c.PackageByPath["example.com/a"] == nil || c.PackageByPath["example.com/d"] == nil {
+		t.Fatalf("selected deferred packages were not parsed")
+	}
+	if c.PackageByPath["example.com/b"] != nil {
+		t.Fatalf("unselected deferred package was parsed")
+	}
+	// order of c.Packages follows the sorted import path
+	if c.Packages[0].LoadPackage.GoPackage.ImportPath != "example.com/a" ||
+		c.Packages[1].LoadPackage.GoPackage.ImportPath != "example.com/d" {
+		t.Fatalf("unexpected package order: %s, %s",
+			c.Packages[0].LoadPackage.GoPackage.ImportPath,
+			c.Packages[1].LoadPackage.GoPackage.ImportPath)
+	}
+	if a.Deferred || d.Deferred || !b.Deferred {
+		t.Fatalf("deferred flags: a=%v b=%v d=%v", a.Deferred, b.Deferred, d.Deferred)
+	}
+}
