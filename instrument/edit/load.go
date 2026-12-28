@@ -112,6 +112,24 @@ func (c *Packages) ParseDeferred() {
 	c.parseDeferred(pkgs)
 }
 
+// ParseDeferredPaths parses the listed deferred packages among pkgPaths and
+// adds them to Packages. Other deferred packages remain deferred.
+func (c *Packages) ParseDeferredPaths(pkgPaths []string) {
+	var pkgs []*load.Package
+	for _, pkgPath := range pkgPaths {
+		if pkg, ok := c.deferred[pkgPath]; ok {
+			pkgs = append(pkgs, pkg)
+		}
+	}
+	if len(pkgs) == 0 {
+		return
+	}
+	sort.Slice(pkgs, func(i, j int) bool {
+		return pkgs[i].GoPackage.ImportPath < pkgs[j].GoPackage.ImportPath
+	})
+	c.parseDeferred(pkgs)
+}
+
 // TakeDeferred removes the listed but not yet parsed package pkgPath and
 // returns it, or nil if there is none. Parse it with ParseDeferredPackage
 // and add it back with AddParsed: the parsing needs no access to c, so it
